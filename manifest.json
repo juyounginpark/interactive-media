@@ -1,0 +1,4448 @@
+{
+  "layers": [
+    "sky",
+    "cloud",
+    "far",
+    "vista",
+    "mid",
+    "side",
+    "surface",
+    "disc",
+    "module",
+    "belt",
+    "wheel",
+    "rim",
+    "props",
+    "people",
+    "traffic",
+    "obstacles",
+    "environment",
+    "coins",
+    "player",
+    "nearProps",
+    "nearPeople",
+    "nearObstacles",
+    "foreground"
+  ],
+  "pairs": {
+    "city.far": "forest.far",
+    "city.mid": "forest.mid",
+    "city.cloud": "forest.cloud",
+    "city.sky": "forest.sky",
+    "city.disc": "forest.disc",
+    "city.surface": "forest.surface",
+    "city.rim": "forest.rim",
+    "city.vista": "forest.vista",
+    "city.pose0": "forest.pose0",
+    "city.pose1": "forest.pose1",
+    "city.pose2": "forest.pose2",
+    "city.pose3": "forest.pose3",
+    "city.pose4": "forest.pose4",
+    "city.pose5": "forest.pose5",
+    "city.verge-plate": "forest.verge-plate",
+    "city.verge-toolbox": "forest.verge-toolbox",
+    "city.verge-drain": "forest.verge-drain",
+    "city.verge-riser": "forest.verge-riser",
+    "city.verge-coil": "forest.verge-coil",
+    "city.verge-jack": "forest.verge-jack",
+    "city.verge-bricks": "forest.verge-bricks",
+    "city.verge-bollard": "forest.verge-bollard",
+    "city.verge-chock": "forest.verge-chock",
+    "city.verge-gate": "forest.verge-gate",
+    "city.verge-gust": "forest.verge-gust",
+    "city.person-deskHost-arm": "forest.person-deskHost-arm",
+    "city.person-deskHost": "forest.person-deskHost",
+    "city.person-speaker-arm": "forest.person-speaker-arm",
+    "city.person-speaker": "forest.person-speaker",
+    "city.person-passenger-arm": "forest.person-passenger-arm",
+    "city.person-passenger": "forest.person-passenger",
+    "city.person-clerk-arm": "forest.person-clerk-arm",
+    "city.person-clerk": "forest.person-clerk",
+    "city.person-whisperer": "forest.person-whisperer",
+    "city.person-caller": "forest.person-caller",
+    "city.person-carrier": "forest.person-carrier",
+    "city.person-photographer-arm": "forest.person-photographer-arm",
+    "city.person-photographer": "forest.person-photographer",
+    "city.person-listener": "forest.person-listener",
+    "city.person-latecomer": "forest.person-latecomer",
+    "city.person-giverLeft-arm": "forest.person-giverLeft-arm",
+    "city.person-giverLeft": "forest.person-giverLeft",
+    "city.person-giverRight-arm": "forest.person-giverRight-arm",
+    "city.person-giverRight": "forest.person-giverRight",
+    "city.person-poser": "forest.person-poser",
+    "city.person-newcomer": "forest.person-newcomer",
+    "city.person-walk0-0": "forest.person-walk0-0",
+    "city.person-walk0-1": "forest.person-walk0-1",
+    "city.person-walk0-2": "forest.person-walk0-2",
+    "city.person-walk0-3": "forest.person-walk0-3",
+    "city.person-walk1-0": "forest.person-walk1-0",
+    "city.person-walk1-1": "forest.person-walk1-1",
+    "city.person-walk1-2": "forest.person-walk1-2",
+    "city.person-walk1-3": "forest.person-walk1-3",
+    "city.person-table": "forest.person-table",
+    "city.person-bench": "forest.person-bench",
+    "city.person-book": "forest.person-book",
+    "city.person-bag": "forest.person-bag",
+    "city.gutter": "forest.mossStone",
+    "city.ventHouse": "forest.appleTree",
+    "city.bench": "forest.fallenLog",
+    "city.streetlight": "forest.lily",
+    "city.cableBox": "forest.fern",
+    "city.chimney": "forest.hollowTrunk",
+    "city.waterTower": "forest.umbrellaPine",
+    "city.postbox": "forest.birdhouse",
+    "city.cableReel": "forest.ringStump",
+    "city.documents-loose": "forest.pile-leaves",
+    "city.documents-folder": "forest.pile-cones",
+    "city.documents-clipped": "forest.pile-bark",
+    "city.documents-tied": "forest.pile-logs",
+    "city.documents-archive": "forest.pile-cairn",
+    "city.documents-terrace": "forest.pile-stump",
+    "city.office-tray": "forest.grove-fern",
+    "city.office-case": "forest.grove-birch",
+    "city.office-cart": "forest.grove-root",
+    "city.office-box-wall": "forest.grove-timber",
+    "city.office-cabinets": "forest.grove-hedge",
+    "city.office-record-wall": "forest.grove-outcrop",
+    "city.truck": "forest.leaf",
+    "city.car-taxi": "forest.leaf",
+    "city.car-post": "forest.leaf",
+    "city.car-compact": "forest.leaf"
+  },
+  "assets": {
+    "city.far": {
+      "path": "assets/city/backgrounds/far.png",
+      "runtimePath": "assets/finished/city.far.png",
+      "sourceSize": [
+        2164,
+        669
+      ],
+      "displaySize": [
+        960,
+        296.78373382624767
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static"
+    },
+    "city.mid": {
+      "path": "assets/city/backgrounds/mid.png",
+      "runtimePath": "assets/finished/city.mid.png",
+      "sourceSize": [
+        2164,
+        599
+      ],
+      "displaySize": [
+        920,
+        254.65804066543438
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static"
+    },
+    "city.cloud": {
+      "path": "assets/city/backgrounds/cloud.png",
+      "runtimePath": "assets/finished/city.cloud.png",
+      "sourceSize": [
+        383,
+        193
+      ],
+      "displaySize": [
+        170,
+        85.66579634464752
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static"
+    },
+    "city.module": {
+      "path": "assets/city/machinery/module.png",
+      "runtimePath": "assets/finished/city.module.png",
+      "sourceSize": [
+        391,
+        301
+      ],
+      "displaySize": [
+        85,
+        65.43478260869566
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "animation": "static"
+    },
+    "city.sky": {
+      "path": "assets/city/backgrounds/sky.png",
+      "runtimePath": "assets/finished/city.sky.png",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "displaySize": [
+        960,
+        540
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "animation": "static"
+    },
+    "city.disc": {
+      "path": "assets/city/planet/disc.png",
+      "runtimePath": "assets/finished/city.disc.png",
+      "sourceSize": [
+        1200,
+        1200
+      ],
+      "displaySize": [
+        662,
+        662
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "animation": "orbit"
+    },
+    "city.surface": {
+      "path": "assets/city/planet/surface.png",
+      "runtimePath": "assets/finished/city.surface.png",
+      "sourceSize": [
+        1024,
+        224
+      ],
+      "displaySize": [
+        160,
+        32
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "animation": "circumferential texture"
+    },
+    "city.rim": {
+      "path": "assets/city/planet/rim.png",
+      "runtimePath": "assets/finished/city.rim.png",
+      "sourceSize": [
+        1200,
+        1200
+      ],
+      "displaySize": [
+        662,
+        662
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "animation": "orbit"
+    },
+    "city.vista": {
+      "path": "assets/city/backgrounds/vista.png",
+      "runtimePath": "assets/finished/city.vista.png",
+      "sourceSize": [
+        2154,
+        266
+      ],
+      "displaySize": [
+        715,
+        88.2961931290622
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static"
+    },
+    "city.gutter": {
+      "path": "assets/city/props/gutter.png",
+      "runtimePath": "assets/finished/city.gutter.png",
+      "sourceSize": [
+        421,
+        64
+      ],
+      "displaySize": [
+        120,
+        18
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.08,
+          0.9844
+        ],
+        [
+          0.92,
+          0.9844
+        ]
+      ]
+    },
+    "city.ventHouse": {
+      "path": "assets/city/props/ventHouse.png",
+      "runtimePath": "assets/finished/city.ventHouse.png",
+      "sourceSize": [
+        404,
+        338
+      ],
+      "displaySize": [
+        219,
+        183
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.08,
+          0.9852
+        ],
+        [
+          0.92,
+          0.9882
+        ]
+      ]
+    },
+    "city.bench": {
+      "path": "assets/city/props/bench.png",
+      "runtimePath": "assets/finished/city.bench.png",
+      "sourceSize": [
+        409,
+        154
+      ],
+      "displaySize": [
+        173,
+        65
+      ],
+      "anchor": [
+        0.505,
+        1
+      ],
+      "pivot": [
+        0.505,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.125,
+          0.987
+        ],
+        [
+          0.885,
+          0.987
+        ]
+      ]
+    },
+    "city.streetlight": {
+      "path": "assets/city/props/streetlight.png",
+      "runtimePath": "assets/finished/city.streetlight.png",
+      "sourceSize": [
+        223,
+        394
+      ],
+      "displaySize": [
+        160,
+        283
+      ],
+      "anchor": [
+        0.2,
+        1
+      ],
+      "pivot": [
+        0.2,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.1,
+          0.9975
+        ],
+        [
+          0.3,
+          0.9975
+        ]
+      ]
+    },
+    "city.cableBox": {
+      "path": "assets/city/props/cableBox.png",
+      "runtimePath": "assets/finished/city.cableBox.png",
+      "sourceSize": [
+        256,
+        296
+      ],
+      "displaySize": [
+        90,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.07,
+          0.9932
+        ],
+        [
+          0.93,
+          0.9932
+        ]
+      ]
+    },
+    "city.chimney": {
+      "path": "assets/city/props/chimney.png",
+      "runtimePath": "assets/finished/city.chimney.png",
+      "sourceSize": [
+        133,
+        385
+      ],
+      "displaySize": [
+        107,
+        309
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.09,
+          0.9948
+        ],
+        [
+          0.91,
+          0.9974
+        ]
+      ]
+    },
+    "city.waterTower": {
+      "path": "assets/city/props/waterTower.png",
+      "runtimePath": "assets/finished/city.waterTower.png",
+      "sourceSize": [
+        308,
+        638
+      ],
+      "displaySize": [
+        171,
+        355
+      ],
+      "anchor": [
+        0.4975,
+        1
+      ],
+      "pivot": [
+        0.4975,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.085,
+          0.9969
+        ],
+        [
+          0.5,
+          0.9922
+        ],
+        [
+          0.91,
+          0.9969
+        ]
+      ]
+    },
+    "city.postbox": {
+      "path": "assets/city/props/postbox.png",
+      "runtimePath": "assets/finished/city.postbox.png",
+      "sourceSize": [
+        223,
+        507
+      ],
+      "displaySize": [
+        47,
+        106
+      ],
+      "anchor": [
+        0.48500000000000004,
+        1
+      ],
+      "pivot": [
+        0.48500000000000004,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.17,
+          0.9921
+        ],
+        [
+          0.8,
+          0.9941
+        ]
+      ]
+    },
+    "city.cableReel": {
+      "path": "assets/city/props/cableReel.png",
+      "runtimePath": "assets/finished/city.cableReel.png",
+      "sourceSize": [
+        593,
+        341
+      ],
+      "displaySize": [
+        100,
+        58
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.1,
+          0.9853
+        ],
+        [
+          0.9,
+          0.9795
+        ]
+      ]
+    },
+    "forest.far": {
+      "path": "assets/forest/backgrounds/far.png",
+      "runtimePath": "assets/finished/forest.far.png",
+      "sourceSize": [
+        2164,
+        495
+      ],
+      "displaySize": [
+        960,
+        219.59334565619224
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static"
+    },
+    "forest.mid": {
+      "path": "assets/forest/backgrounds/mid.png",
+      "runtimePath": "assets/finished/forest.mid.png",
+      "sourceSize": [
+        2164,
+        489
+      ],
+      "displaySize": [
+        920,
+        207.89279112754159
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static"
+    },
+    "forest.side": {
+      "path": "assets/forest/backgrounds/side.png",
+      "runtimePath": "assets/finished/forest.side.png",
+      "sourceSize": [
+        385,
+        386
+      ],
+      "displaySize": [
+        370,
+        370.961038961039
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static"
+    },
+    "forest.arch": {
+      "path": "assets/forest/backgrounds/arch.png",
+      "runtimePath": "assets/finished/forest.arch.png",
+      "sourceSize": [
+        399,
+        214
+      ],
+      "displaySize": [
+        305,
+        163.58395989974937
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static"
+    },
+    "forest.edge": {
+      "path": "assets/forest/props/edge.png",
+      "runtimePath": "assets/finished/forest.edge.png",
+      "sourceSize": [
+        405,
+        245
+      ],
+      "displaySize": [
+        175,
+        105.8641975308642
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static"
+    },
+    "forest.cloud": {
+      "path": "assets/forest/backgrounds/cloud.png",
+      "runtimePath": "assets/finished/forest.cloud.png",
+      "sourceSize": [
+        400,
+        211
+      ],
+      "displaySize": [
+        170,
+        89.675
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static"
+    },
+    "forest.sky": {
+      "path": "assets/forest/backgrounds/sky.png",
+      "runtimePath": "assets/finished/forest.sky.png",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "displaySize": [
+        960,
+        540
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "animation": "static"
+    },
+    "forest.disc": {
+      "path": "assets/forest/planet/disc.png",
+      "runtimePath": "assets/finished/forest.disc.png",
+      "sourceSize": [
+        1200,
+        1200
+      ],
+      "displaySize": [
+        662,
+        662
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "animation": "level paper layers"
+    },
+    "forest.surface": {
+      "path": "assets/forest/planet/surface.png",
+      "runtimePath": "assets/finished/forest.surface.png",
+      "sourceSize": [
+        1024,
+        224
+      ],
+      "displaySize": [
+        160,
+        32
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "animation": "circumferential texture"
+    },
+    "forest.rim": {
+      "path": "assets/forest/planet/rim.png",
+      "runtimePath": "assets/finished/forest.rim.png",
+      "sourceSize": [
+        1200,
+        1200
+      ],
+      "displaySize": [
+        662,
+        662
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "animation": "orbit"
+    },
+    "forest.vista": {
+      "path": "assets/forest/backgrounds/vista.png",
+      "runtimePath": "assets/finished/forest.vista.png",
+      "sourceSize": [
+        2139,
+        644
+      ],
+      "displaySize": [
+        715,
+        215.2688172043011
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static"
+    },
+    "forest.mossStone": {
+      "path": "assets/forest/props/mossStone.png",
+      "runtimePath": "assets/finished/forest.mossStone.png",
+      "sourceSize": [
+        380,
+        123
+      ],
+      "displaySize": [
+        85,
+        28
+      ],
+      "anchor": [
+        0.48,
+        1
+      ],
+      "pivot": [
+        0.48,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.12,
+          0.9837
+        ],
+        [
+          0.84,
+          0.9919
+        ]
+      ]
+    },
+    "forest.appleTree": {
+      "path": "assets/forest/props/appleTree.png",
+      "runtimePath": "assets/finished/forest.appleTree.png",
+      "sourceSize": [
+        405,
+        365
+      ],
+      "displaySize": [
+        297,
+        268
+      ],
+      "anchor": [
+        0.23,
+        1
+      ],
+      "pivot": [
+        0.23,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.18,
+          0.9973
+        ],
+        [
+          0.28,
+          0.9973
+        ]
+      ]
+    },
+    "forest.fallenLog": {
+      "path": "assets/forest/props/fallenLog.png",
+      "runtimePath": "assets/finished/forest.fallenLog.png",
+      "sourceSize": [
+        411,
+        167
+      ],
+      "displaySize": [
+        171,
+        69
+      ],
+      "anchor": [
+        0.48,
+        1
+      ],
+      "pivot": [
+        0.48,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.11,
+          0.988
+        ],
+        [
+          0.85,
+          0.982
+        ]
+      ]
+    },
+    "forest.lily": {
+      "path": "assets/forest/props/lily.png",
+      "runtimePath": "assets/finished/forest.lily.png",
+      "sourceSize": [
+        358,
+        340
+      ],
+      "displaySize": [
+        38,
+        36
+      ],
+      "anchor": [
+        0.29,
+        1
+      ],
+      "pivot": [
+        0.29,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.22,
+          0.9971
+        ],
+        [
+          0.36,
+          0.9971
+        ]
+      ]
+    },
+    "forest.fern": {
+      "path": "assets/forest/props/fern.png",
+      "runtimePath": "assets/finished/forest.fern.png",
+      "sourceSize": [
+        403,
+        354
+      ],
+      "displaySize": [
+        72,
+        63
+      ],
+      "anchor": [
+        0.42,
+        1
+      ],
+      "pivot": [
+        0.42,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.24,
+          0.9944
+        ],
+        [
+          0.6,
+          0.9972
+        ]
+      ]
+    },
+    "forest.hollowTrunk": {
+      "path": "assets/forest/props/hollowTrunk.png",
+      "runtimePath": "assets/finished/forest.hollowTrunk.png",
+      "sourceSize": [
+        363,
+        370
+      ],
+      "displaySize": [
+        201,
+        205
+      ],
+      "anchor": [
+        0.64,
+        1
+      ],
+      "pivot": [
+        0.64,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.42,
+          0.9946
+        ],
+        [
+          0.86,
+          0.9946
+        ]
+      ]
+    },
+    "forest.umbrellaPine": {
+      "path": "assets/forest/props/umbrellaPine.png",
+      "runtimePath": "assets/finished/forest.umbrellaPine.png",
+      "sourceSize": [
+        654,
+        617
+      ],
+      "displaySize": [
+        346,
+        326
+      ],
+      "anchor": [
+        0.26,
+        1
+      ],
+      "pivot": [
+        0.26,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.22,
+          0.9951
+        ],
+        [
+          0.3,
+          0.9968
+        ]
+      ]
+    },
+    "forest.birdhouse": {
+      "path": "assets/forest/props/birdhouse.png",
+      "runtimePath": "assets/finished/forest.birdhouse.png",
+      "sourceSize": [
+        257,
+        572
+      ],
+      "displaySize": [
+        74,
+        165
+      ],
+      "anchor": [
+        0.47250000000000003,
+        1
+      ],
+      "pivot": [
+        0.47250000000000003,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.445,
+          0.9983
+        ],
+        [
+          0.5,
+          0.9965
+        ]
+      ]
+    },
+    "forest.ringStump": {
+      "path": "assets/forest/props/ringStump.png",
+      "runtimePath": "assets/finished/forest.ringStump.png",
+      "sourceSize": [
+        802,
+        326
+      ],
+      "displaySize": [
+        84,
+        34
+      ],
+      "anchor": [
+        0.495,
+        1
+      ],
+      "pivot": [
+        0.495,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.14,
+          0.9724
+        ],
+        [
+          0.85,
+          0.9663
+        ]
+      ]
+    },
+    "city.pose0": {
+      "path": "assets/city/player/pose0.png",
+      "runtimePath": "assets/finished/city.pose0.png",
+      "sourceSize": [
+        221,
+        588
+      ],
+      "displaySize": [
+        54.49829931972789,
+        145.0
+      ],
+      "anchor": [
+        0.5210407239819004,
+        1
+      ],
+      "pivot": [
+        0.5210407239819004,
+        1
+      ],
+      "animation": "stride",
+      "hand": [
+        0.22171945701357465,
+        0.25
+      ]
+    },
+    "city.pose1": {
+      "path": "assets/city/player/pose1.png",
+      "runtimePath": "assets/finished/city.pose1.png",
+      "sourceSize": [
+        203,
+        588
+      ],
+      "displaySize": [
+        50.05952380952381,
+        145.0
+      ],
+      "anchor": [
+        0.5539408866995074,
+        1
+      ],
+      "pivot": [
+        0.5539408866995074,
+        1
+      ],
+      "animation": "passing",
+      "hand": [
+        0.22660098522167488,
+        0.2465986394557823
+      ]
+    },
+    "city.pose2": {
+      "path": "assets/city/player/pose2.png",
+      "runtimePath": "assets/finished/city.pose2.png",
+      "sourceSize": [
+        224,
+        588
+      ],
+      "displaySize": [
+        55.23809523809524,
+        145.0
+      ],
+      "anchor": [
+        0.5051339285714286,
+        1
+      ],
+      "pivot": [
+        0.5051339285714286,
+        1
+      ],
+      "animation": "stride",
+      "hand": [
+        0.20982142857142858,
+        0.25
+      ]
+    },
+    "city.pose3": {
+      "path": "assets/city/player/pose3.png",
+      "runtimePath": "assets/finished/city.pose3.png",
+      "sourceSize": [
+        201,
+        598
+      ],
+      "displaySize": [
+        49.566326530612244,
+        147.46598639455783
+      ],
+      "anchor": [
+        0.5761194029850746,
+        1
+      ],
+      "pivot": [
+        0.5761194029850746,
+        1
+      ],
+      "animation": "passing",
+      "hand": [
+        0.23880597014925373,
+        0.24414715719063546
+      ]
+    },
+    "city.pose4": {
+      "path": "assets/city/player/pose4.png",
+      "runtimePath": "assets/finished/city.pose4.png",
+      "sourceSize": [
+        221,
+        490
+      ],
+      "displaySize": [
+        54.49829931972789,
+        120.83333333333333
+      ],
+      "anchor": [
+        0.4454751131221719,
+        1
+      ],
+      "pivot": [
+        0.4454751131221719,
+        1
+      ],
+      "animation": "jump",
+      "hand": [
+        0.21266968325791855,
+        0.3
+      ]
+    },
+    "city.pose5": {
+      "path": "assets/city/player/pose5.png",
+      "runtimePath": "assets/finished/city.pose5.png",
+      "sourceSize": [
+        210,
+        568
+      ],
+      "displaySize": [
+        51.785714285714285,
+        140.06802721088434
+      ],
+      "anchor": [
+        0.5366666666666666,
+        1
+      ],
+      "pivot": [
+        0.5366666666666666,
+        1
+      ],
+      "animation": "land",
+      "hand": [
+        0.23809523809523808,
+        0.2640845070422535
+      ]
+    },
+    "forest.pose0": {
+      "path": "assets/forest/player/pose0.png",
+      "runtimePath": "assets/finished/forest.pose0.png",
+      "sourceSize": [
+        252,
+        486
+      ],
+      "displaySize": [
+        52.37037037037037,
+        101.0
+      ],
+      "anchor": [
+        0.34265873015873016,
+        1
+      ],
+      "pivot": [
+        0.34265873015873016,
+        1
+      ],
+      "animation": "stride",
+      "hand": [
+        0.17063492063492064,
+        0.4053497942386831
+      ]
+    },
+    "forest.pose1": {
+      "path": "assets/forest/player/pose1.png",
+      "runtimePath": "assets/finished/forest.pose1.png",
+      "sourceSize": [
+        247,
+        486
+      ],
+      "displaySize": [
+        51.331275720164605,
+        101.0
+      ],
+      "anchor": [
+        0.34554655870445344,
+        1
+      ],
+      "pivot": [
+        0.34554655870445344,
+        1
+      ],
+      "animation": "passing",
+      "hand": [
+        0.1700404858299595,
+        0.4053497942386831
+      ]
+    },
+    "forest.pose2": {
+      "path": "assets/forest/player/pose2.png",
+      "runtimePath": "assets/finished/forest.pose2.png",
+      "sourceSize": [
+        244,
+        489
+      ],
+      "displaySize": [
+        50.70781893004115,
+        101.62345679012346
+      ],
+      "anchor": [
+        0.35102459016393445,
+        1
+      ],
+      "pivot": [
+        0.35102459016393445,
+        1
+      ],
+      "animation": "stride",
+      "hand": [
+        0.1721311475409836,
+        0.4049079754601227
+      ]
+    },
+    "forest.pose3": {
+      "path": "assets/forest/player/pose3.png",
+      "runtimePath": "assets/finished/forest.pose3.png",
+      "sourceSize": [
+        246,
+        489
+      ],
+      "displaySize": [
+        51.123456790123456,
+        101.62345679012346
+      ],
+      "anchor": [
+        0.348780487804878,
+        1
+      ],
+      "pivot": [
+        0.348780487804878,
+        1
+      ],
+      "animation": "passing",
+      "hand": [
+        0.17073170731707318,
+        0.40286298568507156
+      ]
+    },
+    "forest.pose4": {
+      "path": "assets/forest/player/pose4.png",
+      "runtimePath": "assets/finished/forest.pose4.png",
+      "sourceSize": [
+        253,
+        438
+      ],
+      "displaySize": [
+        52.57818930041152,
+        91.0246913580247
+      ],
+      "anchor": [
+        0.31225296442687744,
+        1
+      ],
+      "pivot": [
+        0.31225296442687744,
+        1
+      ],
+      "animation": "jump",
+      "hand": [
+        0.16996047430830039,
+        0.4520547945205479
+      ]
+    },
+    "forest.pose5": {
+      "path": "assets/forest/player/pose5.png",
+      "runtimePath": "assets/finished/forest.pose5.png",
+      "sourceSize": [
+        243,
+        475
+      ],
+      "displaySize": [
+        50.5,
+        98.71399176954732
+      ],
+      "anchor": [
+        0.3238683127572016,
+        1
+      ],
+      "pivot": [
+        0.3238683127572016,
+        1
+      ],
+      "animation": "land",
+      "hand": [
+        0.1522633744855967,
+        0.4147368421052632
+      ]
+    },
+    "shared.umbrella": {
+      "path": "assets/shared/player/umbrella.png",
+      "runtimePath": "assets/finished/shared.umbrella.png",
+      "sourceSize": [
+        549,
+        572
+      ],
+      "displaySize": [
+        85,
+        88.56102003642987
+      ],
+      "anchor": [
+        0.7194899817850637,
+        0.7657342657342657
+      ],
+      "pivot": [
+        0.7194899817850637,
+        0.7657342657342657
+      ],
+      "animation": "static"
+    },
+    "city.wheel": {
+      "path": "assets/city/machinery/wheel.png",
+      "runtimePath": "assets/finished/city.wheel.png",
+      "sourceSize": [
+        594,
+        594
+      ],
+      "displaySize": [
+        59,
+        59.0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "animation": "static"
+    },
+    "city.belt": {
+      "path": "assets/city/machinery/belt.png",
+      "runtimePath": "assets/finished/city.belt.png",
+      "sourceSize": [
+        2120,
+        702
+      ],
+      "displaySize": [
+        108,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "animation": "moving belt"
+    },
+    "city.tread": {
+      "path": "assets/city/machinery/tread.png",
+      "runtimePath": "assets/finished/city.tread.png",
+      "sourceSize": [
+        191,
+        49
+      ],
+      "displaySize": [
+        24,
+        2.5
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "animation": "loop"
+    },
+    "city.truck": {
+      "path": "assets/city/passage/truck.png",
+      "runtimePath": "assets/finished/city.truck.png",
+      "sourceSize": [
+        607,
+        271
+      ],
+      "displaySize": [
+        77,
+        34
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static"
+    },
+    "city.tire": {
+      "path": "assets/city/passage/tire.png",
+      "runtimePath": "assets/finished/city.tire.png",
+      "sourceSize": [
+        341,
+        354
+      ],
+      "displaySize": [
+        17,
+        17
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "animation": "static"
+    },
+    "forest.leaf": {
+      "path": "assets/forest/passage/leaf.png",
+      "runtimePath": "assets/finished/forest.leaf.png",
+      "sourceSize": [
+        467,
+        184
+      ],
+      "displaySize": [
+        32,
+        14
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "static"
+    },
+    "city.fan": {
+      "path": "assets/city/props/fan.png",
+      "runtimePath": "assets/finished/city.fan.png",
+      "sourceSize": [
+        1042,
+        1012
+      ],
+      "displaySize": [
+        32,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "animation": "spin"
+    },
+    "city.verge-plate": {
+      "path": "assets/city/props/verge-plate.png",
+      "runtimePath": "assets/finished/city.verge-plate.png",
+      "sourceSize": [
+        258,
+        140
+      ],
+      "displaySize": [
+        43,
+        23.3
+      ],
+      "anchor": [
+        0.8371999999999999,
+        1
+      ],
+      "pivot": [
+        0.8371999999999999,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.7965,
+          0.9536
+        ],
+        [
+          0.8779,
+          0.9893
+        ]
+      ]
+    },
+    "city.verge-toolbox": {
+      "path": "assets/city/props/verge-toolbox.png",
+      "runtimePath": "assets/finished/city.verge-toolbox.png",
+      "sourceSize": [
+        263,
+        204
+      ],
+      "displaySize": [
+        42,
+        32.6
+      ],
+      "anchor": [
+        0.58365,
+        1
+      ],
+      "pivot": [
+        0.58365,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.5114,
+          0.9583
+        ],
+        [
+          0.6559,
+          0.973
+        ]
+      ]
+    },
+    "city.verge-drain": {
+      "path": "assets/city/props/verge-drain.png",
+      "runtimePath": "assets/finished/city.verge-drain.png",
+      "sourceSize": [
+        270,
+        91
+      ],
+      "displaySize": [
+        70,
+        23.6
+      ],
+      "anchor": [
+        0.49815,
+        1
+      ],
+      "pivot": [
+        0.49815,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.1833,
+          0.9835
+        ],
+        [
+          0.813,
+          0.9725
+        ]
+      ]
+    },
+    "city.verge-riser": {
+      "path": "assets/city/props/verge-riser.png",
+      "runtimePath": "assets/finished/city.verge-riser.png",
+      "sourceSize": [
+        171,
+        236
+      ],
+      "displaySize": [
+        39,
+        53.8
+      ],
+      "anchor": [
+        0.49705,
+        1
+      ],
+      "pivot": [
+        0.49705,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.1842,
+          0.9936
+        ],
+        [
+          0.8099,
+          0.9936
+        ]
+      ]
+    },
+    "city.verge-coil": {
+      "path": "assets/city/props/verge-coil.png",
+      "runtimePath": "assets/finished/city.verge-coil.png",
+      "sourceSize": [
+        243,
+        182
+      ],
+      "displaySize": [
+        45,
+        33.7
+      ],
+      "anchor": [
+        0.84775,
+        1
+      ],
+      "pivot": [
+        0.84775,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.7757,
+          0.9698
+        ],
+        [
+          0.9198,
+          0.9918
+        ]
+      ]
+    },
+    "city.verge-jack": {
+      "path": "assets/city/props/verge-jack.png",
+      "runtimePath": "assets/finished/city.verge-jack.png",
+      "sourceSize": [
+        244,
+        198
+      ],
+      "displaySize": [
+        39,
+        31.6
+      ],
+      "anchor": [
+        0.47135,
+        1
+      ],
+      "pivot": [
+        0.47135,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.2357,
+          0.9924
+        ],
+        [
+          0.707,
+          0.9924
+        ]
+      ]
+    },
+    "city.verge-bricks": {
+      "path": "assets/city/props/verge-bricks.png",
+      "runtimePath": "assets/finished/city.verge-bricks.png",
+      "sourceSize": [
+        269,
+        148
+      ],
+      "displaySize": [
+        35,
+        19.3
+      ],
+      "anchor": [
+        0.16355,
+        1
+      ],
+      "pivot": [
+        0.16355,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.1059,
+          0.9899
+        ],
+        [
+          0.2212,
+          0.9696
+        ]
+      ]
+    },
+    "city.verge-bollard": {
+      "path": "assets/city/props/verge-bollard.png",
+      "runtimePath": "assets/finished/city.verge-bollard.png",
+      "sourceSize": [
+        116,
+        284
+      ],
+      "displaySize": [
+        16,
+        39.2
+      ],
+      "anchor": [
+        0.49565000000000003,
+        1
+      ],
+      "pivot": [
+        0.49565000000000003,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.1853,
+          0.9947
+        ],
+        [
+          0.806,
+          0.9947
+        ]
+      ]
+    },
+    "city.verge-chock": {
+      "path": "assets/city/props/verge-chock.png",
+      "runtimePath": "assets/finished/city.verge-chock.png",
+      "sourceSize": [
+        236,
+        154
+      ],
+      "displaySize": [
+        31,
+        20.2
+      ],
+      "anchor": [
+        0.25215,
+        1
+      ],
+      "pivot": [
+        0.25215,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.1335,
+          0.9838
+        ],
+        [
+          0.3708,
+          0.9578
+        ]
+      ]
+    },
+    "city.verge-gate": {
+      "path": "assets/city/props/verge-gate.png",
+      "runtimePath": "assets/finished/city.verge-gate.png",
+      "sourceSize": [
+        238,
+        251
+      ],
+      "displaySize": [
+        78,
+        82.3
+      ],
+      "anchor": [
+        0.22265000000000001,
+        1
+      ],
+      "pivot": [
+        0.22265000000000001,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.0819,
+          0.994
+        ],
+        [
+          0.3634,
+          0.994
+        ]
+      ]
+    },
+    "city.verge-gust": {
+      "path": "assets/city/props/verge-gust.png",
+      "runtimePath": "assets/finished/city.verge-gust.png",
+      "sourceSize": [
+        274,
+        286
+      ],
+      "displaySize": [
+        89,
+        92.9
+      ],
+      "anchor": [
+        0.41425,
+        1
+      ],
+      "pivot": [
+        0.41425,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.1624,
+          0.9948
+        ],
+        [
+          0.6661,
+          0.9948
+        ]
+      ]
+    },
+    "forest.verge-plate": {
+      "path": "assets/forest/props/verge-plate.png",
+      "runtimePath": "assets/finished/forest.verge-plate.png",
+      "sourceSize": [
+        296,
+        185
+      ],
+      "displaySize": [
+        35,
+        21.9
+      ],
+      "anchor": [
+        0.37329999999999997,
+        1
+      ],
+      "pivot": [
+        0.37329999999999997,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.2652,
+          0.9757
+        ],
+        [
+          0.4814,
+          0.9811
+        ]
+      ]
+    },
+    "forest.verge-toolbox": {
+      "path": "assets/forest/props/verge-toolbox.png",
+      "runtimePath": "assets/finished/forest.verge-toolbox.png",
+      "sourceSize": [
+        295,
+        159
+      ],
+      "displaySize": [
+        70,
+        37.7
+      ],
+      "anchor": [
+        0.31695,
+        1
+      ],
+      "pivot": [
+        0.31695,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.2153,
+          0.9906
+        ],
+        [
+          0.4186,
+          0.9591
+        ]
+      ]
+    },
+    "forest.verge-drain": {
+      "path": "assets/forest/props/verge-drain.png",
+      "runtimePath": "assets/finished/forest.verge-drain.png",
+      "sourceSize": [
+        303,
+        138
+      ],
+      "displaySize": [
+        63,
+        28.7
+      ],
+      "anchor": [
+        0.49834999999999996,
+        1
+      ],
+      "pivot": [
+        0.49834999999999996,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.4208,
+          0.9674
+        ],
+        [
+          0.5759,
+          0.9819
+        ]
+      ]
+    },
+    "forest.verge-riser": {
+      "path": "assets/forest/props/verge-riser.png",
+      "runtimePath": "assets/finished/forest.verge-riser.png",
+      "sourceSize": [
+        84,
+        257
+      ],
+      "displaySize": [
+        15,
+        45.9
+      ],
+      "anchor": [
+        0.4762,
+        1
+      ],
+      "pivot": [
+        0.4762,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.1964,
+          0.9864
+        ],
+        [
+          0.756,
+          0.9864
+        ]
+      ]
+    },
+    "forest.verge-coil": {
+      "path": "assets/forest/props/verge-coil.png",
+      "runtimePath": "assets/finished/forest.verge-coil.png",
+      "sourceSize": [
+        305,
+        216
+      ],
+      "displaySize": [
+        46,
+        32.6
+      ],
+      "anchor": [
+        0.23115000000000002,
+        1
+      ],
+      "pivot": [
+        0.23115000000000002,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.2115,
+          0.9699
+        ],
+        [
+          0.2508,
+          0.9745
+        ]
+      ]
+    },
+    "forest.verge-jack": {
+      "path": "assets/forest/props/verge-jack.png",
+      "runtimePath": "assets/finished/forest.verge-jack.png",
+      "sourceSize": [
+        126,
+        279
+      ],
+      "displaySize": [
+        23,
+        50.9
+      ],
+      "anchor": [
+        0.48014999999999997,
+        1
+      ],
+      "pivot": [
+        0.48014999999999997,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.1786,
+          0.9839
+        ],
+        [
+          0.7817,
+          0.991
+        ]
+      ]
+    },
+    "forest.verge-bricks": {
+      "path": "assets/forest/props/verge-bricks.png",
+      "runtimePath": "assets/finished/forest.verge-bricks.png",
+      "sourceSize": [
+        310,
+        155
+      ],
+      "displaySize": [
+        52,
+        26.0
+      ],
+      "anchor": [
+        0.4452,
+        1
+      ],
+      "pivot": [
+        0.4452,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.221,
+          0.9968
+        ],
+        [
+          0.6694,
+          0.9774
+        ]
+      ]
+    },
+    "forest.verge-bollard": {
+      "path": "assets/forest/props/verge-bollard.png",
+      "runtimePath": "assets/finished/forest.verge-bollard.png",
+      "sourceSize": [
+        232,
+        279
+      ],
+      "displaySize": [
+        34,
+        40.9
+      ],
+      "anchor": [
+        0.31465,
+        1
+      ],
+      "pivot": [
+        0.31465,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.1401,
+          0.9767
+        ],
+        [
+          0.4892,
+          0.9839
+        ]
+      ]
+    },
+    "forest.verge-chock": {
+      "path": "assets/forest/props/verge-chock.png",
+      "runtimePath": "assets/finished/forest.verge-chock.png",
+      "sourceSize": [
+        302,
+        156
+      ],
+      "displaySize": [
+        33,
+        17.0
+      ],
+      "anchor": [
+        0.46855,
+        1
+      ],
+      "pivot": [
+        0.46855,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.4421,
+          0.9712
+        ],
+        [
+          0.495,
+          0.9776
+        ]
+      ]
+    },
+    "forest.verge-gate": {
+      "path": "assets/forest/props/verge-gate.png",
+      "runtimePath": "assets/finished/forest.verge-gate.png",
+      "sourceSize": [
+        279,
+        346
+      ],
+      "displaySize": [
+        42,
+        52.1
+      ],
+      "anchor": [
+        0.3871,
+        1
+      ],
+      "pivot": [
+        0.3871,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.3495,
+          0.9928
+        ],
+        [
+          0.4247,
+          0.9928
+        ]
+      ]
+    },
+    "forest.verge-gust": {
+      "path": "assets/forest/props/verge-gust.png",
+      "runtimePath": "assets/finished/forest.verge-gust.png",
+      "sourceSize": [
+        303,
+        296
+      ],
+      "displaySize": [
+        65,
+        63.5
+      ],
+      "anchor": [
+        0.43069999999999997,
+        1
+      ],
+      "pivot": [
+        0.43069999999999997,
+        1
+      ],
+      "animation": "static",
+      "feet": [
+        [
+          0.1766,
+          0.9916
+        ],
+        [
+          0.6848,
+          0.978
+        ]
+      ]
+    },
+    "city.documents-loose": {
+      "path": "assets/city/obstacles/documents-loose.png",
+      "runtimePath": "assets/finished/city.documents-loose.png",
+      "sourceSize": [
+        408,
+        130
+      ],
+      "displaySize": [
+        56,
+        28
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "city.documents-folder": {
+      "path": "assets/city/obstacles/documents-folder.png",
+      "runtimePath": "assets/finished/city.documents-folder.png",
+      "sourceSize": [
+        400,
+        191
+      ],
+      "displaySize": [
+        65,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "city.documents-clipped": {
+      "path": "assets/city/obstacles/documents-clipped.png",
+      "runtimePath": "assets/finished/city.documents-clipped.png",
+      "sourceSize": [
+        338,
+        271
+      ],
+      "displaySize": [
+        75,
+        88
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "city.documents-tied": {
+      "path": "assets/city/obstacles/documents-tied.png",
+      "runtimePath": "assets/finished/city.documents-tied.png",
+      "sourceSize": [
+        308,
+        408
+      ],
+      "displaySize": [
+        82,
+        123
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "city.documents-archive": {
+      "path": "assets/city/obstacles/documents-archive.png",
+      "runtimePath": "assets/finished/city.documents-archive.png",
+      "sourceSize": [
+        266,
+        489
+      ],
+      "displaySize": [
+        88,
+        163
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "city.documents-terrace": {
+      "path": "assets/city/obstacles/documents-terrace.png",
+      "runtimePath": "assets/finished/city.documents-terrace.png",
+      "sourceSize": [
+        226,
+        611
+      ],
+      "displaySize": [
+        74,
+        200
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "forest.pile-leaves": {
+      "path": "assets/forest/obstacles/pile-leaves.png",
+      "runtimePath": "assets/finished/forest.pile-leaves.png",
+      "sourceSize": [
+        454,
+        140
+      ],
+      "displaySize": [
+        56,
+        28
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "forest.pile-cones": {
+      "path": "assets/forest/obstacles/pile-cones.png",
+      "runtimePath": "assets/finished/forest.pile-cones.png",
+      "sourceSize": [
+        442,
+        204
+      ],
+      "displaySize": [
+        65,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "forest.pile-bark": {
+      "path": "assets/forest/obstacles/pile-bark.png",
+      "runtimePath": "assets/finished/forest.pile-bark.png",
+      "sourceSize": [
+        383,
+        228
+      ],
+      "displaySize": [
+        75,
+        88
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "forest.pile-logs": {
+      "path": "assets/forest/obstacles/pile-logs.png",
+      "runtimePath": "assets/finished/forest.pile-logs.png",
+      "sourceSize": [
+        431,
+        300
+      ],
+      "displaySize": [
+        82,
+        123
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "forest.pile-cairn": {
+      "path": "assets/forest/obstacles/pile-cairn.png",
+      "runtimePath": "assets/finished/forest.pile-cairn.png",
+      "sourceSize": [
+        428,
+        482
+      ],
+      "displaySize": [
+        88,
+        163
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "forest.pile-stump": {
+      "path": "assets/forest/obstacles/pile-stump.png",
+      "runtimePath": "assets/finished/forest.pile-stump.png",
+      "sourceSize": [
+        425,
+        577
+      ],
+      "displaySize": [
+        74,
+        200
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "shared.won-10": {
+      "path": "assets/shared/coins/won-10.png",
+      "runtimePath": "assets/finished/shared.won-10.png",
+      "sourceSize": [
+        553,
+        571
+      ],
+      "displaySize": [
+        28,
+        28
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "animation": "static"
+    },
+    "shared.won-50": {
+      "path": "assets/shared/coins/won-50.png",
+      "runtimePath": "assets/finished/shared.won-50.png",
+      "sourceSize": [
+        559,
+        571
+      ],
+      "displaySize": [
+        30,
+        30
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "animation": "static"
+    },
+    "shared.won-100": {
+      "path": "assets/shared/coins/won-100.png",
+      "runtimePath": "assets/finished/shared.won-100.png",
+      "sourceSize": [
+        584,
+        605
+      ],
+      "displaySize": [
+        32,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "animation": "static"
+    },
+    "shared.won-500": {
+      "path": "assets/shared/coins/won-500.png",
+      "runtimePath": "assets/finished/shared.won-500.png",
+      "sourceSize": [
+        602,
+        610
+      ],
+      "displaySize": [
+        35,
+        35
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "animation": "static"
+    },
+    "city.person-deskHost-arm": {
+      "path": "assets/city/people/deskHost-arm.png",
+      "runtimePath": "assets/finished/city.person-deskHost-arm.png",
+      "sourceSize": [
+        146,
+        54
+      ],
+      "displaySize": [
+        43.59241706161137,
+        16.123222748815163
+      ],
+      "anchor": [
+        0.05458904109589021,
+        0.581111111111111
+      ],
+      "pivot": [
+        0.05458904109589021,
+        0.581111111111111
+      ],
+      "animation": "sleeve hinge"
+    },
+    "city.person-deskHost": {
+      "path": "assets/city/people/deskHost.png",
+      "runtimePath": "assets/finished/city.person-deskHost.png",
+      "sourceSize": [
+        321,
+        422
+      ],
+      "displaySize": [
+        95.844,
+        126
+      ],
+      "anchor": [
+        0.1459,
+        1
+      ],
+      "pivot": [
+        0.1459,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.57,
+        0.29,
+        1
+      ]
+    },
+    "city.person-speaker-arm": {
+      "path": "assets/city/people/speaker-arm.png",
+      "runtimePath": "assets/finished/city.person-speaker-arm.png",
+      "sourceSize": [
+        125,
+        81
+      ],
+      "displaySize": [
+        38.0952380952381,
+        24.685714285714287
+      ],
+      "anchor": [
+        0.9362399999999999,
+        0.6456790123456791
+      ],
+      "pivot": [
+        0.9362399999999999,
+        0.6456790123456791
+      ],
+      "animation": "sleeve hinge"
+    },
+    "city.person-speaker": {
+      "path": "assets/city/people/speaker.png",
+      "runtimePath": "assets/finished/city.person-speaker.png",
+      "sourceSize": [
+        249,
+        420
+      ],
+      "displaySize": [
+        75.886,
+        128
+      ],
+      "anchor": [
+        0.4586,
+        1
+      ],
+      "pivot": [
+        0.4586,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.47,
+        0.265,
+        -1
+      ]
+    },
+    "city.person-passenger-arm": {
+      "path": "assets/city/people/passenger-arm.png",
+      "runtimePath": "assets/finished/city.person-passenger-arm.png",
+      "sourceSize": [
+        151,
+        127
+      ],
+      "displaySize": [
+        35.33251231527093,
+        29.716748768472904
+      ],
+      "anchor": [
+        0.0639735099337748,
+        0.3551181102362204
+      ],
+      "pivot": [
+        0.0639735099337748,
+        0.3551181102362204
+      ],
+      "animation": "sleeve hinge"
+    },
+    "city.person-passenger": {
+      "path": "assets/city/people/passenger.png",
+      "runtimePath": "assets/finished/city.person-passenger.png",
+      "sourceSize": [
+        382,
+        406
+      ],
+      "displaySize": [
+        89.384,
+        95
+      ],
+      "anchor": [
+        0.1654,
+        1
+      ],
+      "pivot": [
+        0.1654,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.63,
+        0.35,
+        1
+      ]
+    },
+    "city.person-clerk-arm": {
+      "path": "assets/city/people/clerk-arm.png",
+      "runtimePath": "assets/finished/city.person-clerk-arm.png",
+      "sourceSize": [
+        125,
+        39
+      ],
+      "displaySize": [
+        34.98803827751196,
+        10.916267942583733
+      ],
+      "anchor": [
+        0.062399999999999865,
+        0.5020512820512824
+      ],
+      "pivot": [
+        0.062399999999999865,
+        0.5020512820512824
+      ],
+      "animation": "sleeve hinge"
+    },
+    "city.person-clerk": {
+      "path": "assets/city/people/clerk.png",
+      "runtimePath": "assets/finished/city.person-clerk.png",
+      "sourceSize": [
+        293,
+        418
+      ],
+      "displaySize": [
+        82.012,
+        117
+      ],
+      "anchor": [
+        0.277,
+        1
+      ],
+      "pivot": [
+        0.277,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.6,
+        0.31,
+        1
+      ]
+    },
+    "city.person-whisperer": {
+      "path": "assets/city/people/whisperer.png",
+      "runtimePath": "assets/finished/city.person-whisperer.png",
+      "sourceSize": [
+        197,
+        422
+      ],
+      "displaySize": [
+        55.552,
+        119
+      ],
+      "anchor": [
+        0.4059,
+        1
+      ],
+      "pivot": [
+        0.4059,
+        1
+      ],
+      "animation": "encounter gesture"
+    },
+    "city.person-caller-arm": {
+      "path": "assets/city/people/caller-arm.png",
+      "runtimePath": "assets/finished/city.person-caller-arm.png",
+      "sourceSize": [
+        140,
+        69
+      ],
+      "displaySize": [
+        42.09790209790209,
+        20.748251748251747
+      ],
+      "anchor": [
+        0.9312857142857143,
+        0.5608695652173912
+      ],
+      "pivot": [
+        0.9312857142857143,
+        0.5608695652173912
+      ],
+      "animation": "sleeve hinge"
+    },
+    "city.person-caller": {
+      "path": "assets/city/people/caller.png",
+      "runtimePath": "assets/finished/city.person-caller.png",
+      "sourceSize": [
+        318,
+        429
+      ],
+      "displaySize": [
+        95.622,
+        129
+      ],
+      "anchor": [
+        0.539,
+        1
+      ],
+      "pivot": [
+        0.539,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.41,
+        0.3,
+        -1
+      ]
+    },
+    "city.person-carrier": {
+      "path": "assets/city/people/carrier.png",
+      "runtimePath": "assets/finished/city.person-carrier.png",
+      "sourceSize": [
+        258,
+        432
+      ],
+      "displaySize": [
+        69.875,
+        117
+      ],
+      "anchor": [
+        0.4426,
+        1
+      ],
+      "pivot": [
+        0.4426,
+        1
+      ],
+      "animation": "encounter gesture"
+    },
+    "city.person-photographer-arm": {
+      "path": "assets/city/people/photographer-arm.png",
+      "runtimePath": "assets/finished/city.person-photographer-arm.png",
+      "sourceSize": [
+        83,
+        111
+      ],
+      "displaySize": [
+        24.071925754060324,
+        32.19257540603248
+      ],
+      "anchor": [
+        0.08963855421686744,
+        0.8321621621621622
+      ],
+      "pivot": [
+        0.08963855421686744,
+        0.8321621621621622
+      ],
+      "animation": "sleeve hinge"
+    },
+    "city.person-photographer": {
+      "path": "assets/city/people/photographer.png",
+      "runtimePath": "assets/finished/city.person-photographer.png",
+      "sourceSize": [
+        268,
+        431
+      ],
+      "displaySize": [
+        77.726,
+        125
+      ],
+      "anchor": [
+        0.4202,
+        1
+      ],
+      "pivot": [
+        0.4202,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.58,
+        0.27,
+        1
+      ]
+    },
+    "city.person-listener": {
+      "path": "assets/city/people/listener.png",
+      "runtimePath": "assets/finished/city.person-listener.png",
+      "sourceSize": [
+        187,
+        419
+      ],
+      "displaySize": [
+        54.449,
+        122
+      ],
+      "anchor": [
+        0.3163,
+        1
+      ],
+      "pivot": [
+        0.3163,
+        1
+      ],
+      "animation": "encounter gesture"
+    },
+    "city.person-latecomer": {
+      "path": "assets/city/people/latecomer.png",
+      "runtimePath": "assets/finished/city.person-latecomer.png",
+      "sourceSize": [
+        292,
+        393
+      ],
+      "displaySize": [
+        92.132,
+        124
+      ],
+      "anchor": [
+        0.3982,
+        1
+      ],
+      "pivot": [
+        0.3982,
+        1
+      ],
+      "animation": "encounter gesture"
+    },
+    "city.person-giverLeft-arm": {
+      "path": "assets/city/people/giverLeft-arm.png",
+      "runtimePath": "assets/finished/city.person-giverLeft-arm.png",
+      "sourceSize": [
+        163,
+        53
+      ],
+      "displaySize": [
+        48.93853427895981,
+        15.912529550827422
+      ],
+      "anchor": [
+        0.04282208588957049,
+        0.5916981132075474
+      ],
+      "pivot": [
+        0.04282208588957049,
+        0.5916981132075474
+      ],
+      "animation": "sleeve hinge"
+    },
+    "city.person-giverLeft": {
+      "path": "assets/city/people/giverLeft.png",
+      "runtimePath": "assets/finished/city.person-giverLeft.png",
+      "sourceSize": [
+        269,
+        423
+      ],
+      "displaySize": [
+        80.764,
+        127
+      ],
+      "anchor": [
+        0.2125,
+        1
+      ],
+      "pivot": [
+        0.2125,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.42,
+        0.32,
+        1
+      ]
+    },
+    "city.person-giverRight-arm": {
+      "path": "assets/city/people/giverRight-arm.png",
+      "runtimePath": "assets/finished/city.person-giverRight-arm.png",
+      "sourceSize": [
+        162,
+        62
+      ],
+      "displaySize": [
+        52.693548387096776,
+        20.166666666666664
+      ],
+      "anchor": [
+        0.9437037037037037,
+        0.6877419354838707
+      ],
+      "pivot": [
+        0.9437037037037037,
+        0.6877419354838707
+      ],
+      "animation": "sleeve hinge"
+    },
+    "city.person-giverRight": {
+      "path": "assets/city/people/giverRight.png",
+      "runtimePath": "assets/finished/city.person-giverRight.png",
+      "sourceSize": [
+        294,
+        372
+      ],
+      "displaySize": [
+        95.629,
+        121
+      ],
+      "anchor": [
+        0.7565,
+        1
+      ],
+      "pivot": [
+        0.7565,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.52,
+        0.37,
+        -1
+      ]
+    },
+    "city.person-poser": {
+      "path": "assets/city/people/poser.png",
+      "runtimePath": "assets/finished/city.person-poser.png",
+      "sourceSize": [
+        214,
+        426
+      ],
+      "displaySize": [
+        61.286,
+        122
+      ],
+      "anchor": [
+        0.7998,
+        1
+      ],
+      "pivot": [
+        0.7998,
+        1
+      ],
+      "animation": "encounter gesture"
+    },
+    "city.person-newcomer": {
+      "path": "assets/city/people/newcomer.png",
+      "runtimePath": "assets/finished/city.person-newcomer.png",
+      "sourceSize": [
+        155,
+        420
+      ],
+      "displaySize": [
+        44.655,
+        121
+      ],
+      "anchor": [
+        0.3026,
+        1
+      ],
+      "pivot": [
+        0.3026,
+        1
+      ],
+      "animation": "encounter gesture"
+    },
+    "city.person-walk0-0": {
+      "path": "assets/city/people/walk0-0.png",
+      "runtimePath": "assets/finished/city.person-walk0-0.png",
+      "sourceSize": [
+        250,
+        419
+      ],
+      "displaySize": [
+        72.792,
+        122
+      ],
+      "anchor": [
+        0.5273,
+        1
+      ],
+      "pivot": [
+        0.5273,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "city.person-walk0-1": {
+      "path": "assets/city/people/walk0-1.png",
+      "runtimePath": "assets/finished/city.person-walk0-1.png",
+      "sourceSize": [
+        164,
+        420
+      ],
+      "displaySize": [
+        47.638,
+        122
+      ],
+      "anchor": [
+        0.6067,
+        1
+      ],
+      "pivot": [
+        0.6067,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "city.person-walk0-2": {
+      "path": "assets/city/people/walk0-2.png",
+      "runtimePath": "assets/finished/city.person-walk0-2.png",
+      "sourceSize": [
+        258,
+        418
+      ],
+      "displaySize": [
+        75.301,
+        122
+      ],
+      "anchor": [
+        0.3943,
+        1
+      ],
+      "pivot": [
+        0.3943,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "city.person-walk0-3": {
+      "path": "assets/city/people/walk0-3.png",
+      "runtimePath": "assets/finished/city.person-walk0-3.png",
+      "sourceSize": [
+        118,
+        419
+      ],
+      "displaySize": [
+        34.358,
+        122
+      ],
+      "anchor": [
+        0.4958,
+        1
+      ],
+      "pivot": [
+        0.4958,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "city.person-walk1-0": {
+      "path": "assets/city/people/walk1-0.png",
+      "runtimePath": "assets/finished/city.person-walk1-0.png",
+      "sourceSize": [
+        248,
+        419
+      ],
+      "displaySize": [
+        73.394,
+        124
+      ],
+      "anchor": [
+        0.369,
+        1
+      ],
+      "pivot": [
+        0.369,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "city.person-walk1-1": {
+      "path": "assets/city/people/walk1-1.png",
+      "runtimePath": "assets/finished/city.person-walk1-1.png",
+      "sourceSize": [
+        146,
+        416
+      ],
+      "displaySize": [
+        43.519,
+        124
+      ],
+      "anchor": [
+        0.4521,
+        1
+      ],
+      "pivot": [
+        0.4521,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "city.person-walk1-2": {
+      "path": "assets/city/people/walk1-2.png",
+      "runtimePath": "assets/finished/city.person-walk1-2.png",
+      "sourceSize": [
+        253,
+        418
+      ],
+      "displaySize": [
+        75.053,
+        124
+      ],
+      "anchor": [
+        0.3636,
+        1
+      ],
+      "pivot": [
+        0.3636,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "city.person-walk1-3": {
+      "path": "assets/city/people/walk1-3.png",
+      "runtimePath": "assets/finished/city.person-walk1-3.png",
+      "sourceSize": [
+        146,
+        416
+      ],
+      "displaySize": [
+        43.519,
+        124
+      ],
+      "anchor": [
+        0.4315,
+        1
+      ],
+      "pivot": [
+        0.4315,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "city.person-table": {
+      "path": "assets/city/people/table.png",
+      "runtimePath": "assets/finished/city.person-table.png",
+      "sourceSize": [
+        421,
+        241
+      ],
+      "displaySize": [
+        112,
+        73
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "furniture / hand prop",
+      "supportRadius": 44.800000000000004
+    },
+    "city.person-bench": {
+      "path": "assets/city/people/bench.png",
+      "runtimePath": "assets/finished/city.person-bench.png",
+      "sourceSize": [
+        426,
+        164
+      ],
+      "displaySize": [
+        100,
+        40
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "furniture / hand prop",
+      "supportRadius": 40.0
+    },
+    "city.person-book": {
+      "path": "assets/city/people/book.png",
+      "runtimePath": "assets/finished/city.person-book.png",
+      "sourceSize": [
+        419,
+        213
+      ],
+      "displaySize": [
+        35,
+        14
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "furniture / hand prop"
+    },
+    "city.person-bag": {
+      "path": "assets/city/people/bag.png",
+      "runtimePath": "assets/finished/city.person-bag.png",
+      "sourceSize": [
+        323,
+        278
+      ],
+      "displaySize": [
+        25,
+        21
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "furniture / hand prop"
+    },
+    "forest.person-deskHost-arm": {
+      "path": "assets/forest/people/deskHost-arm.png",
+      "runtimePath": "assets/finished/forest.person-deskHost-arm.png",
+      "sourceSize": [
+        153,
+        69
+      ],
+      "displaySize": [
+        42.44055944055944,
+        19.13986013986014
+      ],
+      "anchor": [
+        0.058496732026143715,
+        0.7209420289855073
+      ],
+      "pivot": [
+        0.058496732026143715,
+        0.7209420289855073
+      ],
+      "animation": "sleeve hinge"
+    },
+    "forest.person-deskHost": {
+      "path": "assets/forest/people/deskHost.png",
+      "runtimePath": "assets/finished/forest.person-deskHost.png",
+      "sourceSize": [
+        335,
+        429
+      ],
+      "displaySize": [
+        92.925,
+        119
+      ],
+      "anchor": [
+        0.3116,
+        1
+      ],
+      "pivot": [
+        0.3116,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.57,
+        0.405,
+        1
+      ]
+    },
+    "forest.person-speaker-arm": {
+      "path": "assets/forest/people/speaker-arm.png",
+      "runtimePath": "assets/finished/forest.person-speaker-arm.png",
+      "sourceSize": [
+        124,
+        126
+      ],
+      "displaySize": [
+        34.97435897435897,
+        35.53846153846154
+      ],
+      "anchor": [
+        0.06516129032258075,
+        0.8004761904761906
+      ],
+      "pivot": [
+        0.06516129032258075,
+        0.8004761904761906
+      ],
+      "animation": "sleeve hinge"
+    },
+    "forest.person-speaker": {
+      "path": "assets/forest/people/speaker.png",
+      "runtimePath": "assets/finished/forest.person-speaker.png",
+      "sourceSize": [
+        322,
+        429
+      ],
+      "displaySize": [
+        90.821,
+        121
+      ],
+      "anchor": [
+        0.2755,
+        1
+      ],
+      "pivot": [
+        0.2755,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.64,
+        0.34,
+        1
+      ]
+    },
+    "forest.person-passenger-arm": {
+      "path": "assets/forest/people/passenger-arm.png",
+      "runtimePath": "assets/finished/forest.person-passenger-arm.png",
+      "sourceSize": [
+        118,
+        70
+      ],
+      "displaySize": [
+        26.28436018957346,
+        15.592417061611375
+      ],
+      "anchor": [
+        0.05762711864406765,
+        0.5017142857142858
+      ],
+      "pivot": [
+        0.05762711864406765,
+        0.5017142857142858
+      ],
+      "animation": "sleeve hinge"
+    },
+    "forest.person-passenger": {
+      "path": "assets/forest/people/passenger.png",
+      "runtimePath": "assets/finished/forest.person-passenger.png",
+      "sourceSize": [
+        278,
+        422
+      ],
+      "displaySize": [
+        61.924,
+        94
+      ],
+      "anchor": [
+        0.7801,
+        1
+      ],
+      "pivot": [
+        0.7801,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.6,
+        0.46,
+        1
+      ]
+    },
+    "forest.person-clerk-arm": {
+      "path": "assets/forest/people/clerk-arm.png",
+      "runtimePath": "assets/finished/forest.person-clerk-arm.png",
+      "sourceSize": [
+        103,
+        194
+      ],
+      "displaySize": [
+        27.657407407407412,
+        52.092592592592595
+      ],
+      "anchor": [
+        0.07902912621359211,
+        0.41505154639175246
+      ],
+      "pivot": [
+        0.07902912621359211,
+        0.41505154639175246
+      ],
+      "animation": "sleeve hinge"
+    },
+    "forest.person-clerk": {
+      "path": "assets/forest/people/clerk.png",
+      "runtimePath": "assets/finished/forest.person-clerk.png",
+      "sourceSize": [
+        306,
+        432
+      ],
+      "displaySize": [
+        82.167,
+        116
+      ],
+      "anchor": [
+        0.2147,
+        1
+      ],
+      "pivot": [
+        0.2147,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.69,
+        0.36,
+        1
+      ]
+    },
+    "forest.person-whisperer-arm": {
+      "path": "assets/forest/people/whisperer-arm.png",
+      "runtimePath": "assets/finished/forest.person-whisperer-arm.png",
+      "sourceSize": [
+        134,
+        115
+      ],
+      "displaySize": [
+        22.083798882681563,
+        18.952513966480446
+      ],
+      "anchor": [
+        0.05970149253731343,
+        0.7125217391304348
+      ],
+      "pivot": [
+        0.05970149253731343,
+        0.7125217391304348
+      ],
+      "animation": "sleeve hinge"
+    },
+    "forest.person-whisperer": {
+      "path": "assets/forest/people/whisperer.png",
+      "runtimePath": "assets/finished/forest.person-whisperer.png",
+      "sourceSize": [
+        315,
+        358
+      ],
+      "displaySize": [
+        51.913,
+        59
+      ],
+      "anchor": [
+        0.3862,
+        1
+      ],
+      "pivot": [
+        0.3862,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.6,
+        0.43,
+        1
+      ]
+    },
+    "forest.person-caller": {
+      "path": "assets/forest/people/caller.png",
+      "runtimePath": "assets/finished/forest.person-caller.png",
+      "sourceSize": [
+        275,
+        433
+      ],
+      "displaySize": [
+        72.402,
+        114
+      ],
+      "anchor": [
+        0.4224,
+        1
+      ],
+      "pivot": [
+        0.4224,
+        1
+      ],
+      "animation": "encounter gesture"
+    },
+    "forest.person-carrier": {
+      "path": "assets/forest/people/carrier.png",
+      "runtimePath": "assets/finished/forest.person-carrier.png",
+      "sourceSize": [
+        289,
+        409
+      ],
+      "displaySize": [
+        55.115,
+        78
+      ],
+      "anchor": [
+        0.4035,
+        1
+      ],
+      "pivot": [
+        0.4035,
+        1
+      ],
+      "animation": "encounter gesture"
+    },
+    "forest.person-photographer-arm": {
+      "path": "assets/forest/people/photographer-arm.png",
+      "runtimePath": "assets/finished/forest.person-photographer-arm.png",
+      "sourceSize": [
+        127,
+        129
+      ],
+      "displaySize": [
+        36.794392523364486,
+        37.37383177570093
+      ],
+      "anchor": [
+        0.06645669291338581,
+        0.7937984496124031
+      ],
+      "pivot": [
+        0.06645669291338581,
+        0.7937984496124031
+      ],
+      "animation": "sleeve hinge"
+    },
+    "forest.person-photographer": {
+      "path": "assets/forest/people/photographer.png",
+      "runtimePath": "assets/finished/forest.person-photographer.png",
+      "sourceSize": [
+        312,
+        428
+      ],
+      "displaySize": [
+        90.393,
+        124
+      ],
+      "anchor": [
+        0.3507,
+        1
+      ],
+      "pivot": [
+        0.3507,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.62,
+        0.3,
+        1
+      ]
+    },
+    "forest.person-listener": {
+      "path": "assets/forest/people/listener.png",
+      "runtimePath": "assets/finished/forest.person-listener.png",
+      "sourceSize": [
+        308,
+        310
+      ],
+      "displaySize": [
+        59.613,
+        60
+      ],
+      "anchor": [
+        0.454,
+        1
+      ],
+      "pivot": [
+        0.454,
+        1
+      ],
+      "animation": "encounter gesture"
+    },
+    "forest.person-latecomer": {
+      "path": "assets/forest/people/latecomer.png",
+      "runtimePath": "assets/finished/forest.person-latecomer.png",
+      "sourceSize": [
+        178,
+        398
+      ],
+      "displaySize": [
+        35.332,
+        79
+      ],
+      "anchor": [
+        0.548,
+        1
+      ],
+      "pivot": [
+        0.548,
+        1
+      ],
+      "animation": "encounter gesture"
+    },
+    "forest.person-giverLeft-arm": {
+      "path": "assets/forest/people/giverLeft-arm.png",
+      "runtimePath": "assets/finished/forest.person-giverLeft-arm.png",
+      "sourceSize": [
+        152,
+        56
+      ],
+      "displaySize": [
+        44.39252336448598,
+        16.35514018691589
+      ],
+      "anchor": [
+        0.061315789473684164,
+        0.5935714285714287
+      ],
+      "pivot": [
+        0.061315789473684164,
+        0.5935714285714287
+      ],
+      "animation": "sleeve hinge"
+    },
+    "forest.person-giverLeft": {
+      "path": "assets/forest/people/giverLeft.png",
+      "runtimePath": "assets/finished/forest.person-giverLeft.png",
+      "sourceSize": [
+        348,
+        428
+      ],
+      "displaySize": [
+        101.636,
+        125
+      ],
+      "anchor": [
+        0.3641,
+        1
+      ],
+      "pivot": [
+        0.3641,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.59,
+        0.33,
+        1
+      ]
+    },
+    "forest.person-giverRight-arm": {
+      "path": "assets/forest/people/giverRight-arm.png",
+      "runtimePath": "assets/finished/forest.person-giverRight-arm.png",
+      "sourceSize": [
+        167,
+        87
+      ],
+      "displaySize": [
+        46.91904761904762,
+        24.442857142857143
+      ],
+      "anchor": [
+        0.9436526946107785,
+        0.6298850574712646
+      ],
+      "pivot": [
+        0.9436526946107785,
+        0.6298850574712646
+      ],
+      "animation": "sleeve hinge"
+    },
+    "forest.person-giverRight": {
+      "path": "assets/forest/people/giverRight.png",
+      "runtimePath": "assets/finished/forest.person-giverRight.png",
+      "sourceSize": [
+        309,
+        420
+      ],
+      "displaySize": [
+        86.814,
+        118
+      ],
+      "anchor": [
+        0.6842,
+        1
+      ],
+      "pivot": [
+        0.6842,
+        1
+      ],
+      "animation": "encounter gesture",
+      "sleeve": [
+        0.51,
+        0.39,
+        -1
+      ]
+    },
+    "forest.person-poser": {
+      "path": "assets/forest/people/poser.png",
+      "runtimePath": "assets/finished/forest.person-poser.png",
+      "sourceSize": [
+        246,
+        400
+      ],
+      "displaySize": [
+        49.2,
+        80
+      ],
+      "anchor": [
+        0.3919,
+        1
+      ],
+      "pivot": [
+        0.3919,
+        1
+      ],
+      "animation": "encounter gesture"
+    },
+    "forest.person-newcomer": {
+      "path": "assets/forest/people/newcomer.png",
+      "runtimePath": "assets/finished/forest.person-newcomer.png",
+      "sourceSize": [
+        175,
+        407
+      ],
+      "displaySize": [
+        35.688,
+        83
+      ],
+      "anchor": [
+        0.5289,
+        1
+      ],
+      "pivot": [
+        0.5289,
+        1
+      ],
+      "animation": "encounter gesture"
+    },
+    "forest.person-walk0-0": {
+      "path": "assets/forest/people/walk0-0.png",
+      "runtimePath": "assets/finished/forest.person-walk0-0.png",
+      "sourceSize": [
+        274,
+        425
+      ],
+      "displaySize": [
+        74.141,
+        115
+      ],
+      "anchor": [
+        0.5675,
+        1
+      ],
+      "pivot": [
+        0.5675,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "forest.person-walk0-1": {
+      "path": "assets/forest/people/walk0-1.png",
+      "runtimePath": "assets/finished/forest.person-walk0-1.png",
+      "sourceSize": [
+        191,
+        424
+      ],
+      "displaySize": [
+        51.804,
+        115
+      ],
+      "anchor": [
+        0.5654,
+        1
+      ],
+      "pivot": [
+        0.5654,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "forest.person-walk0-2": {
+      "path": "assets/forest/people/walk0-2.png",
+      "runtimePath": "assets/finished/forest.person-walk0-2.png",
+      "sourceSize": [
+        268,
+        422
+      ],
+      "displaySize": [
+        73.033,
+        115
+      ],
+      "anchor": [
+        0.5037,
+        1
+      ],
+      "pivot": [
+        0.5037,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "forest.person-walk0-3": {
+      "path": "assets/forest/people/walk0-3.png",
+      "runtimePath": "assets/finished/forest.person-walk0-3.png",
+      "sourceSize": [
+        155,
+        424
+      ],
+      "displaySize": [
+        42.04,
+        115
+      ],
+      "anchor": [
+        0.529,
+        1
+      ],
+      "pivot": [
+        0.529,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "forest.person-walk1-0": {
+      "path": "assets/forest/people/walk1-0.png",
+      "runtimePath": "assets/finished/forest.person-walk1-0.png",
+      "sourceSize": [
+        256,
+        390
+      ],
+      "displaySize": [
+        53.826,
+        82
+      ],
+      "anchor": [
+        0.3926,
+        1
+      ],
+      "pivot": [
+        0.3926,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "forest.person-walk1-1": {
+      "path": "assets/forest/people/walk1-1.png",
+      "runtimePath": "assets/finished/forest.person-walk1-1.png",
+      "sourceSize": [
+        157,
+        390
+      ],
+      "displaySize": [
+        33.01,
+        82
+      ],
+      "anchor": [
+        0.465,
+        1
+      ],
+      "pivot": [
+        0.465,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "forest.person-walk1-2": {
+      "path": "assets/forest/people/walk1-2.png",
+      "runtimePath": "assets/finished/forest.person-walk1-2.png",
+      "sourceSize": [
+        259,
+        389
+      ],
+      "displaySize": [
+        54.596,
+        82
+      ],
+      "anchor": [
+        0.3726,
+        1
+      ],
+      "pivot": [
+        0.3726,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "forest.person-walk1-3": {
+      "path": "assets/forest/people/walk1-3.png",
+      "runtimePath": "assets/finished/forest.person-walk1-3.png",
+      "sourceSize": [
+        152,
+        394
+      ],
+      "displaySize": [
+        31.635,
+        82
+      ],
+      "anchor": [
+        0.4441,
+        1
+      ],
+      "pivot": [
+        0.4441,
+        1
+      ],
+      "animation": "four-frame distance-driven walk"
+    },
+    "forest.person-table": {
+      "path": "assets/forest/people/table.png",
+      "runtimePath": "assets/finished/forest.person-table.png",
+      "sourceSize": [
+        426,
+        244
+      ],
+      "displaySize": [
+        112,
+        60
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "furniture / hand prop",
+      "supportRadius": 44.800000000000004
+    },
+    "forest.person-bench": {
+      "path": "assets/forest/people/bench.png",
+      "runtimePath": "assets/finished/forest.person-bench.png",
+      "sourceSize": [
+        426,
+        171
+      ],
+      "displaySize": [
+        100,
+        40
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "furniture / hand prop",
+      "supportRadius": 40.0
+    },
+    "forest.person-book": {
+      "path": "assets/forest/people/book.png",
+      "runtimePath": "assets/finished/forest.person-book.png",
+      "sourceSize": [
+        451,
+        245
+      ],
+      "displaySize": [
+        35,
+        14
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "furniture / hand prop"
+    },
+    "forest.person-bag": {
+      "path": "assets/forest/people/bag.png",
+      "runtimePath": "assets/finished/forest.person-bag.png",
+      "sourceSize": [
+        357,
+        320
+      ],
+      "displaySize": [
+        25,
+        21
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "furniture / hand prop"
+    },
+    "city.office-tray": {
+      "path": "assets/city/obstacles/office-tray.png",
+      "runtimePath": "assets/finished/city.office-tray.png",
+      "sourceSize": [
+        430,
+        249
+      ],
+      "displaySize": [
+        77,
+        39
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "city.office-case": {
+      "path": "assets/city/obstacles/office-case.png",
+      "runtimePath": "assets/finished/city.office-case.png",
+      "sourceSize": [
+        388,
+        308
+      ],
+      "displaySize": [
+        71,
+        76
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "city.office-cart": {
+      "path": "assets/city/obstacles/office-cart.png",
+      "runtimePath": "assets/finished/city.office-cart.png",
+      "sourceSize": [
+        379,
+        333
+      ],
+      "displaySize": [
+        85,
+        124
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "city.office-box-wall": {
+      "path": "assets/city/obstacles/office-box-wall.png",
+      "runtimePath": "assets/finished/city.office-box-wall.png",
+      "sourceSize": [
+        493,
+        524
+      ],
+      "displaySize": [
+        275,
+        284
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "city.office-cabinets": {
+      "path": "assets/city/obstacles/office-cabinets.png",
+      "runtimePath": "assets/finished/city.office-cabinets.png",
+      "sourceSize": [
+        474,
+        513
+      ],
+      "displaySize": [
+        244,
+        308
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "city.office-record-wall": {
+      "path": "assets/city/obstacles/office-record-wall.png",
+      "runtimePath": "assets/finished/city.office-record-wall.png",
+      "sourceSize": [
+        493,
+        540
+      ],
+      "displaySize": [
+        268,
+        367
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "forest.grove-fern": {
+      "path": "assets/forest/obstacles/grove-fern.png",
+      "runtimePath": "assets/finished/forest.grove-fern.png",
+      "sourceSize": [
+        467,
+        179
+      ],
+      "displaySize": [
+        77,
+        39
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "forest.grove-birch": {
+      "path": "assets/forest/obstacles/grove-birch.png",
+      "runtimePath": "assets/finished/forest.grove-birch.png",
+      "sourceSize": [
+        443,
+        249
+      ],
+      "displaySize": [
+        71,
+        76
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "forest.grove-root": {
+      "path": "assets/forest/obstacles/grove-root.png",
+      "runtimePath": "assets/finished/forest.grove-root.png",
+      "sourceSize": [
+        478,
+        337
+      ],
+      "displaySize": [
+        85,
+        124
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "forest.grove-timber": {
+      "path": "assets/forest/obstacles/grove-timber.png",
+      "runtimePath": "assets/finished/forest.grove-timber.png",
+      "sourceSize": [
+        479,
+        449
+      ],
+      "displaySize": [
+        275,
+        284
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "forest.grove-hedge": {
+      "path": "assets/forest/obstacles/grove-hedge.png",
+      "runtimePath": "assets/finished/forest.grove-hedge.png",
+      "sourceSize": [
+        484,
+        455
+      ],
+      "displaySize": [
+        244,
+        308
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "forest.grove-outcrop": {
+      "path": "assets/forest/obstacles/grove-outcrop.png",
+      "runtimePath": "assets/finished/forest.grove-outcrop.png",
+      "sourceSize": [
+        513,
+        472
+      ],
+      "displaySize": [
+        268,
+        367
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "animation": "contact"
+    },
+    "city.car-taxi": {
+      "path": "assets/city/traffic/car-taxi.png",
+      "runtimePath": "assets/finished/city.car-taxi.png",
+      "sourceSize": [
+        745,
+        313
+      ],
+      "displaySize": [
+        250,
+        105.03355704697987
+      ],
+      "anchor": [
+        0.4935,
+        1
+      ],
+      "pivot": [
+        0.4935,
+        1
+      ],
+      "animation": "roll",
+      "axles": [
+        0.206,
+        0.781
+      ],
+      "axleY": 0.803,
+      "wheelDiameter": 0.158
+    },
+    "city.car-post": {
+      "path": "assets/city/traffic/car-post.png",
+      "runtimePath": "assets/finished/city.car-post.png",
+      "sourceSize": [
+        712,
+        386
+      ],
+      "displaySize": [
+        241,
+        130.65449438202248
+      ],
+      "anchor": [
+        0.518,
+        1
+      ],
+      "pivot": [
+        0.518,
+        1
+      ],
+      "animation": "roll",
+      "axles": [
+        0.246,
+        0.79
+      ],
+      "axleY": 0.837,
+      "wheelDiameter": 0.171
+    },
+    "city.car-compact": {
+      "path": "assets/city/traffic/car-compact.png",
+      "runtimePath": "assets/finished/city.car-compact.png",
+      "sourceSize": [
+        702,
+        331
+      ],
+      "displaySize": [
+        196,
+        92.41595441595442
+      ],
+      "anchor": [
+        0.5105,
+        1
+      ],
+      "pivot": [
+        0.5105,
+        1
+      ],
+      "animation": "roll",
+      "axles": [
+        0.195,
+        0.826
+      ],
+      "axleY": 0.795,
+      "wheelDiameter": 0.184
+    },
+    "city.car-wheel": {
+      "path": "assets/city/traffic/car-wheel.png",
+      "runtimePath": "assets/finished/city.car-wheel.png",
+      "sourceSize": [
+        431,
+        443
+      ],
+      "displaySize": [
+        30,
+        30
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "animation": "spin"
+    }
+  }
+}

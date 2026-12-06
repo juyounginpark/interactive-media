@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>종이 행성 · 조명과 실물 비례 검수</title>
+<style>
+body{max-width:1320px;margin:0 auto;padding:3vw;background:#f6f2e9;color:#2d3734;font:16px/1.65 system-ui,sans-serif}
+h1,h2{line-height:1.3}h2{margin-top:2em}a{color:#245641}figure{margin:0}figcaption{padding:.3em 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair img{width:100%;display:block}
+table{border-collapse:collapse}td,th{text-align:left;padding:.6em;border-bottom:1px solid #c4bfb1;vertical-align:top}code{overflow-wrap:anywhere}
+@media(max-width:650px){.pair{grid-template-columns:1fr}body{padding:14px}td,th{padding:.3em}}
+</style>
+<h1>종이 행성의 빛과 크기</h1>
+<p>가로등이 화면 오른쪽에 들어오는 지점에서 카메라, 거리 140.805, 보행 자세, 코인과 시간을 고정했다. 각 쌍은 960×540 실제 게임 화면이다. 왼쪽은 종전 재질과 그림자, 오른쪽은 새 조명을 적용한 화면이다. 이미지를 누르면 원본이 열린다.</p>
+<p><a href="../../">게임 열기</a> · <a href="../../?lighting=off">같은 게임에서 기존 조명 보기</a></p>
+<h2>도시</h2>
+<div class="pair"><figure><a href="lighting/city-off.png"><img alt="도시 기존 조명" src="lighting/city-off.png"></a><figcaption>적용 전</figcaption></figure><figure><a href="lighting/city-on.png"><img alt="창과 작업등을 밝힌 도시" src="lighting/city-on.png"></a><figcaption>적용 후 · 창틀과 전등갓이 발광 영역의 경계를 만든다.</figcaption></figure></div>
+<h2>전환 중간</h2>
+<div class="pair"><figure><a href="lighting/transition-off.png"><img alt="전환 중간 기존 조명" src="lighting/transition-off.png"></a><figcaption>적용 전</figcaption></figure><figure><a href="lighting/transition-on.png"><img alt="조명을 적용한 전환 중간" src="lighting/transition-on.png"></a><figcaption>적용 후 · themeBlend 0.5. 두 환경의 조명을 각 장면에 그린 뒤 합성한다.</figcaption></figure></div>
+<h2>숲</h2>
+<div class="pair"><figure><a href="lighting/forest-off.png"><img alt="숲 기존 조명" src="lighting/forest-off.png"></a><figcaption>적용 전</figcaption></figure><figure><a href="lighting/forest-on.png"><img alt="왼쪽 위에서 햇살이 드는 숲" src="lighting/forest-on.png"></a><figcaption>적용 후 · 전경 가지의 투명 윤곽이 빛줄기를 가리고, 윗면과 단면이 서로 다른 밝기로 읽힌다.</figcaption></figure></div>
+<h2>인물 기준 비례</h2>
+<p>성인 키 1.75m를 145 논리 픽셀로 잡았다. 아이는 약 88px다. 같은 지면의 소품은 미터당 약 83px를 기준으로 원화 종횡비를 보존한다. 배치 시 ±7% 범위의 크기 변주와 지면 곡률에 따른 밑면 삽입량이 적용된다.</p>
+<table><tr><th>장소</th><th>화면 기준</th><th>인물과의 관계</th></tr>
+<tr><td>벤치</td><td>173×65px</td><td>폭 약 2.1m, 등받이까지 약 0.8m</td></tr>
+<tr><td>동네 가로등</td><td>높이 283px</td><td>약 3.4m로 성인의 두 배 가까이 솟는다.</td></tr>
+<tr><td>작업차</td><td>차체 폭 약 250px</td><td>약 3m. 앞뒤 바퀴 간격으로 곡면 접지 높이를 보정한다.</td></tr>
+<tr><td>소형 급수탑 / 소나무</td><td>각각 높이 355 / 326px</td><td>약 4.3 / 3.9m. 같은 장소 데이터를 사용하며 크기는 각각의 실물에 맞춘다.</td></tr></table>
+<h2>조명 제작 및 조절</h2>
+<table><tr><th>도구</th><th>게임에서 확인할 위치</th></tr>
+<tr><td>PixiJS 8.23.0 / pixi-filters 6.1.5 (MIT)</td><td>오프라인에서 GodrayFilter로 빛줄기 원판을, SimpleLightmapFilter로 창문·작업등·게이지의 표면광을, AdvancedBloomFilter로 발광 마스크의 번짐을 출력한다. 기존 AdjustmentFilter의 테마 색 보정과 코인의 DropShadowFilter 가공도 유지한다. <a href="https://github.com/pixijs/filters">PixiJS Filters</a></td></tr>
+<tr><td>NormalMap-Online (MIT)</td><td>우산·코인·기어·배관 모듈·양쪽 디스크·숲 나무 세 종류의 형태를 따라 높이와 AO를 제작했다. 원본 Sobel 셰이더가 높이맵에서 노멀을 계산한다. 원본과 동일한 알파, 크기, 기준점을 사용한다. <a href="https://github.com/cpetry/NormalMap-Online">상류 저장소</a> · <a href="../tools/normalmap-online/LICENSE">사용 허가문</a></td></tr>
+<tr><td>Canvas 2D / Tween.js</td><td>표면 법선을 8개 방향으로 미리 계산한 뒤 두 이웃 방향을 섞는다. 기어와 우산의 회전, 좌우 반전, 인접 광원 위치를 매 프레임 반영한다. 창과 계기판은 각자의 종이판을 따라 움직인다. 캐릭터 접지 그림자는 지면에 남는다. 기존 0.4초 전환과 DOM 점수판을 그대로 사용한다.</td></tr>
+<tr><td>pixijs-light2d 1.0.3 · 격리 시험</td><td>패키지의 선언 라이선스는 MIT이고 피어 의존성은 pixi.js ^8.0.0 및 spine-pixi-v8 ^4.2.0이다. Pixi 8.23.0과 Spine 4.3.13으로 기어를 그렸지만 이 환경에서는 점광원 좌우 이동 시 출력 차이가 0이었다. 런타임 표면 조명은 기존 Canvas에서 처리한다. <a href="https://github.com/haiyoucuv/pixijs-light2d">상류 저장소</a> · <a href="probe_light2d.py">재현 코드</a></td></tr></table>
+<p><a href="../../lighting.json">lighting.json</a>에서 도시·숲의 ambientColor와 ambientStrength, 그림자 색과 투명도를 바꾼다. surface는 종이의 노멀·AO·그림자 거리 및 번짐, sun은 햇빛의 방향·색·빛줄기 세기, lamps는 국소광 색·반경 배율·세기·블룸을 관리한다. emitters 항목은 원본 이미지 기준 중앙 U·V, 발광 타원의 반폭·반높이, 논리 픽셀 반경 순이다.</p>
+<p>단순 색·세기 조절은 저장 후 게임을 새로고침한다. 광원 좌표·반경, 햇빛 각도, 국소 표면광의 노멀 강도, 원화를 변경하면 서버를 켠 상태에서 <code>python art/build_lighting.py</code>로 PNG를 다시 만든다. 제작에 <code>npm ci</code>, Chrome, Python의 Pillow·NumPy·Playwright가 필요하다. <a href="../../assets/lighting/index.json">조명 자산 목록</a> · <a href="../build_lighting.py">제작 스크립트</a></p>
+<h2>실행 검수</h2>
+<p>27개 높이·노멀·AO 맵의 크기와 알파가 각 원본과 일치했다. 기어·행성·우산에 대해 90도 회전과 좌우 반전 후 광원 좌표를 변환한 결과가 기준 명암판과 일치했다. 밝기 비교에 사용한 화면의 평균 RGB는 도시 (137, 143, 151), 중간 (156, 172, 166), 숲 (174, 201, 181)이었다.</p>
+<p><a href="review_lighting.py">같은 구도 캡처 및 명암 검증</a> · <a href="playtest.py">점프·전환·코인·연속 진행 검증</a></p>
+</html>

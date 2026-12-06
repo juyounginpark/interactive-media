@@ -1,0 +1,1112 @@
+[
+  {
+    "theme": "city",
+    "kind": "drain",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "drain",
+    "offset": 0,
+    "gaps": [
+      1,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "drain",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "drain",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "drain",
+    "offset": 0,
+    "gaps": [
+      1,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "drain",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "vent",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "vent",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "vent",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "vent",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "vent",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "vent",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "rest",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "rest",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "rest",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "rest",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "rest",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "rest",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "light",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "light",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "light",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "light",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "light",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "light",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "cabinet",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "cabinet",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "cabinet",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "cabinet",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "cabinet",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "cabinet",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "stack",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "stack",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "stack",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "stack",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "stack",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "stack",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "tower",
+    "offset": 135,
+    "gaps": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "tower",
+    "offset": 0,
+    "gaps": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "tower",
+    "offset": -135,
+    "gaps": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "tower",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "tower",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "tower",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "post",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "post",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "post",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "post",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "post",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "post",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "reel",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "reel",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "reel",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "reel",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "reel",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "reel",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-plate",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-plate",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-plate",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-plate",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-plate",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-plate",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-toolbox",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-toolbox",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-toolbox",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-toolbox",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-toolbox",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-toolbox",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-drain",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-drain",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-drain",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-drain",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-drain",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-drain",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-riser",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-riser",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-riser",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-riser",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-riser",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-riser",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-coil",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-coil",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-coil",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-coil",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-coil",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-coil",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-jack",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-jack",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-jack",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-jack",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-jack",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-jack",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-bricks",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-bricks",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-bricks",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-bricks",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-bricks",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-bricks",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-bollard",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-bollard",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-bollard",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-bollard",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-bollard",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-bollard",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-chock",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-chock",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-chock",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-chock",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-chock",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-chock",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-gate",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-gate",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-gate",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-gate",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-gate",
+    "offset": 0,
+    "gaps": [
+      1,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-gate",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-gust",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-gust",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "verge-gust",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-gust",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-gust",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "forest",
+    "kind": "verge-gust",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "traffic",
+    "offset": 135,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "traffic",
+    "offset": 0,
+    "gaps": [
+      0,
+      0
+    ]
+  },
+  {
+    "theme": "city",
+    "kind": "traffic",
+    "offset": -135,
+    "gaps": [
+      0,
+      0
+    ]
+  }
+]

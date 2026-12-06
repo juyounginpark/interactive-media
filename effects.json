@@ -1,0 +1,41 @@
+{
+  "paperTextureStrength": 0.19,
+  "peopleGrainMultiplier": 1.65,
+  "sceneryDepth": {
+    "far":       {"contrast":0.81,"saturation":0.69,"haze":0.28,"shadow":0.45},
+    "vista":     {"contrast":0.89,"saturation":0.79,"haze":0.19,"shadow":0.60},
+    "mid":       {"contrast":0.92,"saturation":0.85,"haze":0.12,"shadow":0.80},
+    "interior":  {"contrast":0.93,"saturation":0.86,"haze":0.065,"shadow":0.85},
+    "farCurb":   {"contrast":0.86,"saturation":0.76,"haze":0.18,"shadow":0.55},
+    "nearCurb":  {"contrast":1.07,"saturation":1.05,"haze":0,"shadow":1.17}
+  },
+  "grainTileWidth": 145,
+  "shadowOpacity": 0.16,
+  "shadowDistance": 1.8,
+  "contactShadowOpacity": 0.21,
+  "bevelThickness": 1,
+  "cityColorAdjustment": {
+    "saturation": 0.84,
+    "contrast": 1.025,
+    "brightness": 0.99,
+    "blue": 1.015
+  },
+  "forestColorAdjustment": {
+    "saturation": 0.91,
+    "contrast": 0.99,
+    "brightness": 1.035,
+    "red": 1.015
+  },
+  "backgroundBlur": 1.05,
+  "bloomStrength": 0.17,
+  "transitionDuration": 0.4,
+  "umbrellaMotionStrength": 0.037,
+  "bodyRebound": 0.034,
+  "particleDensity": 12,
+  "cityRainStrength": 0.95,
+  "particleOpacity": 0.32,
+  "farCurbScale": 0.90,
+  "playerLight": {"contrast":1.10,"saturation":1.12,"keyLight":0.075,"edgeLight":0.32},
+  "adultScale": 1.07,
+  "childScale": 0.96
+}

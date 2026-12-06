@@ -1,0 +1,21 @@
+{
+  "relief": [
+    "shared.umbrella",
+    "shared.won-10",
+    "shared.won-100",
+    "shared.won-50",
+    "shared.won-500",
+    "city.wheel",
+    "city.module",
+    "city.disc",
+    "forest.disc",
+    "forest.umbrellaPine",
+    "forest.side",
+    "forest.hollowTrunk"
+  ],
+  "emitters": [
+    "city.streetlight",
+    "city.disc",
+    "city.module"
+  ]
+}

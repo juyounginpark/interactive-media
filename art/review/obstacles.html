@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>종이 행성 산책 · 장애물 20종 기획안</title>
+<style>
+*{box-sizing:border-box}body{max-width:1160px;margin:0 auto;padding:clamp(16px,4vw,56px);background:#f6f2e9;color:#293932;font:16px/1.65 system-ui,sans-serif}h1,h2,h3{line-height:1.3}h2{margin:2em 0 .5em;border-top:1px solid #beb9aa;padding-top:1em}p{max-width:84ch}a{color:#255a4d}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:.65em;border-bottom:1px solid #c8c3b5}th{background:#e6e2d6}td:first-child{font-weight:600}caption{text-align:left;margin:.5em 0;color:#46534a}.scroll{overflow-x:auto}table{min-width:660px}code{color:#524633}nav a{display:inline-block;margin:0 1em .3em 0}@media print{body{padding:0}tr{break-inside:avoid}table{min-width:0;font-size:10pt}}
+</style></head><body>
+<h1>종이 행성 산책 · 장애물 20종 기획안</h1>
+<p><strong>게임에 적용한 버전</strong> · 첫 철판, 육교, 검표문에서 규칙을 차례로 익힌 뒤 무작위 코스가 이어진다. <a href="../../">플레이</a> · <a href="#implemented">적용 화면과 검수</a></p>
+<p>발밑에서 접힌 철판이 일어서면 Z로 넘고, 머리 위로 컨베이어가 다가오면 발을 땅에 둔다. 검표문처럼 길 전체를 차지하는 시설은 우산을 든 채 자연스럽게 통과한다. 세 상황을 실루엣만 보고 구분할 수 있게 한다.</p>
+<nav><a href="#jump">점프로 피하는 10종</a><a href="#pass">점프로 피할 수 없는 10종</a><a href="#route">배치와 검수</a></nav>
+<h2>한 번의 점프로 갈 수 있는 거리</h2>
+<p>960×540 화면에서 성인의 키는 약 145px, 아이는 약 88px다. 현재 이동 속도는 초당 113.4px, 점프 초속도는 440px/s, 중력은 990px/s²다. 발은 약 <strong>0.44초 뒤 97.8px</strong>까지 올라가고, <strong>0.89초 뒤 출발점에서 호를 따라 100.8px</strong> 전진한 곳에 착지한다. 전진 거리는 원 둘레를 펴서 잰 길이이고, 높이는 그 지점의 지면 법선 방향으로 잰다. <a href="../../world.js">현재 게임 물리</a></p>
+<p>두 캐릭터에 폭 12px, 발부터 높이 84px의 공통 장애물 판정을 적용했다. 지상 장애물은 발과 양옆 6px로 넘김을 검사한다. 아래 입력 여유를 계산할 때는 위로 4px의 안전 여유를 더했다. 우산 끝과 옷자락은 판정에서 제외한다. 기존 코인 획득 범위는 별도로 유지한다.</p>
+<h2 id="jump">A. Z로 피하는 지상 장애물 10종</h2>
+<p>모두 실제 발이 닿는 보행선에 둔다. 진입 쪽 종이 단면과 바닥의 짧은 접지 그림자로 앞턱을 읽게 한다. 아래 수치는 전체 원화가 아닌 <strong>진행 방향 판정 폭 × 법선 높이</strong>다. 입력 여유는 장애물 하나를 단독 배치했을 때 성공 가능한 Z 입력 구간의 길이다.</p>
+<div class="scroll"><table><thead><tr><th>도시</th><th>숲</th><th>판정 / 입력 여유</th><th>무엇을 보고 언제 뛰는가</th></tr></thead><tbody>
+<tr><td>1. 접힌 보도 철판</td><td>들뜬 나무껍질</td><td>25×12px / 0.49초</td><td>경첩에 붙은 한쪽 끝과 위로 뜬 반대쪽 끝이 쐐기 모양을 만든다. 들린 끝이 발 앞에 닿기 전에 뛴다. 첫 학습용이다.</td></tr>
+<tr><td>2. 잉크 유출 자국</td><td>젖은 진흙 웅덩이</td><td>34×5px / 0.44초</td><td>표면의 반사 대신 들쭉날쭉한 흡수지 테두리로 젖은 폭을 보여 준다. 첫 얼룩에서 뛰어 마른 바닥으로 착지한다.</td></tr>
+<tr><td>3. 넘어진 공구함</td><td>부러진 통나무 마디</td><td>8×24px / 0.57초</td><td>손잡이와 나이테가 옆면을 보인다. 네모난 몸통이 발밑에 들어오는 순간을 읽는다. 도구와 잔가지는 배경 쪽에 붙인다.</td></tr>
+<tr><td>4. 빠진 배수 덮개</td><td>드러난 뿌리 사이의 홈</td><td>39×7px / 0.39초</td><td>두 밝은 입술 사이가 어둡게 파인다. 먼 쪽 턱까지 한 번에 건넌다. 놓치면 안쪽의 종이 받침이 눌리며 발을 받는다.</td></tr>
+<tr><td>5. 소화전 입상관</td><td>부러진 대나무 밑동</td><td>7×31px / 0.54초</td><td>짧고 굵은 수직 실루엣이다. 상단이 발밑을 통과하도록 뛴다. 파이프와 대나무의 절단면이 같은 높이를 가리킨다.</td></tr>
+<tr><td>6. 바닥에 감긴 호스</td><td>둥글게 말린 덩굴</td><td>9×17px / 0.60초</td><td>바닥 쪽 두 고리만 발에 걸린다. 가는 끝은 뒷면으로 빠져나가고, 두 고리를 한 번에 넘으면 전체가 가볍게 풀린다.</td></tr>
+<tr><td>7. 솟아 있는 정비용 잭</td><td>땅을 밀고 나온 죽순</td><td>8×36px / 0.51초</td><td>접근 전 판지 마디가 펴져 최고 높이를 보여 준다. 예고선 이후부터 지나갈 때까지 높이를 고정해 정점 가까이에서 넘게 한다.</td></tr>
+<tr><td>8. 벽돌 두 장</td><td>겹쳐진 징검돌 두 개</td><td>11×13px / 0.61초</td><td>두 앞턱 사이에는 발 하나를 놓을 공간만 보인다. 첫 턱을 기준으로 뛰어 두 번째 돌 바깥에 착지한다. 판정은 한 묶음이다.</td></tr>
+<tr><td>9. 접이식 주차 말뚝</td><td>가시가 남은 어린 그루터기</td><td>6×43px / 0.48초</td><td>가장 높고 좁은 지상 장애물이다. 윗면 가까이 코인 하나를 정렬해 점프 중심을 읽게 한다. 바닥 그림자로 옆 가로등과 구별한다.</td></tr>
+<tr><td>10. 떨어진 화물 고정대</td><td>솔방울 달린 부러진 가지</td><td>11×19px / 0.57초</td><td>앞은 낮고 뒤가 두껍다. 앞끝을 넘긴 뒤에도 착지점까지 폭이 남는다는 것을 뒤쪽의 세워진 단면으로 보여 준다.</td></tr>
+</tbody></table></div>
+<p>주차 말뚝 허들은 양쪽 받침 폭이 19px이고, 가운데 가로대의 진행 방향 두께가 6px다. 발 양옆 6px와 위쪽 여유 4px를 고려하면 가로대 앞면 약 75~20px 전에 점프할 수 있다. 보행선에 칠한 표시에서 뛰면 가로대 중심을 지날 때 정점에 도달한다. 접촉하면 종이가 구겨지고 계속 달린다.</p>
+<h2 id="pass">B. 점프로 피할 수 없는 장애물 10종</h2>
+<p><strong>1~5는 지면으로 지나가야 하는 상부 장애물</strong>이다. 높게 뛰면 윗몸이 닿지만 평소 걸음으로는 안전하다. <strong>6~10은 뛰어도 경로 전체가 통과하는 사건</strong>이다. 정답 입력이 없는 사건에는 손실을 붙이지 않는다. 따라서 “점프가 소용없다”는 이유로 코인을 잃거나 진행이 끊기지 않는다.</p>
+<div class="scroll"><table><thead><tr><th>도시</th><th>숲</th><th>구간 / 대응</th><th>예고와 통과 경험</th></tr></thead><tbody>
+<tr><td>1. 육교 아래 철제 보</td><td>쓰러져 걸린 큰 나무</td><td>폭 138px, 하단 158px / 지상 통과</td><td>양쪽 받침이 보행선 뒤에 서고 굵은 보가 머리 위를 가로지른다. 아래쪽의 빈 통로가 가장 먼저 보인다.</td></tr>
+<tr><td>2. 공장 천장 운반 레일</td><td>덩굴에 매달린 씨주머니 줄</td><td>152px, 하단 163px / 지상 통과</td><td>매달린 상자와 열매가 진행 방향으로 천천히 흔들린다. 판정은 고정된 아래 가이드에 맞추고 움직임은 그 안에 둔다.</td></tr>
+<tr><td>3. 상점의 낮은 차양</td><td>겹쳐 자란 버섯 갓</td><td>122px, 하단 155px / 지상 통과</td><td>겹친 챙이 차례로 그림자를 만든다. 단단한 앞 테두리는 진하게, 우산에 닿아 접히는 천과 갓 안쪽은 옅게 그린다.</td></tr>
+<tr><td>4. 머리 위 송수관</td><td>절벽 사이를 잇는 굵은 뿌리</td><td>130px, 하단 169px / 지상 통과</td><td>관 이음쇠와 뿌리 혹이 통로의 최저점을 표시한다. 다가오기 전에 물방울 한 방울이 가장 낮은 곳에서 떨어진다.</td></tr>
+<tr><td>5. 적재장 셔터 통로</td><td>늘어진 버드나무 발</td><td>145px, 하단 160px / 지상 통과</td><td>판지 셔터와 가지 다발이 멀리서 내려와 멈춘다. 바닥에 길게 남은 밝은 띠로 열려 있는 길을 표시한다.</td></tr>
+<tr><td>6. 역의 회전 검표문</td><td>세 갈래로 벌어지는 씨방문</td><td>바닥 기준선 / 자동 개방</td><td>회전축과 손잡이가 보인다. 발의 진행 거리가 기준선을 넘으면 높이에 관계없이 판이 한 칸 돌아간다. 접힌 면이 다음 장소 그림을 드러낸다.</td></tr>
+<tr><td>7. 세척수 분무 아치</td><td>숲길을 가로지르는 가는 폭포</td><td>폭 130px / 젖은 구간 통과</td><td>물이 연결된 띠로 지면까지 이어진다. 진입하면 우산 위로 방울이 흘러 가장자리에서 떨어진다. 아치는 최고 점프보다 높고 경로는 계속 보인다.</td></tr>
+<tr><td>8. 송풍기 바람길</td><td>두 언덕 사이의 돌풍길</td><td>폭 150px / 바람 통과</td><td>앞서 걸린 리본과 잎이 같은 방향으로 누워 있다. 구간 내내 우산살과 옷자락이 밀리다가 출구에서 천천히 돌아온다. 실제 점프 거리에는 영향을 주지 않는다.</td></tr>
+<tr><td>9. 정비소의 슬랫 커튼</td><td>길을 가로지른 마른 갈대막</td><td>통과면 1개 / 접고 통과</td><td>바닥부터 상단까지 세로 조각이 이어진다. 진입 높이에서 가까운 조각만 앞뒤로 갈라져, 걸으면 아래가 열리고 뛰면 가운데가 열린다.</td></tr>
+<tr><td>10. 철도 하부의 어두운 통로</td><td>속이 빈 거목의 굴</td><td>폭 165px / 터널 통과</td><td>입구부터 출구의 앰버 작업등 또는 반딧불이 보인다. 터널 안에서는 바닥의 점광이 진행 순서로 켜진다. 다음 장애물은 출구가 보이는 구간 뒤에 놓는다.</td></tr>
+</tbody></table></div>
+<p>상부 5종의 폭은 점프 한 번의 전진 거리보다 길다. 판정은 표의 하단부터 최대 점프 때 몸 윗점인 약 182px를 넘어 205px까지 이어진다. 양옆 받침은 후경에 놓는다. 지상에서 우산만 스치면 우산 천이 살짝 접히고, 공통 몸 판정이 닿은 경우에만 종이 보가 한번 떨린다. 상부 예고가 있는 동안 높은 코인을 놓지 않는다.</p>
+<h2 id="route">배치·아트·검수 기준</h2>
+<ol>
+<li><strong>처음 만나는 순서.</strong> 첫 평지에 철판을 단독 배치하고, 다음에는 육교 아래 바닥에 코인을 둔다. 세 번째에 씨방문·검표문을 두어 입력 없이 통과하는 경험을 준다. 세 규칙을 경험한 뒤부터 무작위 배치를 시작한다.</li>
+<li><strong>예고 거리.</strong> 진입점 최소 170px 전, 약 1.5초 전에 앞턱·통로·축 중 하나가 읽혀야 한다. 솟거나 내려오는 물체는 그 전에 동작을 마친다. 화면 오른쪽 건물이나 가지가 예고를 덮는 자리에서는 다음 후보 지점으로 미룬다.</li>
+<li><strong>연속 배치.</strong> 판정이 끝난 지점부터 다음 진입점까지 최소 150px를 비운다. 점프 직후 지상 통과가 필요한 조합은 190px 이상 둔다. 같은 실루엣은 최근 4개에서 제외하고 점프 요구는 최대 두 번까지만 잇는다. 예시 순서는 철판 → 송풍기 → 육교 → 주차 말뚝이다.</li>
+<li><strong>그림과 판정의 기준.</strong> 지상형은 발과 같은 보행선에 꽂고, 상부형은 길 양끝 지지대와 빈 통로를 한눈에 보이게 그린다. 큰 장식과 지나가는 작업차는 기존 앞뒤 차로에 둔다. 코인·플레이어보다 앞에서 화면을 가리는 조각은 커튼처럼 통과 반응이 필요한 순간에만 쓴다.</li>
+<li><strong>공유 월드.</strong> 논리 오브젝트 하나에 도시·숲 원화와 공통 진입 거리, 폭, 높이, 통과 상태를 둔다. 판정은 누적 호 거리와 발의 법선 높이로 수행한다. Space를 누르거나 놓아도 충돌 면과 이미 재생된 통과 효과가 이어진다. 양쪽 원화와 그림자·발광에 기존 <code>themeBlend</code>를 사용한다.</li>
+<li><strong>우선 제작 6종.</strong> 철판·잉크 자국·주차 말뚝으로 낮은 턱, 폭, 높이를 시험한다. 육교·검표문·슬랫 커튼으로 지상 통과, 강제 통과, 점프 높이에 따른 시각 반응을 시험한다. 벽돌과 고정대는 초기에 역할이 겹치므로 폭 차이를 실제로 읽을 수 있을 때 추가한다.</li>
+</ol>
+<p>프로토타입의 합격 기준은 A 10종 각각을 두 테마에서 지정한 입력 구간으로 넘길 수 있는 것, B 1~5를 Z 없이 모두 통과하는 것, B 6~10을 최고점에서 지나도 해당 사건이 한 번 발생하는 것이다. 충돌 순간에 Space를 반대로 입력해도 결과와 코인 수는 같아야 한다.</p>
+<p><a href="lighting.html">인물 기준 소품 비례와 조명 검수</a> · <a href="disc-depth.html">행성 표면 레이어 기획</a></p>
+<h2 id="implemented">적용 화면과 검수</h2>
+<p><a href="road-layout.html">최신 배치 기획과 실행 화면 · 횡단형 9종과 중앙 진행형 11종</a>. 아래는 노면 표시를 사용하던 이전 시안의 검토 기록이다.</p>
+<p><a href="occlusion.html">도로 앞기둥·허들·커튼이 주인공을 가리는 순간의 수정 전후 비교</a></p>
+<p>철판·물웅덩이·배수구는 노면을 가로지르고, 말뚝·상자 같은 지상 장애물은 앞뒤 받침을 이은 허들로 보인다. 상부 구조와 통과문도 도로의 양쪽 가장자리에 맞춰 투영했다. 원화의 투명 윤곽에는 크림색 종이 섬유와 얇은 크라프트지를 덧댔다. 도시에서는 원경과 근경에 비가 내리고, 지면과 우산 끝에 작은 물방울이 생긴다.</p>
+<style>.captures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.captures figure{margin:0}.captures img{width:100%;display:block}.captures figcaption{font-size:.9em}@media(max-width:650px){.captures{grid-template-columns:1fr}}</style>
+<h3 id="second-review">재검토 · 달리면서 먼저 보이는 것</h3>
+<p>같은 시드에서 같은 장애물 중심까지의 거리를 고정해 비교했다. 배치 규칙이 바뀌면서 일부 배경과 코인 위치도 달라졌다. 처음 버전에서는 도시의 트럭이 사람보다 먼저 눈에 들어왔고, 숲의 상부 장애물에는 점프할 수 있을 것처럼 빈 공간이 보였다.</p>
+<div class="captures">
+<figure><img src="obstacle-frames/previous-hurdle-city.jpg" alt="이전에는 트럭과 허들이 겹쳤다"><figcaption>이전 · 트럭 바퀴와 허들 받침이 겹친다.</figcaption></figure>
+<figure><img src="obstacle-frames/hurdle-city.jpg" alt="트럭이 빠진 구간의 허들"><figcaption>현재 · 트럭의 통과 시점과 다음 장애물의 예고 구간을 분리했다.</figcaption></figure>
+<figure><img src="obstacle-frames/previous-overhead-forest.jpg" alt="이전 숲의 얇은 상부 테두리"><figcaption>이전 · 충돌 구간을 둘러싼 가느다란 테두리만 보인다.</figcaption></figure>
+<figure><img src="obstacle-frames/overhead-forest.jpg" alt="나무 지붕이 머리 위 구간을 채운 모습"><figcaption>현재 · 앞뒤 목재 단면과 이어진 지붕이 머리 위 충돌 구간을 보여 준다.</figcaption></figure>
+<figure><img src="obstacle-frames/previous-ground-city.jpg" alt="이전 회색 철판과 도로"><figcaption>이전 · 철판의 윗장과 앞단이 떨어져 보인다.</figcaption></figure>
+<figure><img src="obstacle-frames/ground-city.jpg" alt="접힌 단면이 이어진 철판과 도약 표시"><figcaption>현재 · 같은 단면을 도로 폭까지 이어 붙이고, 도약 지점에 황토색 표시를 넣었다.</figcaption></figure>
+</div>
+<p><strong>작은 화면의 한계.</strong> 480×270에서는 양쪽 받침과 가로대는 읽히지만 공구함·고정대 같은 세부 소재의 차이는 약하다. 노면 표시는 점프 시점을 알려 준다. 이 평가는 실제 렌더 화면과 판정 검사에 근거하며, 처음 접하는 플레이어의 성공률을 측정한 값은 없다. <a href="obstacle-frames/hurdle-city-small.jpg">480×270 원본 캡처</a></p>
+<h3>도시와 숲의 대응</h3>
+<div class="captures">
+<figure><img alt="비 내리는 도시에서 양쪽 말뚝이 가로대로 연결된 장애물" src="obstacle-frames/hurdle-city.jpg"><figcaption>도시 · 도로를 가로지르는 주차 말뚝 허들</figcaption></figure>
+<figure><img alt="앞뒤 그루터기를 나무 가로대로 이은 숲 장애물" src="obstacle-frames/hurdle-forest.jpg"><figcaption>숲 · 같은 위치의 그루터기 허들</figcaption></figure>
+<figure><img alt="도시 철판 앞" src="obstacle-frames/ground-city.jpg"><figcaption>지상형 · 접힌 보도 철판</figcaption></figure>
+<figure><img alt="숲 나무껍질 앞" src="obstacle-frames/ground-forest.jpg"><figcaption>같은 판정 · 들뜬 나무껍질</figcaption></figure>
+<figure><img alt="도시 육교 아래로 걷는 성인" src="obstacle-frames/overhead-city.jpg"><figcaption>상부형 · 육교 아래로 지상 통과</figcaption></figure>
+<figure><img alt="숲의 나무 아래로 걷는 아이" src="obstacle-frames/overhead-forest.jpg"><figcaption>같은 판정 · 쓰러진 나무 아래</figcaption></figure>
+<figure><img alt="도시 슬랫이 갈라지는 화면" src="obstacle-frames/curtain-city.jpg"><figcaption>통과형 · 진입 높이에서 슬랫이 열림</figcaption></figure>
+<figure><img alt="숲의 갈대막 통과" src="obstacle-frames/curtain-forest.jpg"><figcaption>같은 사건 · 갈대막 통과</figcaption></figure>
+</div>
+<p>45개 시드로 배치 간격·최근 4종 재등장 제한·연속 점프 횟수·상부 구간의 코인 높이를 검사했다. 20종 각각에 걷기와 점프를 적용하고 도시·숲·전환 중 세 조건에서 같은 결과가 나오는지 120가지 조합을 검수했다. Z 입력으로 첫 철판을 넘는 동안 Space를 눌렀다 놓는 브라우저 검사도 포함한다. <a href="test_obstacles.py">검수 스크립트</a></p>
+<p>기획표의 크기, 공통 몸 판정, 장애물 사이 간격은 <a href="../../obstacles.json">장애물 설정</a>에서 조절한다. 새로운 도시·숲 원화는 내장 ImageGen으로 생성한 투명 원본 4장을 40개의 개별 PNG로 분리한 뒤 기존 종이 섬유와 색 보정을 적용했다. <a href="../sources/obstacle-prompts.txt">생성 프롬프트</a> · <a href="../../manifest.json">최종 리소스 목록 및 기준점</a></p>
+</body></html>

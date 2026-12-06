@@ -1,0 +1,49 @@
+name: Deploy game to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Assemble the playable site
+        run: |
+          mkdir -p _site/assets/shared
+          cp index.html *.js effects.json landmarks.json lighting.json manifest.json obstacles.json _site/
+          cp -R assets/finished assets/lighting _site/assets/
+          cp -R assets/shared/particles _site/assets/shared/
+          cp -R vendor _site/
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          site = Path('_site')
+          assets = json.loads((site / 'manifest.json').read_text())['assets']
+          for asset in assets.values():
+              if not (site / asset['runtimePath']).is_file():
+                  raise FileNotFoundError(asset['runtimePath'])
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4

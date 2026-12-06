@@ -1,0 +1,114 @@
+{
+  "bodyHalfWidth": 6,
+  "colliderScale": 0.7,
+  "cityHit": {"lossFraction": 0.15, "speedMultiplier": 0.62, "recoverySeconds": 0.8},
+  "firstEntry": 235,
+  "warning": 170,
+  "minimumGap": 150,
+  "restGap": 270,
+  "gapJitter": 125,
+  "wallWarningSeconds": 2.2,
+  "wallEvery": [5,7],
+  "tutorial": [
+    "loose",
+    "folder"
+  ],
+  "types": [
+    {
+      "id": "loose",
+      "layout": "center",
+      "group": "ground",
+      "width": 56,
+      "height": 28,
+      "atlasIndex": 0,
+      "cityAssetId": "city.documents-loose",
+      "forestAssetId": "forest.pile-leaves"
+    },
+    {
+      "id": "folder",
+      "layout": "center",
+      "group": "ground",
+      "width": 65,
+      "height": 54,
+      "atlasIndex": 1,
+      "cityAssetId": "city.documents-folder",
+      "forestAssetId": "forest.pile-cones"
+    },
+    {
+      "id": "clipped",
+      "layout": "center",
+      "group": "ground",
+      "width": 75,
+      "height": 88,
+      "atlasIndex": 2,
+      "cityAssetId": "city.documents-clipped",
+      "forestAssetId": "forest.pile-bark"
+    },
+    {
+      "id": "tied",
+      "layout": "center",
+      "group": "ground",
+      "width": 82,
+      "height": 123,
+      "atlasIndex": 3,
+      "cityAssetId": "city.documents-tied",
+      "forestAssetId": "forest.pile-logs"
+    },
+    {
+      "id": "archive",
+      "layout": "center",
+      "group": "ground",
+      "width": 88,
+      "height": 163,
+      "atlasIndex": 4,
+      "cityAssetId": "city.documents-archive",
+      "forestAssetId": "forest.pile-cairn"
+    },
+    {
+      "id": "terrace",
+      "layout": "center",
+      "group": "ground",
+      "width": 74,
+      "height": 200,
+      "atlasIndex": 5,
+      "cityAssetId": "city.documents-terrace",
+      "forestAssetId": "forest.pile-stump"
+    },
+    {"id":"tray","layout":"center","group":"ground","width":77,"height":39,"sheet":"office-course","atlasIndex":0,"cityAssetId":"city.office-tray","forestAssetId":"forest.grove-fern"},
+    {"id":"file-case","layout":"center","group":"ground","width":71,"height":76,"sheet":"office-course","atlasIndex":1,"cityAssetId":"city.office-case","forestAssetId":"forest.grove-birch"},
+    {"id":"file-cart","layout":"center","group":"ground","width":85,"height":124,"sheet":"office-course","atlasIndex":2,"cityAssetId":"city.office-cart","forestAssetId":"forest.grove-root"},
+    {"id":"box-wall","layout":"center","group":"wall","width":275,"height":284,"sheet":"office-course","atlasIndex":3,"cityAssetId":"city.office-box-wall","forestAssetId":"forest.grove-timber"},
+    {"id":"cabinet-wall","layout":"center","group":"wall","width":244,"height":308,"sheet":"office-course","atlasIndex":4,"cityAssetId":"city.office-cabinets","forestAssetId":"forest.grove-hedge"},
+    {"id":"record-wall","layout":"center","group":"wall","width":268,"height":367,"sheet":"office-course","atlasIndex":5,"cityAssetId":"city.office-record-wall","forestAssetId":"forest.grove-outcrop"}
+  ],
+  "coinTrail": {
+    "baseSpacing": 41,
+    "density": 0.6,
+    "chestHeight": 85,
+    "risePerObstaclePixel": 1.04,
+    "widthScale": 1.24,
+    "landingRoom": 90,
+    "denominations": [
+      {
+        "value": 10,
+        "weight": 840,
+        "size": 28
+      },
+      {
+        "value": 50,
+        "weight": 120,
+        "size": 30
+      },
+      {
+        "value": 100,
+        "weight": 35,
+        "size": 32
+      },
+      {
+        "value": 500,
+        "weight": 5,
+        "size": 35
+      }
+    ]
+  }
+}

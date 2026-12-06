@@ -1,0 +1,808 @@
+[
+  {
+    "id": "drain",
+    "nearCurb": true,
+    "city": [
+      "gutter",
+      120,
+      18
+    ],
+    "forest": [
+      "mossStone",
+      85,
+      28
+    ],
+    "feet": {
+      "city": [
+        [
+          0.08,
+          0.9844
+        ],
+        [
+          0.92,
+          0.9844
+        ]
+      ],
+      "forest": [
+        [
+          0.12,
+          0.9837
+        ],
+        [
+          0.84,
+          0.9919
+        ]
+      ]
+    }
+  },
+  {
+    "id": "vent",
+    "city": [
+      "ventHouse",
+      219,
+      183
+    ],
+    "forest": [
+      "appleTree",
+      297,
+      268
+    ],
+    "feet": {
+      "city": [
+        [
+          0.08,
+          0.9852
+        ],
+        [
+          0.92,
+          0.9882
+        ]
+      ],
+      "forest": [
+        [
+          0.18,
+          0.9973
+        ],
+        [
+          0.28,
+          0.9973
+        ]
+      ]
+    }
+  },
+  {
+    "id": "rest",
+    "nearCurb": true,
+    "city": [
+      "bench",
+      173,
+      65
+    ],
+    "forest": [
+      "fallenLog",
+      171,
+      69
+    ],
+    "feet": {
+      "city": [
+        [
+          0.125,
+          0.987
+        ],
+        [
+          0.885,
+          0.987
+        ]
+      ],
+      "forest": [
+        [
+          0.11,
+          0.988
+        ],
+        [
+          0.85,
+          0.982
+        ]
+      ]
+    }
+  },
+  {
+    "id": "light",
+    "city": [
+      "streetlight",
+      160,
+      283
+    ],
+    "forest": [
+      "lily",
+      38,
+      36
+    ],
+    "feet": {
+      "city": [
+        [
+          0.1,
+          0.9975
+        ],
+        [
+          0.3,
+          0.9975
+        ]
+      ],
+      "forest": [
+        [
+          0.22,
+          0.9971
+        ],
+        [
+          0.36,
+          0.9971
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cabinet",
+    "nearCurb": true,
+    "city": [
+      "cableBox",
+      90,
+      104
+    ],
+    "forest": [
+      "fern",
+      72,
+      63
+    ],
+    "feet": {
+      "city": [
+        [
+          0.07,
+          0.9932
+        ],
+        [
+          0.93,
+          0.9932
+        ]
+      ],
+      "forest": [
+        [
+          0.24,
+          0.9944
+        ],
+        [
+          0.6,
+          0.9972
+        ]
+      ]
+    }
+  },
+  {
+    "id": "platform",
+    "city": [
+      "serviceDeck",
+      186,
+      124
+    ],
+    "forest": [
+      "rootBank",
+      150,
+      65
+    ],
+    "sourceOnly": true
+  },
+  {
+    "id": "stack",
+    "city": [
+      "chimney",
+      107,
+      309
+    ],
+    "forest": [
+      "hollowTrunk",
+      201,
+      205
+    ],
+    "feet": {
+      "city": [
+        [
+          0.09,
+          0.9948
+        ],
+        [
+          0.91,
+          0.9974
+        ]
+      ],
+      "forest": [
+        [
+          0.42,
+          0.9946
+        ],
+        [
+          0.86,
+          0.9946
+        ]
+      ]
+    }
+  },
+  {
+    "id": "line",
+    "city": [
+      "laundry",
+      228,
+      169
+    ],
+    "forest": [
+      "reeds",
+      127,
+      107
+    ],
+    "sourceOnly": true
+  },
+  {
+    "id": "tower",
+    "city": [
+      "waterTower",
+      171,
+      355
+    ],
+    "forest": [
+      "umbrellaPine",
+      346,
+      326
+    ],
+    "feet": {
+      "city": [
+        [
+          0.085,
+          0.9969
+        ],
+        [
+          0.5,
+          0.9922
+        ],
+        [
+          0.91,
+          0.9969
+        ]
+      ],
+      "forest": [
+        [
+          0.22,
+          0.9951
+        ],
+        [
+          0.3,
+          0.9968
+        ]
+      ]
+    }
+  },
+  {
+    "id": "shelter",
+    "city": [
+      "kiosk",
+      232,
+      211
+    ],
+    "forest": [
+      "rockShelter",
+      200,
+      101
+    ],
+    "sourceOnly": true
+  },
+  {
+    "id": "post",
+    "nearCurb": true,
+    "city": [
+      "postbox",
+      47,
+      106
+    ],
+    "forest": [
+      "birdhouse",
+      74,
+      165
+    ],
+    "feet": {
+      "city": [
+        [
+          0.17,
+          0.9921
+        ],
+        [
+          0.8,
+          0.9941
+        ]
+      ],
+      "forest": [
+        [
+          0.445,
+          0.9983
+        ],
+        [
+          0.5,
+          0.9965
+        ]
+      ]
+    }
+  },
+  {
+    "id": "reel",
+    "nearCurb": true,
+    "city": [
+      "cableReel",
+      100,
+      58
+    ],
+    "forest": [
+      "ringStump",
+      84,
+      34
+    ],
+    "feet": {
+      "city": [
+        [
+          0.1,
+          0.9853
+        ],
+        [
+          0.9,
+          0.9795
+        ]
+      ],
+      "forest": [
+        [
+          0.14,
+          0.9724
+        ],
+        [
+          0.85,
+          0.9663
+        ]
+      ]
+    }
+  },
+  {
+    "id": "verge-plate",
+    "atlasCell": [
+      "ground",
+      0
+    ],
+    "nearCurb": true,
+    "feet": {
+      "city": [
+        [
+          0.7965,
+          0.9536
+        ],
+        [
+          0.8779,
+          0.9893
+        ]
+      ],
+      "forest": [
+        [
+          0.2652,
+          0.9757
+        ],
+        [
+          0.4814,
+          0.9811
+        ]
+      ]
+    },
+    "city": [
+      "verge-plate",
+      43,
+      23.3
+    ],
+    "forest": [
+      "verge-plate",
+      35,
+      21.9
+    ]
+  },
+  {
+    "id": "verge-toolbox",
+    "atlasCell": [
+      "ground",
+      2
+    ],
+    "nearCurb": true,
+    "feet": {
+      "city": [
+        [
+          0.5114,
+          0.9583
+        ],
+        [
+          0.6559,
+          0.973
+        ]
+      ],
+      "forest": [
+        [
+          0.2153,
+          0.9906
+        ],
+        [
+          0.4186,
+          0.9591
+        ]
+      ]
+    },
+    "city": [
+      "verge-toolbox",
+      42,
+      32.6
+    ],
+    "forest": [
+      "verge-toolbox",
+      70,
+      37.7
+    ]
+  },
+  {
+    "id": "verge-drain",
+    "atlasCell": [
+      "ground",
+      3
+    ],
+    "nearCurb": true,
+    "feet": {
+      "city": [
+        [
+          0.1833,
+          0.9835
+        ],
+        [
+          0.813,
+          0.9725
+        ]
+      ],
+      "forest": [
+        [
+          0.4208,
+          0.9674
+        ],
+        [
+          0.5759,
+          0.9819
+        ]
+      ]
+    },
+    "city": [
+      "verge-drain",
+      70,
+      23.6
+    ],
+    "forest": [
+      "verge-drain",
+      63,
+      28.7
+    ]
+  },
+  {
+    "id": "verge-riser",
+    "atlasCell": [
+      "ground",
+      4
+    ],
+    "nearCurb": true,
+    "feet": {
+      "city": [
+        [
+          0.1842,
+          0.9936
+        ],
+        [
+          0.8099,
+          0.9936
+        ]
+      ],
+      "forest": [
+        [
+          0.1964,
+          0.9864
+        ],
+        [
+          0.756,
+          0.9864
+        ]
+      ]
+    },
+    "city": [
+      "verge-riser",
+      39,
+      53.8
+    ],
+    "forest": [
+      "verge-riser",
+      15,
+      45.9
+    ]
+  },
+  {
+    "id": "verge-coil",
+    "atlasCell": [
+      "ground",
+      5
+    ],
+    "nearCurb": true,
+    "feet": {
+      "city": [
+        [
+          0.7757,
+          0.9698
+        ],
+        [
+          0.9198,
+          0.9918
+        ]
+      ],
+      "forest": [
+        [
+          0.2115,
+          0.9699
+        ],
+        [
+          0.2508,
+          0.9745
+        ]
+      ]
+    },
+    "city": [
+      "verge-coil",
+      45,
+      33.7
+    ],
+    "forest": [
+      "verge-coil",
+      46,
+      32.6
+    ]
+  },
+  {
+    "id": "verge-jack",
+    "atlasCell": [
+      "ground",
+      6
+    ],
+    "nearCurb": true,
+    "feet": {
+      "city": [
+        [
+          0.2357,
+          0.9924
+        ],
+        [
+          0.707,
+          0.9924
+        ]
+      ],
+      "forest": [
+        [
+          0.1786,
+          0.9839
+        ],
+        [
+          0.7817,
+          0.991
+        ]
+      ]
+    },
+    "city": [
+      "verge-jack",
+      39,
+      31.6
+    ],
+    "forest": [
+      "verge-jack",
+      23,
+      50.9
+    ]
+  },
+  {
+    "id": "verge-bricks",
+    "atlasCell": [
+      "ground",
+      7
+    ],
+    "nearCurb": true,
+    "feet": {
+      "city": [
+        [
+          0.1059,
+          0.9899
+        ],
+        [
+          0.2212,
+          0.9696
+        ]
+      ],
+      "forest": [
+        [
+          0.221,
+          0.9968
+        ],
+        [
+          0.6694,
+          0.9774
+        ]
+      ]
+    },
+    "city": [
+      "verge-bricks",
+      35,
+      19.3
+    ],
+    "forest": [
+      "verge-bricks",
+      52,
+      26.0
+    ]
+  },
+  {
+    "id": "verge-bollard",
+    "atlasCell": [
+      "ground",
+      8
+    ],
+    "nearCurb": true,
+    "feet": {
+      "city": [
+        [
+          0.1853,
+          0.9947
+        ],
+        [
+          0.806,
+          0.9947
+        ]
+      ],
+      "forest": [
+        [
+          0.1401,
+          0.9767
+        ],
+        [
+          0.4892,
+          0.9839
+        ]
+      ]
+    },
+    "city": [
+      "verge-bollard",
+      16,
+      39.2
+    ],
+    "forest": [
+      "verge-bollard",
+      34,
+      40.9
+    ]
+  },
+  {
+    "id": "verge-chock",
+    "atlasCell": [
+      "ground",
+      9
+    ],
+    "nearCurb": true,
+    "feet": {
+      "city": [
+        [
+          0.1335,
+          0.9838
+        ],
+        [
+          0.3708,
+          0.9578
+        ]
+      ],
+      "forest": [
+        [
+          0.4421,
+          0.9712
+        ],
+        [
+          0.495,
+          0.9776
+        ]
+      ]
+    },
+    "city": [
+      "verge-chock",
+      31,
+      20.2
+    ],
+    "forest": [
+      "verge-chock",
+      33,
+      17.0
+    ]
+  },
+  {
+    "id": "verge-gate",
+    "atlasCell": [
+      "crossings",
+      5
+    ],
+    "nearCurb": false,
+    "feet": {
+      "city": [
+        [
+          0.0819,
+          0.994
+        ],
+        [
+          0.3634,
+          0.994
+        ]
+      ],
+      "forest": [
+        [
+          0.3495,
+          0.9928
+        ],
+        [
+          0.4247,
+          0.9928
+        ]
+      ]
+    },
+    "city": [
+      "verge-gate",
+      78,
+      82.3
+    ],
+    "forest": [
+      "verge-gate",
+      42,
+      52.1
+    ]
+  },
+  {
+    "id": "verge-gust",
+    "atlasCell": [
+      "crossings",
+      7
+    ],
+    "nearCurb": false,
+    "feet": {
+      "city": [
+        [
+          0.1624,
+          0.9948
+        ],
+        [
+          0.6661,
+          0.9948
+        ]
+      ],
+      "forest": [
+        [
+          0.1766,
+          0.9916
+        ],
+        [
+          0.6848,
+          0.978
+        ]
+      ]
+    },
+    "city": [
+      "verge-gust",
+      89,
+      92.9
+    ],
+    "forest": [
+      "verge-gust",
+      65,
+      63.5
+    ]
+  }
+]

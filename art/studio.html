@@ -1,0 +1,15 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>종이 행성 · 아트 검수</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#262927;color:#f1efdf;font:15px system-ui;display:grid;grid-template-columns:minmax(0,1fr) 300px;height:100vh}iframe{border:0;width:100%;height:100%}form{padding:18px;overflow:auto}label{display:flex;justify-content:space-between;align-items:center;padding:.3em 0}input{width:67px}fieldset{margin:.8em 0;border:1px solid #666}button{font:inherit;padding:.5em 1em}</style>
+<iframe src="/" title="플레이 화면"></iframe><form><h1>아트 검수</h1><section></section><button>설정 적용</button> <output></output></form>
+<script type="module">
+const data=await (await fetch('/effects.json')).json(),form=document.querySelector('form'),status=document.querySelector('output');
+function fields(obj,root){for(const [key,value] of Object.entries(obj)){
+  if(typeof value==='object'){const group=document.createElement('fieldset'),title=document.createElement('legend');title.textContent=key;group.append(title);root.append(group);fields(value,group);continue}
+  const label=document.createElement('label'),input=document.createElement('input');
+  input.type='number';input.min=0;input.step='any';input.value=value;input.required=true;
+  input.oninput=()=>obj[key]=input.valueAsNumber;label.append(key,input);root.append(label);
+}}
+fields(data,document.querySelector('section'));
+form.onsubmit=async e=>{e.preventDefault();const button=form.querySelector('button');button.disabled=true;status.value='적용 중…';
+ try{const r=await fetch('/art/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw Error();document.querySelector('iframe').contentWindow.location.reload();status.value='적용됨'}catch{status.value='적용 실패'}finally{button.disabled=false}};
+</script></html>

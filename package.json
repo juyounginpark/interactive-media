@@ -1,0 +1,13 @@
+{
+  "name": "game",
+  "version": "1.0.0",
+  "scripts": {},
+  "dependencies": {
+    "@tweenjs/tween.js": "25.0.0"
+  },
+  "devDependencies": {
+    "pixi-filters": "6.1.5",
+    "pixi.js": "8.23.0"
+  },
+  "private": true
+}

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>종이 행성 산책</title>
+<style>*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:#262a2b}body{display:grid;place-items:center}main{width:min(100vw,177.77778vh);aspect-ratio:16/9;position:relative;overflow:hidden}canvas{width:100%;height:100%;display:block;outline:none}output,aside{position:absolute;color:#443b31;background:#f5eedbee;box-shadow:1px 3px 6px #342e3533;font:600 clamp(11px,1.4vw,20px)/1.5 system-ui;padding:.28em .75em;border-radius:3px}output{left:2%;top:3%;display:flex;align-items:center;gap:.4em}output img{width:1.3em}aside{bottom:3%;left:50%;transform:translateX(-50%);white-space:nowrap;transition:opacity 1s}kbd{font:inherit;font-weight:800}
+#game-version{position:absolute;right:1.5%;bottom:2%;padding:.15em .5em;border-radius:3px;background:#f5eedbeb;color:#443b31;font:600 clamp(10px,1vw,14px)/1.4 system-ui;font-variant-numeric:tabular-nums;pointer-events:none}
+#game-version:empty{display:none}
+#camera-controls{position:absolute;right:1.5%;top:3%;display:grid;justify-items:end;gap:3px;color:#372f26;font:600 clamp(10px,1vw,14px)/1.4 system-ui}
+#camera,#camera-status:not(:empty){font:inherit;color:inherit;background:#f5eedbee;padding:.28em .65em;border-radius:3px}#camera{border:1px solid #b5ab97;cursor:pointer}
+@media(max-width:680px){aside{width:max-content;max-width:76%;white-space:normal;text-align:center}}
+</style></head>
+<body><main><canvas tabindex="0" aria-label="종이 행성 산책. Z를 누른 시간으로 점프 높이 조절, 스페이스를 누르는 동안 숲"></canvas><output><img src="assets/finished/shared.won-10.png" alt="코인"><span>0원</span></output><div id="camera-controls"><button type="button" id="camera" aria-pressed="false">카메라 조작 켜기</button><span id="camera-status" role="status"></span></div><aside><kbd>Z</kbd> 누른 만큼 점프　·　<kbd>Space</kbd> 누르는 동안 숲</aside><small id="game-version"></small></main><script type="module" src="game.js"></script></body></html>

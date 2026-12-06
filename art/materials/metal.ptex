@@ -1,0 +1,83 @@
+{
+  "type": "graph",
+  "name": "metal",
+  "label": "metal",
+  "node_position": {
+    "x": 0,
+    "y": 0
+  },
+  "parameters": {},
+  "connections": [
+    {
+      "from": "grain",
+      "to": "tone",
+      "from_port": 0,
+      "to_port": 0
+    },
+    {
+      "from": "tone",
+      "to": "Material",
+      "from_port": 0,
+      "to_port": 0
+    }
+  ],
+  "nodes": [
+    {
+      "name": "grain",
+      "type": "perlin",
+      "node_position": {
+        "x": 0,
+        "y": 0
+      },
+      "parameters": {
+        "scale_x": 12,
+        "scale_y": 100,
+        "persistence": 0.55,
+        "iterations": 3
+      }
+    },
+    {
+      "name": "tone",
+      "type": "colorize",
+      "node_position": {
+        "x": 250,
+        "y": 0
+      },
+      "parameters": {
+        "gradient": {
+          "type": "Gradient",
+          "interpolation": 1,
+          "points": [
+            {
+              "r": 0.33725490196078434,
+              "g": 0.3686274509803922,
+              "b": 0.396078431372549,
+              "a": 1,
+              "pos": 0
+            },
+            {
+              "r": 0.7372549019607844,
+              "g": 0.7529411764705882,
+              "b": 0.7294117647058823,
+              "a": 1,
+              "pos": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Material",
+      "type": "material",
+      "node_position": {
+        "x": 500,
+        "y": 0
+      },
+      "parameters": {
+        "size": 9,
+        "roughness": 1,
+        "metallic": 0
+      }
+    }
+  ]
+}

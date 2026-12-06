@@ -1,0 +1,12 @@
+{
+  "city": {"ambientColor":"#4a6a91","ambientStrength":0.17,"shadowColor":"#293345","shadowOpacity":0.26},
+  "forest": {"ambientColor":"#d9edaf","ambientStrength":0.085,"shadowColor":"#435641","shadowOpacity":0.22},
+  "sun": {"x":-0.46,"y":-0.89,"color":"#fff0bd","rayStrength":0.34},
+  "surface": {"normalStrength":0.66,"aoStrength":0.27,"shadowBlur":2.7,"shadowDistance":2.6},
+  "lamps": {"color":"#ffaf59","spread":1,"strength":0.64,"bloomStrength":0.38},
+  "emitters": {
+    "city.streetlight":[[0.735,0.248,0.067,0.022,90]],
+    "city.disc":[[0.366,0.182,0.012,0.010,91],[0.868,0.444,0.009,0.012,70]],
+    "city.module":[[0.164,0.651,0.027,0.027,64]]
+  }
+}
