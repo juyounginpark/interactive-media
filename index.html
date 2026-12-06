@@ -1,10 +1,84 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>종이 행성 산책</title>
-<style>*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:#262a2b}body{display:grid;place-items:center}main{width:min(100vw,177.77778vh);aspect-ratio:16/9;position:relative;overflow:hidden}canvas{width:100%;height:100%;display:block;outline:none}output,aside{position:absolute;color:#443b31;background:#f5eedbee;box-shadow:1px 3px 6px #342e3533;font:600 clamp(11px,1.4vw,20px)/1.5 system-ui;padding:.28em .75em;border-radius:3px}output{left:2%;top:3%;display:flex;align-items:center;gap:.4em}output img{width:1.3em}aside{bottom:3%;left:50%;transform:translateX(-50%);white-space:nowrap;transition:opacity 1s}kbd{font:inherit;font-weight:800}
-#game-version{position:absolute;right:1.5%;bottom:2%;padding:.15em .5em;border-radius:3px;background:#f5eedbeb;color:#443b31;font:600 clamp(10px,1vw,14px)/1.4 system-ui;font-variant-numeric:tabular-nums;pointer-events:none}
+<style>*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:#262a2b}body{display:grid;place-items:center}main{width:min(100vw,177.77778vh);aspect-ratio:16/9;position:relative;overflow:hidden}canvas{width:100%;height:100%;display:block;outline:none}
+output{position:absolute;right:2%;top:3%;display:flex;align-items:center;gap:.24em;color:#fff5db;font:800 clamp(22px,3.5cqw,54px)/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #3a2c26;pointer-events:none}
+output span{-webkit-text-stroke:.075em #513e33;paint-order:stroke fill}
+output img{width:1.08em;height:1.08em;object-fit:contain;filter:drop-shadow(0 1px 1px #34282199)}
+
+#game-version{text-decoration:none;padding:.15em .5em;border-radius:3px;background:#f5eedbeb;color:#443b31;font:600 clamp(10px,1vw,14px)/1.4 system-ui;font-variant-numeric:tabular-nums}
+#run-clock{--sweep:0deg;width:clamp(80px,13cqw,180px);aspect-ratio:1/1.20;position:absolute;right:1.5%;bottom:2%;filter:drop-shadow(1px 2px 1px #31241e66);pointer-events:none}
+.clock-body{position:absolute;bottom:0;width:100%;aspect-ratio:574/600;isolation:isolate}
+#run-clock img,.clock-indices,.clock-mark{position:absolute;display:block}
+.clock-bell{width:30%;height:auto;top:-10%}
+.clock-bell.left{left:4%;transform:rotate(-30deg)}
+.clock-bell.right{right:4%;transform:scaleX(-1) rotate(-30deg)}
+.clock-face{position:absolute;width:88%;aspect-ratio:1;left:48.6%;top:47.1%;transform:translate(-50%,-50%)}
+.clock-dial,.clock-elapsed,.clock-shell,.clock-indices,.clock-mark,.clock-seam{inset:0;width:100%;height:100%}
+.clock-elapsed{mask-image:conic-gradient(#000 0deg var(--sweep),transparent var(--sweep) 360deg)}
+.clock-seam{position:absolute;transform:rotate(var(--sweep));visibility:hidden}
+#run-clock[data-sweeping] .clock-seam{visibility:visible}
+.clock-seam img{width:4.6%;height:50%;top:0;left:47.6%}
+.clock-mark{background:url("assets/finished/hud/tick.webp") center 12.5% / 1.6% 4.4% no-repeat;transform:rotate(var(--bearing))}
+.clock-mark:nth-child(3n+1){background-position:center 12.9%;background-size:2.25% 7.4%}
+.clock-hand{width:6.5%;height:32.5%;left:46.75%;bottom:50%;transform-origin:50% 100%;transform:rotate(var(--sweep));filter:drop-shadow(.5px .8px .5px #352d274d)}
+.clock-pin{inset:46.7%;width:6.6%;height:6.6%}
 #game-version:empty{display:none}
-#camera-controls{position:absolute;right:1.5%;top:3%;display:grid;justify-items:end;gap:3px;color:#372f26;font:600 clamp(10px,1vw,14px)/1.4 system-ui}
-#camera,#camera-status:not(:empty){font:inherit;color:inherit;background:#f5eedbee;padding:.28em .65em;border-radius:3px}#camera{border:1px solid #b5ab97;cursor:pointer}
-@media(max-width:680px){aside{width:max-content;max-width:76%;white-space:normal;text-align:center}}
+#camera-controls{position:absolute;left:1.5%;top:3%;display:grid;grid-template-columns:auto auto auto;justify-content:start;align-items:center;justify-items:start;max-width:61%;gap:3px .4em;color:#372f26;font:600 clamp(10px,1vw,14px)/1.4 system-ui}
+#camera-status{grid-column:1/-1}
+#camera,#sound,#camera-status:not(:empty){font:inherit;color:inherit;background:#f5eedbee;padding:.28em .65em;border-radius:3px}#camera,#sound{border:1px solid #b5ab97;cursor:pointer}
+main{container-type:inline-size}
+#chat-feed{--forest-chat:0;position:absolute;left:1.7%;bottom:3%;width:40%;pointer-events:none;font:500 clamp(10px,1.27cqw,19px)/1.34 system-ui,sans-serif;color:#312d2a}
+.chat-row{--open:0;display:grid;grid-template-rows:0fr;opacity:var(--open)}
+.chat-clip{overflow:hidden;min-height:0}
+.chat-card{display:grid;padding:.11em .3em .12em 0;transform:translateX(calc((var(--open) - 1)*12px))}
+.chat-face{display:flex;align-items:center;gap:.18em;grid-area:1/1;min-width:0}
+.chat-face.city{opacity:calc(1 - var(--forest-chat))}
+.chat-face.forest{opacity:var(--forest-chat)}
+.chat-avatar{flex:0 0 auto;width:2.25em;aspect-ratio:1;border-radius:31%;background-image:url("assets/finished/chat/profile-atlas.webp");background-size:400% 300%;background-origin:border-box;border:1px solid #48383140;box-shadow:0 1px 2px #221d2840}
+.chat-bubble{position:relative;isolation:isolate;flex:0 1 auto;min-width:0;padding:.47em .75em .5em 1.12em;overflow-wrap:anywhere;word-break:keep-all}
+.chat-bubble:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-image-source:var(--paper);border-image-slice:25 33 16 26 fill;border-image-width:.52em .95em .38em .9em;border-image-repeat:round stretch;filter:drop-shadow(0 1px 1px #39281d45)}
+.chat-bubble strong{font-size:.87em;margin-right:.48em;color:#4b3940;white-space:nowrap}
+.forest .chat-bubble strong{color:#324938}
+@container(max-width:680px){#chat-feed{width:42%;bottom:8%;font-size:clamp(8.5px,1.62cqw,11px)}.chat-avatar{width:1.95em}.chat-card{padding:.06em 0}.chat-bubble{padding:.27em .55em .32em .96em}}
+@media(max-width:680px) and (max-aspect-ratio:4/5){main{overflow:visible}#chat-feed{bottom:calc((100% - 100dvh)/2 + 2dvh);width:min(94%,390px);font-size:clamp(10px,2.8vw,13px)}.chat-avatar{width:2.15em}.chat-bubble{padding:.33em .75em .37em 1.05em}}
+@media(prefers-reduced-motion:reduce){.chat-card{transform:none}}
+#message-flood{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none;color:#322b29;font:500 clamp(12px,1.25vw,21px)/1.25 system-ui,sans-serif}
+.flood-flyer{position:absolute;top:100%;width:max-content;max-width:min(81vw,29em);font-size:1.18em;filter:drop-shadow(0 3px 2px #39281d75);will-change:transform}
+.flood-flyer .chat-bubble{flex:1;padding:.55em .85em .6em 1.12em}
+.flood-flyer strong{display:block}
+.flood-strip{position:absolute;top:100%;will-change:transform}
+.flood-strip .chat-face{height:var(--pitch);position:relative}
+.flood-strip .chat-avatar{position:absolute;left:.12em;z-index:1}
+.flood-strip .chat-bubble{box-sizing:border-box;flex:none;width:calc(100% + 1.6em);margin-left:-.8em;height:calc(100% + .9em);display:flex;flex-direction:column;justify-content:center;padding:.3em 1.2em .35em 3.4em}
+#ending{margin:auto;border:0;background:transparent;color:#3c322b;width:min(82vw,23rem);padding:2.3rem 1.7rem;text-align:center;filter:drop-shadow(2px 5px 6px #1c182575);font-family:system-ui,sans-serif}
+#ending::before{content:'';position:absolute;inset:0;z-index:-1;border-image:url("assets/finished/chat/paper-0.webp") 25 33 16 26 fill / 16px 21px 12px 18px}
+#ending::backdrop{background:#17202b94}
+#ending h1{margin:0;font-size:1.15rem;letter-spacing:.08em;outline:none}
+#ending p{display:flex;align-items:center;justify-content:center;gap:.22em;margin:.4em 0 .55em;font-size:clamp(2rem,6vw,3.5rem);font-weight:800;font-variant-numeric:tabular-nums}
+#ending img{width:.92em;height:.92em}#ending small{font-size:.46em}
+#restart{font:700 1rem system-ui;background:#38584c;color:#fff8e8;border:0;border-radius:3px;padding:.65em 1.8em;cursor:pointer}
+#restart:focus-visible{outline:3px solid #a37631;outline-offset:3px}
+main:has(#ending[open]) :is(#chat-feed,#camera-controls,#run-clock,output){visibility:hidden}
 </style></head>
-<body><main><canvas tabindex="0" aria-label="종이 행성 산책. Z를 누른 시간으로 점프 높이 조절, 스페이스를 누르는 동안 숲"></canvas><output><img src="assets/finished/shared.won-10.png" alt="코인"><span>0원</span></output><div id="camera-controls"><button type="button" id="camera" aria-pressed="false">카메라 조작 켜기</button><span id="camera-status" role="status"></span></div><aside><kbd>Z</kbd> 누른 만큼 점프　·　<kbd>Space</kbd> 누르는 동안 숲</aside><small id="game-version"></small></main><script type="module" src="game.js"></script></body></html>
+<body><main><canvas tabindex="0" aria-label="종이 행성 산책. Z를 누른 시간으로 점프 높이 조절, 스페이스를 누르는 동안 숲, Q로 3분 지점으로 이동"></canvas><output aria-label="점수"><img src="assets/finished/shared.won-10.png" alt=""><span>0</span></output><div id="camera-controls"><a id="game-version" href="assets/finished/audio/credits.html" target="_blank" rel="noopener" aria-label="BLINK audio credits"></a><button type="button" id="camera" aria-pressed="false">카메라 조작 켜기</button><button type="button" id="sound" aria-pressed="false">소리 켜기</button><span id="camera-status" role="status"></span></div><div id="chat-feed" role="log" aria-label="받은 메시지" aria-live="polite"></div>
+  <div id="run-clock" role="meter" aria-label="연속 장벽까지 경과한 시간" aria-valuemin="0" aria-valuenow="0">
+    <div class="clock-body" aria-hidden="true">
+      <img class="clock-bell left" src="assets/finished/hud/bell.webp" alt="">
+      <img class="clock-bell right" src="assets/finished/hud/bell.webp" alt="">
+      <div class="clock-face">
+        <img class="clock-dial" src="assets/finished/hud/dial.webp" alt="">
+        <img class="clock-elapsed" src="assets/finished/hud/red.webp" alt="">
+        <span class="clock-seam"><img src="assets/finished/hud/torn-edge.webp" alt=""></span>
+        <span class="clock-indices"></span>
+        <img class="clock-hand" src="assets/finished/hud/pointer.webp" alt="">
+        <img class="clock-pin" src="assets/finished/hud/pin.webp" alt="">
+      </div>
+      <img class="clock-shell" src="assets/finished/hud/shell.webp" alt="">
+    </div>
+  </div>
+  <dialog id="ending" aria-labelledby="ending-title" aria-describedby="ending-score">
+    <h1 id="ending-title" tabindex="-1" autofocus>최종 점수</h1>
+    <p id="ending-score"><img src="assets/finished/shared.won-10.png" alt=""><span></span><small>원</small></p>
+    <button type="button" id="restart">다시 하기</button>
+  </dialog>
+</main><div id="message-flood" hidden aria-hidden="true"></div><script type="module" src="game.js"></script></body></html>

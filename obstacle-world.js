@@ -11,16 +11,16 @@ export function obstacleRoute(seed,firstCrossing){
     deck:[],wallDeck:[],vehicleDeck:[],lastCar:null,nextWall:5,
     recent:[],groundRun:0,number:0,exit:0,landing:0,trafficAfter:6,opening};
 }
-function nextType(route,random){
+function nextType(route,random,wallRun=false){
   const tutorial=route.opening[route.number];
-  const wall=tutorial?byId.get(tutorial).group==='wall':route.number===route.nextWall;
+  const wall=wallRun||(tutorial?byId.get(tutorial).group==='wall':route.number===route.nextWall);
   const deck=wall?route.wallDeck:route.deck;
   if(!deck.length)deck.push(...(wall?walls:hurdles));
   const fresh=deck.filter(t=>!route.recent.includes(t.id));
-  const choices=fresh.length?fresh:deck;
+  const choices=fresh.length?fresh:(wallRun&&deck.length>1?deck.filter(t=>t.id!==route.recent.at(-1)):deck);
   const selected=tutorial?byId.get(tutorial):choices[Math.floor(random(route)*choices.length)];
   const idx=deck.indexOf(selected);if(idx>=0)deck.splice(idx,1);
-  if(wall)route.nextWall=route.number+rules.wallEvery[0]+Math.floor(random(route)*(rules.wallEvery[1]-rules.wallEvery[0]+1));
+  if(wall&&!wallRun)route.nextWall=route.number+rules.wallEvery[0]+Math.floor(random(route)*(rules.wallEvery[1]-rules.wallEvery[0]+1));
   route.recent=[...route.recent.slice(-3),selected.id];
   return selected;
 }
@@ -84,13 +84,27 @@ function coinTrail(route,o,c,add,random){
 }
 export function populateObstacles(s,far,add,random,c){
   const route=s.obstacleRoute;
+  const start=rules.wallRun.startSeconds;
+  const predictedDistance=t=>s.distance+distanceAtTime(t,c)-distanceAtTime(s.time,c);
+  // Leave a warning window plus time for the previous city's hit slowdown to expire.
+  const reserveFrom=predictedDistance(start-rules.wallWarningSeconds-rules.cityHit.recoverySeconds);
   while(route.exit<far+rules.warning){
-    const spec=nextType(route,random);
-    const rest=route.groundRun>=2;
-    const gap=rest?rules.restGap:rules.minimumGap;
-    route.groundRun=rest?1:route.groundRun+1;
-    let entry=route.number===0?rules.firstEntry:route.exit+gap+random(route)*rules.gapJitter;
-    if(route.number===route.trafficAfter){
+    if(route.waitingForWallRun){
+      if(s.distance<route.exit || s.time-s.lastHitTime<rules.cityHit.recoverySeconds)return;
+      route.waitingForWallRun=false;
+      route.firstWallEntry=predictedDistance(start);
+    }
+    const late=route.firstWallEntry!==undefined;
+    const firstLate=late && route.exit<route.firstWallEntry;
+    const spec=nextType(route,random,late);
+    let entry=late?(firstLate?route.firstWallEntry:route.exit+rules.wallRun.gap):rules.firstEntry;
+    if(!late){
+      const rest=route.groundRun>=2;
+      const gap=rest?rules.restGap:rules.minimumGap;
+      route.groundRun=rest?1:route.groundRun+1;
+      if(route.number>0)entry=route.exit+gap+random(route)*rules.gapJitter;
+    }
+    if(!late && route.number===route.trafficAfter && route.exit+145+rules.warning+105<reserveFrom){
       // Let the entire vehicle pass the runner before the next warning begins.
       const crossing=route.exit+145;
       if(!route.vehicleDeck.length)route.vehicleDeck.push(...vehicles);
@@ -102,14 +116,17 @@ export function populateObstacles(s,far,add,random,c){
       route.trafficAfter+=6+(route.seed>>>8)%4;
     }
     if(spec.group==='wall'){
-      const clearTime=timeAtDistance(route.landing+rules.coinTrail.landingRoom,c);
-      entry=Math.max(entry,distanceAtTime(clearTime+rules.wallWarningSeconds,c));
+      if(!late){
+        const clearTime=timeAtDistance(route.landing+rules.coinTrail.landingRoom,c);
+        entry=Math.max(entry,distanceAtTime(clearTime+rules.wallWarningSeconds,c));
+      }
       const at=entry+spec.width/2,exit=entry+spec.width;
+      if(!late && exit>reserveFrom){route.waitingForWallRun=true;continue}
       const o=add(at,spec.id,'obstacles',0,spec.cityAssetId,spec.forestAssetId);
-      Object.assign(o,{spec,lane:'center',entry,exit,launch:entry,landing:exit,
+      Object.assign(o,{spec,lane:'center',entry,exit,launch:entry,landing:exit,joinedWall:late&&rules.wallRun.gap===0,
         warningAt:distanceAtTime(timeAtDistance(entry,c)-rules.wallWarningSeconds,c),
         collisionType:'wall',result:'ahead',impactAt:null,enteredAt:null});
-      coinTrail(route,o,c,add,random);
+      if(!late||firstLate)coinTrail(route,o,c,add,random);
       route.landing=route.exit=exit;route.number++;route.groundRun=2;
       continue;
     }
@@ -122,9 +139,10 @@ export function populateObstacles(s,far,add,random,c){
     const departure=timeAtDistance(at+halfSpan,c)-crest;
     const hold=Math.min(c.jumpHoldSeconds,rise+Math.max(approach,departure));
     const launch=distanceAtTime(crest-hold,c),landing=distanceAtTime(crest+hold,c);
+    if(landing>reserveFrom){route.waitingForWallRun=true;continue}
     entry=at-spec.width/2;
     const o=add(at,spec.id,'obstacles',0,spec.cityAssetId,spec.forestAssetId);
-    Object.assign(o,{spec,lane:'center',entry,exit:entry+spec.width,lesson:route.opening===rules.tutorial&&route.number<rules.tutorial.length,
+    Object.assign(o,{spec,lane:'center',entry,exit:entry+spec.width,
       collisionType:spec.group,result:'ahead',impactAt:null,enteredAt:null});
     Object.assign(o,{arc:{hold,flight:2*hold},launch,landing});
     coinTrail(route,o,c,add,random);
@@ -140,6 +158,7 @@ export function stepObstacles(s,c,prevDistance,prevHeight,prevVelocity,wasGround
     return dt*(at-start)/(end-start);
   }
   const heightAt=t=>wasGrounded?0:sampleJump(prevHeight,prevVelocity,t,c).height;
+  const vulnerableFrom=(s.forestReturnSafeUntil??-Infinity)-(s.time-dt);
   for(const o of s.objects){
     if(o.layer!=='obstacles'||o.result==='passed')continue;
     const passage=o.spec.group==='passage';
@@ -150,12 +169,15 @@ export function stepObstacles(s,c,prevDistance,prevHeight,prevVelocity,wasGround
     if(o.enteredAt===null){
       o.enteredAt=s.time-dt+a;o.enterHeight=heightAt(a);o.result='inside';
     }
-    if(!passage&&!s.target&&o.impactAt===null){
-      const low=Math.min(heightAt(a),heightAt(b));
+    if(!passage&&!s.target&&o.impactAt===null&&b>=vulnerableFrom){
+      const contactStart=Math.max(a,vulnerableFrom);
+      const low=Math.min(heightAt(contactStart),heightAt(b));
       if(low<=o.spec.height*rules.colliderScale){
         o.impactAt=s.time;s.lastImpact=o.id;
-        s.lastHitTime=s.time;s.lastLoss=Math.round(s.score*rules.cityHit.lossFraction);
-        s.hitDistance=s.distance;s.hitHeight=heightAt(a);
+        s.onSound?.('impact');
+        s.lastHitTime=s.time;
+        s.lastLoss=s.time<rules.wallRun.startSeconds?Math.round(s.score*rules.cityHit.lossFraction):0;
+        s.hitDistance=s.distance;s.hitHeight=heightAt(contactStart);
         s.score-=s.lastLoss;
       }
     }

@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     page.wait_for_function("window.review && document.querySelector('canvas').width>0")
     page.evaluate("""async()=>{const {makeWorld,config}=await import('./world.js');
       Object.assign(review,makeWorld(config,6417));review.objects=[];
-      document.querySelector('aside').hidden=true}""")
+      }""")
     sheet=Image.new("RGB",(6*150,3*165),"#ebe6dc")
     labels=ImageDraw.Draw(sheet)
     for row,blend in enumerate([0,.5,1]):

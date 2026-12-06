@@ -1,0 +1,31 @@
+﻿BLINK — independent paper clock parts, generated with ImageGen.
+
+Shared direction
+Use case: illustration-story. Single flat physical paper cutout for a handmade Korean paper-theatre clock. Orthographic flatbed scan, centered, isolated on actual transparent alpha. Tangible matte paper fibers, soft colored-pencil grain, layered cut edges; dimensional details must be paper. Clean silhouette reads at small size. No text, digits, letters, cast backdrop or extra objects. Only the requested loose part, never an assembled clock. 
+
+assets/finished/hud/dial.webp
+A single plain unmarked circular disk cut from thick warm ivory handmade hanji paper. Subtle legible long fibers, softly mottled cream, a few pale flecks. Entire circle only. No borders, ticks, hands or holes.
+
+assets/finished/hud/tick.webp
+One short narrow rectangular charcoal-brown cardboard dash, oriented strictly upright |. Straight parallel sides, flat square ends, about 4:1 height to width, entirely solid dark brown paper with slightly frayed lighter pulp edges. This is one detached hour marker. Only one.
+
+assets/finished/hud/pin.webp
+A single tiny circular fastener made of honey ochre punched cardboard on a narrow dark-brown craft-paper backing. Subtle cream pencil highlight and warm fibrous matte surface. Filled circular solid paper dot, no hole. Only the loose center pin.
+
+Alarm clock rework — ImageGen direction
+Standalone loose paper-theatre sprite for the lower right of a Korean picture-book game. A very tangible HAND-TORN collage on genuine transparent alpha, front view. The maker deliberately tore broad irregular notches and frays, pale exposed pulp lips, a few lifted corners with underlayer shadow, all plainly visible at eighty pixels tall. Camera-ready, simple readable chunky shape. No text, no typography, no print, no numbers, no object outside the cutout. Light from upper left. 
+
+assets/finished/hud/shell.webp
+Just the EMPTY round housing of a little twin bell alarm clock, with two small splayed kraft feet at bottom. No bells (installed separately), no hammer, no dial, no hands, no markers. Circular opening is empty and TRANSPARENT. A slim ring of weathered muted eucalyptus/grey sage construction paper on a dark warm chipboard silhouette; offset torn ivory and brown inner plies peek out on the right and lower rim. Shape is circular apart from the two short feet. NO perfect machine-machined lines, no brass trim. Interior hole roughly 84 percent of outer diameter. Give the irregular lip and lifted fibers convincing scale.
+
+assets/finished/hud/bell.webp
+A single detached bell from a vintage twin-bell alarm clock made of overlapping pieces of torn grey sage and soft mustard kraft paper, with a short sturdy brown paper mounting stalk below. Front elevation, dome upright and level, widest at flared bottom lip, tiny top nub. Clearly ripped irregular lip and large flecks of exposed ivory pulp. One bell only, not a complete clock, no second bell, no shadow outside the silhouette.
+
+assets/finished/hud/red.webp
+One large circular piece roughly hand torn from muted poppy/brick RED coloured paper. A visibly jagged but broadly circular outer edge plus a pale rosy fiber lip, thick matte scarlet top with smudged red colored pencil. Brighter than wine and much softer than pure digital red; center shows a few coarse fibers. Single solid full red disk with no markings, backing or holes. Transparent beyond the cutout.
+
+assets/finished/hud/pointer.webp
+One detached narrow upright clock hand pointing exactly UP. A slim, long dark graphite handmade paper LOZENGE pointer with a broad pale exposed ivory backing edge along the entire left side so it reads equally well on cream and red. Cut and torn paper layers, simple contrasting silhouette. Tapered pointed tip at upper end, round wider heel at lower end, about 7 times taller than wide. Solid pointer only, no dial or mounting pin.
+
+assets/finished/hud/torn-edge.webp
+Radial seam sampled from the edge fibers of red.webp.

@@ -144,7 +144,7 @@ with sync_playwright() as pw:
         print(counts)
         page.goto('http://127.0.0.1:8765/?crossing=plate')
         page.wait_for_function('window.review && document.querySelector("canvas").width===960')
-        page.evaluate("async()=>{document.querySelector('aside').hidden=true;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}")
+        page.evaluate("async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}")
         page.screenshot(path=str(out/'city-environment-after.jpg'),quality=94)
     assert not errors,errors
 proof.save(out/(label+'.jpg'),quality=95)

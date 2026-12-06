@@ -1,7 +1,7 @@
 {
   "bodyHalfWidth": 6,
   "colliderScale": 0.7,
-  "cityHit": {"lossFraction": 0.15, "speedMultiplier": 0.62, "recoverySeconds": 0.8},
+  "cityHit": {"lossFraction": 0.15, "speedMultiplier": 0.62, "recoverySeconds": 0.8, "forestReturnGraceSeconds": 0.7},
   "firstEntry": 235,
   "warning": 170,
   "minimumGap": 150,
@@ -9,6 +9,7 @@
   "gapJitter": 125,
   "wallWarningSeconds": 2.2,
   "wallEvery": [5,7],
+  "wallRun": {"startSeconds":180,"durationSeconds":27,"chatFloodDelaySeconds":10,"chatSurgeDelaySeconds":20,"gap":0},
   "tutorial": [
     "loose",
     "folder"

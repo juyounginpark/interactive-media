@@ -33,7 +33,7 @@ export function setupCameraInput(button, status, canvas, onInput) {
     const id = ++session;
     running = true;
     button.textContent = '카메라 취소';
-    status.textContent = '카메라 사용을 허용해 주세요.';
+    status.textContent = '';
     try {
       if (!navigator.mediaDevices?.getUserMedia) throw new Error('camera unavailable');
       const input = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:'user',width:{ideal:640},height:{ideal:480}}});
@@ -66,7 +66,7 @@ export function setupCameraInput(button, status, canvas, onInput) {
         if (data.type === 'ready') {
           button.textContent = '카메라 조작 끄기';
           button.setAttribute('aria-pressed','true');
-          status.textContent = '두 눈 1초 감기 · 숲　 주먹 쥐기 · 점프';
+          status.textContent = '';
           raf = requestAnimationFrame(capture);
         } else if (data.type === 'reading') {
           busy = false;
@@ -94,5 +94,5 @@ export function setupCameraInput(button, status, canvas, onInput) {
   }
   button.onclick = () => {canvas.focus(); if (running) stop(); else start();};
   window.addEventListener('pagehide', () => stop());
-  return reset;
+  return {reset,stop};
 }

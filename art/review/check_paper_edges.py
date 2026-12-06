@@ -35,7 +35,6 @@ with sync_playwright() as pw:
                 while(!(site=s.objects.find(o=>o.layer==='obstacles'&&o.kind===kind&&o.at>s.distance+120)))advance(s,1/60,false);
                 while(s.distance<site.at-offset)advance(s,1/120,false);
                 s.themeBlend=blend;
-                document.querySelector('aside').hidden=true;
                 await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
             }""", [kind, blend, offset])
 

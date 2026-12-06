@@ -1,11 +1,14 @@
-import {config as c,fx,makeWorld,advance,jump,releaseJump,position} from './world.js';
+import {config as c,fx,makeWorld,advance,skipToWallRun,jump,releaseJump,position} from './world.js';
 import {roadRing,ringPoint,roadLanes} from './road-geometry.js';
 import {createLighting} from './lighting.js';
-import {drawObstacles,prepareWallBases,unlockPaperSound,playContact} from './obstacle-art.js';
-import {rainfall,umbrellaRain} from './city-rain.js';
+import {drawObstacles,prepareWallBases} from './obstacle-art.js';
+import {createSound} from './sound.js';
+import {rules as obstacleRules} from './obstacle-world.js';
+import {cityWeatherAt,prepareStormClouds,stormClouds,rainfall,umbrellaRain} from './city-rain.js';
 import {setupCameraInput} from './camera-input.js';
 import {drawPeople} from './people.js';
-const GAME_VERSION = '0.23.1';
+import {createChat,chatBeatAt} from './chat-messages.js';
+const GAME_VERSION = '0.50.1';
 const canvas=document.querySelector('canvas'),screen=canvas.getContext('2d'),score=document.querySelector('output span');
 const m=await (await fetch('manifest.json')).json();
 const pendingImages=Object.values(m.assets).values();
@@ -53,11 +56,46 @@ await Promise.all(Object.entries({mist:'assets/shared/particles/smoke_03.png',li
   const image=new Image();image.src=path;await image.decode();particles[k]=image;
 }));
 const firstCrossing=new URLSearchParams(location.search).get('crossing');
-const state=firstCrossing?makeWorld(c,6417,firstCrossing):makeWorld(),keys=new Set();
-const hint=document.querySelector('aside'),originalHint=hint.innerHTML;
-const lessons={loose:'Z를 눌러 앞의 더미를 넘으세요.',folder:'Z를 1초 누르면 가장 높이 뛰어요.',
-  wall:'큰 장벽 · Space를 누르거나 두 눈을 1초 감아 숲으로 통과하세요.'};
-let shownLesson='';
+const newRun=()=>firstCrossing?makeWorld(c,6417,firstCrossing):makeWorld();
+let state=newRun();
+const keys=new Set();
+const runClock=document.querySelector('#run-clock'),clockLimit=obstacleRules.wallRun.startSeconds;
+const endTime=clockLimit+obstacleRules.wallRun.durationSeconds;
+const floodStart=clockLimit+obstacleRules.wallRun.chatFloodDelaySeconds;
+const surgeStart=clockLimit+obstacleRules.wallRun.chatSurgeDelaySeconds;
+const ending=document.querySelector('#ending'),cameraButton=document.querySelector('#camera');
+let resumeCamera=false;
+const sound=createSound(state,clockLimit,fx.cityRainStrength,document.querySelector('#sound'));
+state.onSound=sound.play;
+const feed=document.querySelector('#chat-feed');
+const flood=document.querySelector('#message-flood');
+const vignette=document.createElement('div');
+vignette.className='vignette';vignette.setAttribute('aria-hidden','true');
+vignette.style.opacity=fx.vignette.opacity;canvas.after(vignette);
+const newChat=()=>createChat(feed,forest=>sound.play(forest?'forest-chat':'city-chat'),clockLimit,flood,floodStart,surgeStart);
+let updateChat=newChat();
+const clockIndices=runClock.querySelector('.clock-indices');
+for(let hour=0;hour<12;hour++){
+  const mark=document.createElement('span');
+  mark.className='clock-mark';
+  mark.style.setProperty('--bearing',hour*30+'deg');
+  clockIndices.append(mark);
+}
+runClock.setAttribute('aria-valuemax',clockLimit);
+let lastClockSecond=-1;
+function updateRunClock(time){
+  const elapsed=Math.min(Math.floor(time),clockLimit);
+  if(elapsed===lastClockSecond)return;
+  lastClockSecond=elapsed;
+  runClock.toggleAttribute('data-sweeping',elapsed>0&&elapsed<clockLimit);
+  runClock.style.setProperty('--sweep',(clockLimit>0?360*elapsed/clockLimit:360)+'deg');
+  runClock.setAttribute('aria-valuenow',elapsed);
+  runClock.setAttribute('aria-valuetext',elapsed>=clockLimit?'연속 장벽 시작 · 도시 고정':elapsed+'초 경과');
+}
+const cloudBanks=prepareStormClouds(m.assets['city.cloud'].image);
+const dusk=screen.createLinearGradient(0,0,0,540);
+dusk.addColorStop(0,'#17243e');dusk.addColorStop(.5,'#334763');dusk.addColorStop(1,'#626d83');
+let weather=cityWeatherAt(state.time,fx.cityWeather);
 const lighting=await createLighting(m.assets);
 document.getElementById('game-version').textContent='v '+GAME_VERSION;
 let renderTheme='city',cityLights=[],cameraY=0;
@@ -110,26 +148,35 @@ let eyesClosed=false, fistHeld=false;
 function setGesture(closed,fist){
   if(closed===eyesClosed && fist===fistHeld)return;
   syncWorld(performance.now());
+  if(state.time>=endTime)return;
   if(!keys.has('KeyZ') && fist!==fistHeld){
     if(fist)jump(state);else releaseJump(state);
   }
   eyesClosed=closed;fistHeld=fist;
 }
-const resetCamera=setupCameraInput(document.querySelector('#camera'),document.querySelector('#camera-status'),canvas,setGesture);
-function reset(){syncWorld(performance.now());keys.clear();resetCamera();releaseJump(state)}
+const camera=setupCameraInput(cameraButton,document.querySelector('#camera-status'),canvas,setGesture);
+function reset(){syncWorld(performance.now());keys.clear();camera.reset();if(state.time<endTime)releaseJump(state)}
 canvas.focus();
-canvas.onpointerdown=()=>{canvas.focus();unlockPaperSound()};
+canvas.onpointerdown=()=>{canvas.focus();sound.unlock()};
+document.querySelector('#camera').addEventListener('click',sound.unlock);
 window.addEventListener('blur',reset);canvas.onblur=reset;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
 window.addEventListener('keydown',e=>{
-  if(document.activeElement!==canvas||!['Space','KeyZ'].includes(e.code))return;
+  if(document.activeElement!==canvas||!['Space','KeyZ','KeyQ'].includes(e.code))return;
+  if(e.code==='KeyQ'&&(e.ctrlKey||e.altKey||e.metaKey))return;
   e.preventDefault();if(e.repeat||keys.has(e.code))return;
-  syncWorld(performance.now());unlockPaperSound();keys.add(e.code);if(e.code==='KeyZ'&&!fistHeld)jump(state);
+  syncWorld(performance.now());if(state.time>=endTime)return;
+  sound.unlock();keys.add(e.code);
+  if(e.code==='KeyZ'&&!fistHeld)jump(state);
+  if(e.code==='KeyQ'&&skipToWallRun(state,keys.has('Space')||eyesClosed)){
+    sound.seek(cityWeatherAt(fx.cityRainStrength>0?state.time:0,fx.cityWeather),chatBeatAt(state.time,clockLimit,floodStart,endTime));
+    previous=performance.now();
+  }
 });
 window.addEventListener('keyup',e=>{
   if(!keys.has(e.code))return;
   syncWorld(performance.now());keys.delete(e.code);
-  if(e.code==='KeyZ'&&!fistHeld)releaseJump(state);
+  if(state.time<endTime&&e.code==='KeyZ'&&!fistHeld)releaseJump(state);
 });
 function draw(g,id,x,y,w,h,angle=0,flip=1){
   const a=m.assets[id];w??=a.displaySize[0];h??=a.displaySize[1];
@@ -337,7 +384,7 @@ function render(buffer,t,pass){
     g.save();g.beginPath();g.rect(-2*canopy,-2*canopyH,4*canopy,4*canopyH);
     g.rect((hookX-umbrella.anchor[0])*canopy,(hookY-umbrella.anchor[1])*canopyH,canopy,canopyH);
     g.clip('evenodd');draw(g,'shared.umbrella',0,0,canopy,canopyH);g.restore();
-    if(!forest)umbrellaRain(g,m.assets['shared.umbrella'],canopy,state.time,fx.cityRainStrength);
+    if(!forest)umbrellaRain(g,m.assets['shared.umbrella'],canopy,state.time,fx.cityRainStrength*(1+.16*weather.overcast+.18*weather.night));
     g.restore();
     g.restore();
     paintPose(true);
@@ -362,7 +409,10 @@ function render(buffer,t,pass){
     g.save();g.translate(0,cameraY*(depthShift[layer]??1));
     switch(layer){
       case 'sky':img('sky',0,0);break;
-      case 'cloud':for(const [x,y,w,h] of [[160,105,137,49],[525,81,204,65],[917,62,155,55]])img('cloud',((x-state.distance*.045)%1250+1250)%1250-80,y,w,h);break;
+      case 'cloud':
+        for(const [x,y,w,h] of [[160,105,137,49],[525,81,204,65],[917,62,155,55]])img('cloud',((x-state.distance*.045)%1250+1250)%1250-80,y,w,h);
+        if(!forest)stormClouds(g,state.time,weather,cloudBanks);
+        break;
       case 'far':g.save();g.globalAlpha=forest?.76:.58;repeat('far',549,...m.assets[t+'.far'].displaySize,.075);g.restore();break;
       case 'vista':{
         const period=1150,x=525-(state.distance*.15)%period;
@@ -375,7 +425,13 @@ function render(buffer,t,pass){
       }
       case 'mid':repeat('mid',546,...m.assets[t+'.mid'].displaySize,.255);
         g.translate(0,-cameraY*depthShift.mid);lighting.beams(g);
-        if(!forest)rainfall(g,state.time,outsideFront,false,fx.cityRainStrength,cameraY);break;
+        if(!forest){
+          if(weather.overcast){
+            g.save();g.globalCompositeOperation='multiply';g.fillStyle=dusk;
+            g.globalAlpha=.24*weather.overcast+.65*weather.night;g.fillRect(0,0,960,540);g.restore();
+          }
+          rainfall(g,state.time,outsideFront,false,fx.cityRainStrength,cameraY,weather);
+        }break;
       case 'side':
         if(!forest)break;
         for(const side of [0,1]){
@@ -405,7 +461,7 @@ function render(buffer,t,pass){
         }
         break;
       case 'obstacles':
-        if(!forest){g.save();g.translate(0,-cameraY);rainfall(g,state.time,outsideFront,true,fx.cityRainStrength,cameraY);g.restore()}
+        if(!forest){g.save();g.translate(0,-cameraY);rainfall(g,state.time,outsideFront,true,fx.cityRainStrength,cameraY,weather);g.restore()}
         drawObstacles(g,state,c,draw,forest);break;
       case 'belt':case 'module':case 'wheel':case 'props':
         for(const o of state.objects.filter(o=>o.layer===layer)){
@@ -455,6 +511,11 @@ function render(buffer,t,pass){
   }
   sceneryPlane=undefined;
   if(pass!=='mask')lighting.atmosphere(g,pass==='actor');
+  if(!forest && weather.overcast && (pass==='world'||pass==='front')){
+    // Tint only painted pixels so the near-curb cutouts cannot veil the actor.
+    g.save();g.globalCompositeOperation='source-atop';g.fillStyle='#152440';
+    g.globalAlpha=.075*weather.overcast+.23*weather.night;g.fillRect(0,0,960,540);g.restore();
+  }
   if(pass==='world')lighting.pools(g);
 }
 function coins(g){
@@ -512,14 +573,44 @@ function clearSheet(sheet){
 let previous=performance.now();
 function syncWorld(now){
   let dt=document.hidden?0:Math.max(0,Math.min(.12,(now-previous)/1000));previous=now;
-  while(dt>0){const step=Math.min(dt,1/120);advance(state,step,keys.has('Space')||eyesClosed);dt-=step}
+  dt=Math.min(dt,endTime-state.time);
+  while(dt>0){const step=Math.min(dt,1/120,endTime-state.time);if(step<=0)break;
+    advance(state,step,keys.has('Space')||eyesClosed);dt-=step}
 }
+ending.addEventListener('cancel',e=>e.preventDefault());
+document.querySelector('#restart').addEventListener('click',()=>{
+  if(!ending.open)return;
+  ending.close();
+  state=newRun();state.onSound=sound.play;
+  feed.replaceChildren();feed.hidden=false;feed.style.removeProperty('opacity');
+  flood.replaceChildren();flood.hidden=true;updateChat=newChat();
+  canvas.after(vignette);
+  lastClockSecond=-1;
+  sound.restart(state);canvas.focus();
+  if(resumeCamera)cameraButton.click();
+  previous=performance.now();
+  frame();
+});
 function frame(){
   syncWorld(performance.now());
-  playContact(state.lastImpact);
+  if(state.time>=endTime){
+    ending.querySelector('#ending-score span').textContent=state.score.toLocaleString('ko-KR');
+    resumeCamera=cameraButton.getAttribute('aria-pressed')==='true';
+    keys.clear();eyesClosed=false;fistHeld=false;
+    sound.finish();camera.stop();ending.showModal();
+    return;
+  }
+  weather=cityWeatherAt(fx.cityRainStrength>0?state.time:0,fx.cityWeather);
+  const chatBeat=chatBeatAt(state.time,clockLimit,floodStart,endTime);
+  sound.update(weather,chatBeat);
   const w=Math.min(1920,Math.max(480,Math.round(canvas.clientWidth*devicePixelRatio))),h=Math.round(w*9/16);
   if(canvas.width!==w||canvas.height!==h)for(const b of [canvas,scene,overlay,castSheet,coinSheet,occlusionSheet]){b.width=w;b.height=h}
   const b=state.themeBlend;
+  if(state.time>=floodStart&&vignette.parentNode!==document.body)document.body.append(vignette);
+  const pulse=Math.sin(2*Math.PI*state.time/fx.vignette.cycleSeconds);
+  vignette.style.setProperty('--vignette-scale',(1+fx.vignette.radiusVariation*pulse).toFixed(4));
+  updateChat(state.time,b,weather,chatBeat);
+  updateRunClock(state.time);
   const high=Math.max(0,state.height-65);
   cameraY=high*high/(high+65);
   cityLights=b<1?collectCityLights():[];
@@ -552,19 +643,8 @@ function frame(){
     clearSheet(overlay);render(overlay,theme,'front');g.drawImage(overlay,0,0);
     screen.globalAlpha=theme==='forest'?b:1;screen.drawImage(scene,0,0);
   }
-  screen.globalAlpha=1;score.textContent=state.score.toLocaleString('ko-KR')+'원';
-  const hitAge=state.time-state.lastHitTime;
-  if(hitAge<.8)score.textContent+=state.lastLoss?' (−'+state.lastLoss+'원)':' · 충돌';
+  screen.globalAlpha=1;score.textContent=state.score.toLocaleString('ko-KR');
   score.parentElement.style.opacity=1-b;
-  {
-    const lesson=state.objects.find(o=>o.collisionType==='wall'?state.distance>=o.warningAt&&state.distance<o.exit:
-      o.lesson&&state.distance>=o.entry-170&&state.distance<o.exit+12);
-    const key=(lesson?.collisionType==='wall'?'wall':lesson?.kind)??(state.time<3?'controls':'hidden');
-    if(key!==shownLesson){
-      shownLesson=key;hint.style.opacity=key==='hidden'?0:1;
-      if(lesson)hint.textContent=lessons[key];else if(key==='controls')hint.innerHTML=originalHint;
-    }
-  }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

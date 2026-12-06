@@ -42,10 +42,39 @@ with sync_playwright() as p:
  }
  while(w.distance<barrier.at)tick(true);
  if(w.score!==70||barrier.impactAt!==null)throw Error('forest entry');
- tick(false);const stamp=barrier.impactAt;
+ const returned=w.time;
+ while(w.time+dt<returned+.7)tick(false);
+ if(w.score!==70||barrier.impactAt!==null||w.lastHitTime!==-Infinity)throw Error('damage during return grace');
+ tick(false);if(barrier.impactAt===null)tick(false);
+ const stamp=barrier.impactAt;
+ if(stamp<returned+.7-1e-9||stamp>returned+.7+dt+1e-9)throw Error('wrong grace duration');
  if(w.score!==59||w.lastLoss!==11||stamp===null)throw Error('mid-wall city hit or rounding');
  for(let i=0;i<100;i++)tick(i%2===0);
  if(w.score!==59||barrier.impactAt!==stamp)throw Error('duplicate penalty');
- return '18 approach cases plus mid-wall theme reversals passed. Verified forest immunity, rounded 15% once, slowdown and recovery.';
+ for(const held of [true,false]){
+  const run=makeWorld(config,71);let last=null,count=0;
+  while(run.time<240){
+   if(run.time<rules.wallRun.startSeconds && run.time+1/30>=rules.wallRun.startSeconds)run.score=10000;
+   const before=run.distance,previousScore=run.score;
+   advance(run,1/30,held,config);
+   if(run.time>=rules.wallRun.startSeconds && (run.score<previousScore||
+      (run.lastHitTime===run.time&&run.lastLoss!==0)))throw Error('late hit deducted coins');
+   if(held && run.time>179 && run.time<180 && run.themeBlend!==1)throw Error('forest closed early');
+   if(held && run.time>=180 && run.time<180.7 &&
+      (Math.abs(run.forestReturnSafeUntil-180.7)>1e-9||run.lastHitTime!==-Infinity))throw Error('forced return grace');
+   if(held && run.time>=181 && run.lastHitTime<180.7)throw Error('expired grace did not restore damage');
+   if(run.time>=rules.wallRun.startSeconds && run.target)throw Error('forest input bypassed cutoff');
+   if(run.time>rules.wallRun.startSeconds+config.transitionTime && run.themeBlend!==0)throw Error('forest still visible');
+   for(const o of run.objects){
+    if(run.obstacleRoute.firstWallEntry===undefined||o.layer!=='obstacles'||o.entry<run.obstacleRoute.firstWallEntry)continue;
+    if(o.entry<=before||o.entry>run.distance)continue;
+    if(!last&&Math.abs(run.time-rules.wallRun.startSeconds)>.04)throw Error('late wall run start');
+    if(o.collisionType!=='wall'||(last&&(o.kind===last.kind||Math.abs(o.entry-last.exit-rules.wallRun.gap)>1e-6)))throw Error('interrupted wall run');
+    last=o;count++;
+   }
+  }
+  if(count<20)throw Error('missing continuous walls');
+ }
+ return '18 approach cases, mid-wall reversals, forest cutoff and continuous city walls passed.';
  }"""))
  b.close()

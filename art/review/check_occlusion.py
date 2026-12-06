@@ -44,7 +44,7 @@ with sync_playwright() as pw:
             if(jumping&&endTime-s.time<=.95&&s.grounded)jump(s);
             advance(s,1/120,false);
           }
-          s.themeBlend=blend;document.querySelector('aside').hidden=true;
+          s.themeBlend=blend;
           window.noPlayer=false;window.noNear=false;window.noRear=false;
           await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
         }""",[kind,offset,blend,jumping,name])

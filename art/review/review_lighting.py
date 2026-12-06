@@ -27,7 +27,6 @@ with sync_playwright() as p:
           while(!s.objects.some(o=>o.kind==='light'&&o.layer==='props'&&o.at>s.distance+136))advance(s,1/60,false);
           const lamp=s.objects.find(o=>o.kind==='light'&&o.layer==='props'&&o.at>s.distance+136);
           while(s.distance<lamp.at-136)advance(s,1/120,false);
-          document.querySelector('aside').hidden=true;
         }""")
         for scene,blend in [('city',0),('transition',.5),('forest',1)]:
             page.evaluate('b=>{world.themeBlend=b}',blend)

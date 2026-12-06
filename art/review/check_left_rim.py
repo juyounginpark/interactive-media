@@ -30,7 +30,6 @@ with sync_playwright() as pw:
       const distance=line.at+.89*config.radius;
       const {timeAtDistance}=await import('./running.js'),endTime=timeAtDistance(distance,config);
       while(review.time<endTime-1e-8)advance(review,Math.min(1/60,endTime-review.time),false);
-      document.querySelector('aside').hidden=true;
     }""")
     for name, blend in [("city", 0), ("forest", 1)]:
         page.evaluate("""async b=>{review.themeBlend=b;

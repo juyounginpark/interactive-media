@@ -39,7 +39,8 @@ function nextLandmark(q){
   return {mark,variation:.93+random(q)*.14};
 }
 function populate(s,c){
-  const q=s.route,near=s.distance-2.4*c.radius,far=s.distance+2.4*c.radius;
+  const q=s.route,near=s.distance-2.4*c.radius;
+  let far=s.distance+2.4*c.radius;
   if(s.objects.some(o=>o.at<near))s.objects=s.objects.filter(o=>o.at>=near);
   function add(at,kind,layer,offset,city,forest,scale=1){
     const angle=at/c.radius;
@@ -49,7 +50,9 @@ function populate(s,c){
     s.objects.push(o);return o;
   }
   populateObstacles(s,far+590,add,random,c);
-  populatePeople(s,far+340,c,add,random);
+  const knownRoad=s.obstacleRoute.waitingForWallRun?s.obstacleRoute.exit:Infinity;
+  populatePeople(s,Math.min(far+340,knownRoad),c,add,random);
+  far=Math.min(far,knownRoad);
   while(q.nextSite<far){
     q.pending??=nextLandmark(q);
     const {mark,variation}=q.pending;
@@ -116,7 +119,7 @@ function populate(s,c){
 }
 export function makeWorld(c=config,seed=crypto.getRandomValues(new Uint32Array(1))[0],firstCrossing){
   const s={objects:[],peopleRoute:peopleRoute(seed),obstacleRoute:obstacleRoute(seed,firstCrossing),lastImpact:null,lastHitTime:-Infinity,lastLoss:0,route:{seed,nextSite:-520,serial:0,recent:[],remaining:[],smallDeck:[],nextSmall:false},
-    distance:0,rotation:0,height:0,velocity:0,grounded:true,landing:0,score:0,time:0,themeBlend:0,phase:0,effects:[]};
+    distance:0,rotation:0,height:0,velocity:0,grounded:true,landing:0,score:0,time:0,themeBlend:0,forestReturnSafeUntil:-Infinity,phase:0,effects:[]};
   populate(s,c);
   return s;
 }
@@ -124,6 +127,7 @@ export function jump(s,c=config){
   if(!s.grounded)return;
   s.velocity=c.jumpSpeed;
   s.grounded=false;s.jumpReleased=false;s.landing=0;
+  s.onSound?.(s.target?'forest-jump':'city-jump');
 }
 export function releaseJump(s,c=config){
   if(s.grounded||s.jumpReleased||s.velocity<=0)return;
@@ -137,14 +141,25 @@ export function position(s,o,c=config){
   const angle=(o.at-s.distance)/c.radius, radius=c.radius+o.radialOffset;
   return {x:c.cx+Math.sin(angle)*radius,y:c.cy-Math.cos(angle)*radius,angle};
 }
-export function advance(s,dt,held,c=config){
+export function skipToWallRun(s,forestRequested,c=config){
+  const destination=rules.wallRun.startSeconds;
+  if(s.time>=destination)return false;
+  // Generate the course in order so the first joined wall is placed at the new playhead.
+  while(s.time<destination){
+    advance(s,Math.min(.1,destination-s.time),forestRequested,c,true);
+  }
+  s.effects=s.effects.filter(e=>s.time-e.t<.45);
+  return true;
+}
+export function advance(s,dt,forestRequested,c=config,skipping=false){
   const prevDistance=s.distance,prevHeight=s.height,prevVelocity=s.velocity,wasGrounded=s.grounded;
   const start=s.time;
   s.time+=dt;
+  const forest=forestRequested && s.time<rules.wallRun.startSeconds;
   const baseDistance=distanceAtTime(s.time,c)-distanceAtTime(start,c);
   const hit=rules.cityHit,age=start-s.lastHitTime;
   let distance=baseDistance;
-  if(!held && age<hit.recoverySeconds){
+  if(!forest && age<hit.recoverySeconds){
     const active=Math.min(dt,hit.recoverySeconds-age);
     const drag=(1-hit.speedMultiplier)*(1-(age+active/2)/hit.recoverySeconds);
     distance-=baseDistance*(active/dt)*drag;
@@ -152,23 +167,30 @@ export function advance(s,dt,held,c=config){
   s.distance+=distance;s.rotation=(s.distance/c.radius)%TAU;
   populate(s,c);
   s.phase=(s.distance/9)%TAU;s.landing=Math.max(0,s.landing-dt);
-  const target=held?1:0;
+  const target=forest?1:0;
   if((s.target??0)!==target){
+    if(!forest){
+      const returnedAt=forestRequested?rules.wallRun.startSeconds:start;
+      s.forestReturnSafeUntil=returnedAt+hit.forestReturnGraceSeconds;
+    }
     s.transition?.stop();s.target=target;
     s.transition=new Tween(s).to({themeBlend:target},Math.max(1,1000*c.transitionTime*Math.abs(target-s.themeBlend)))
       .easing(Easing.Sinusoidal.InOut).start((s.time-dt)*1000);
   }
   s.transition?.update(s.time*1000);
   if(!s.grounded){Object.assign(s,sampleJump(s.height,s.velocity,dt,c));
-    if(s.height<=0){s.height=0;s.velocity=0;s.grounded=true;s.landing=.18}}
+    if(s.height<=0){s.height=0;s.velocity=0;s.grounded=true;s.landing=.18;
+      if(!skipping)s.onSound?.(s.target?'forest-land':'city-land')}}
+  if(skipping)return;
   stepObstacles(s,c,prevDistance,prevHeight,prevVelocity,wasGrounded,dt);
   const foot=c.footAngle;
-  for(const o of s.objects){if(held||s.themeBlend>0||o.collisionType!=='pickup'||o.collected||Math.abs(o.at-s.distance)>2.4*c.radius)continue;
+  for(const o of s.objects){if(forest||s.themeBlend>0||o.collisionType!=='pickup'||o.collected||Math.abs(o.at-s.distance)>2.4*c.radius)continue;
     const p=position(s,o,c),dx=p.x-c.cx,dy=p.y-c.cy;
     const tangent=dx*Math.cos(foot)+dy*Math.sin(foot);
     const radial=dx*Math.sin(foot)-dy*Math.cos(foot)-c.radius-s.height;
     if(Math.abs(tangent)<27 && radial>-10 && radial<97){
       o.collected=true;s.score+=o.value;s.effects.push({x:p.x,y:p.y,t:s.time,assetId:o.cityAssetId,size:o.size});
+      s.onSound?.('won-'+o.value);
     }
   }
   s.effects=s.effects.filter(e=>s.time-e.t<.45);

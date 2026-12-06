@@ -41,7 +41,7 @@ with sync_playwright() as p:
           const {timeAtDistance}=await import('./running.js'),endTime=timeAtDistance(end,config);
           while(review.time<endTime-1e-8)advance(review,Math.min(1/90,endTime-review.time),false);
           window.target=target;
-          review.themeBlend=blend;document.querySelector('aside').hidden=true;
+          review.themeBlend=blend;
           await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
         }""", [layer,kind,blend,offset])
         x,y,w,h=clip

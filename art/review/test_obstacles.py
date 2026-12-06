@@ -32,19 +32,21 @@ with sync_playwright() as pw:
       const speeds=[];
       for(const hz of [30,120]){
         const paceWorld=makeWorld(c,6417);
+        // Measure base acceleration in the city without collision slowdown over this five-minute run.
+        paceWorld.forestReturnSafeUntil=Infinity;
         for(let second=0;second<=301;second++){
           if([0,60,150,300,301].includes(second)){
             const ramp=Math.min(second,c.speedRampSeconds);
             const expected=distanceAtTime(second,c);
             check(Math.abs(paceWorld.distance-expected)<1e-6,'distance drift at '+hz+' Hz');
             const before=paceWorld.distance;
-            advance(paceWorld,.001,true);
+            advance(paceWorld,.001,false);
             const measured=(paceWorld.distance-before)/.001;
             check(Math.abs(measured-c.speed*(1+(c.topSpeedMultiplier-1)*ramp/c.speedRampSeconds))<.001,'wrong speed at '+second);
             if(hz===120)speeds.push(+measured.toFixed(2));
-            advance(paceWorld,1/hz-.001,true);
-          }else advance(paceWorld,1/hz,true);
-          for(let i=1;i<hz;i++)advance(paceWorld,1/hz,true);
+            advance(paceWorld,1/hz-.001,false);
+          }else advance(paceWorld,1/hz,false);
+          for(let i=1;i<hz;i++)advance(paceWorld,1/hz,false);
         }
       }
       for(const spec of rules.types.filter(type=>type.group==='ground')){
@@ -178,7 +180,7 @@ with sync_playwright() as pw:
     page.wait_for_function('!s.grounded&&s.velocity<=0&&s.themeBlend>0');page.keyboard.up('z');page.keyboard.up('Space')
     page.wait_for_function('s.grounded&&s.themeBlend===0')
     assert page.evaluate("s.objects.some(o=>o.kind==='loose'&&o.result==='passed'&&o.impactAt===null)")
-    page.evaluate('window.freeze=true;document.querySelector("aside").hidden=true')
+    page.evaluate('window.freeze=true;')
     for label,kind,dist in [('loose','loose',80),('archive','archive',100),('terrace','terrace',100)]:
         page.evaluate("""async ([kind,offset])=>{
           const {advance,makeWorld,config}=await import('./world.js');

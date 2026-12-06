@@ -38,7 +38,7 @@ with sync_playwright() as pw:
                 let o;
                 while(!(o=review.objects.find(o=>o.layer==='obstacles'&&o.kind===kind&&o.at>review.distance+100)))advance(review,1/60,false);
                 while(review.distance<o.at-65)advance(review,1/120,false);
-                review.themeBlend=theme==='forest'?1:0;document.querySelector('aside').hidden=true;
+                review.themeBlend=theme==='forest'?1:0;
                 window.hideSubjects=false;window.disableMatte=false;
                 await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
             }""",[kind,theme])

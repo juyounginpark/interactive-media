@@ -29,10 +29,15 @@
   "backgroundBlur": 1.05,
   "bloomStrength": 0.17,
   "transitionDuration": 0.4,
+  "vignette": {"opacity":0.30,"radiusVariation":0.035,"cycleSeconds":7},
   "umbrellaMotionStrength": 0.037,
   "bodyRebound": 0.034,
   "particleDensity": 12,
   "cityRainStrength": 0.95,
+  "cityWeather": {
+    "stageSeconds": 40,
+    "fadeSeconds": 5
+  },
   "particleOpacity": 0.32,
   "farCurbScale": 0.90,
   "playerLight": {"contrast":1.10,"saturation":1.12,"keyLight":0.075,"edgeLight":0.32},
