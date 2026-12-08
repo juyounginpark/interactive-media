@@ -1,0 +1,82 @@
+{
+  "baseline": "0.82.1",
+  "release": "0.83.1",
+  "seed": 6741,
+  "matching_scene_states": [
+    "bedroom",
+    "bedfoot",
+    "dividerA",
+    "basin",
+    "kitchen",
+    "dividerB",
+    "hall",
+    "entry",
+    "doorway",
+    "pastdoor",
+    "landing",
+    "exterior",
+    "boarding",
+    "pullback",
+    "overview",
+    "descent",
+    "exit"
+  ],
+  "tutorial_stop_foreground_pixels": [
+    {
+      "stop": "jump",
+      "width": 480,
+      "opaque": 1118,
+      "blocked": 0
+    },
+    {
+      "stop": "jump",
+      "width": 960,
+      "opaque": 4490,
+      "blocked": 0
+    },
+    {
+      "stop": "forest",
+      "width": 480,
+      "opaque": 1118,
+      "blocked": 0
+    },
+    {
+      "stop": "forest",
+      "width": 960,
+      "opaque": 4490,
+      "blocked": 0
+    }
+  ],
+  "repeated_paused_frames_identical": true,
+  "unchanged_control_frames": {
+    "descent": true,
+    "exit": true
+  },
+  "art_assets": 13,
+  "input_replays": {
+    "desktop": {
+      "hudEarly": 0,
+      "badButtons": 0,
+      "controlOverlap": 0,
+      "firstScore": [
+        1761.674491445986,
+        10,
+        true
+      ],
+      "minPose": 154.62,
+      "maxChangePercent": 1.88
+    },
+    "phone": {
+      "hudEarly": 0,
+      "badButtons": 0,
+      "controlOverlap": 0,
+      "firstScore": [
+        1760.906586412317,
+        10,
+        true
+      ],
+      "minPose": 154.62,
+      "maxChangePercent": 1.88
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "version": "0.81.1",
+  "seed_stills": 6741,
+  "runtime_dimensions_unchanged_at": [
+    "bedroom",
+    "kitchen",
+    "entry",
+    "doorway",
+    "pastdoor",
+    "landing",
+    "exit"
+  ],
+  "ride_frames_at_seconds": {
+    "boarding": 0.7583,
+    "pullback": 1.5083,
+    "overview": 2.4083,
+    "descent": 4.45,
+    "returning": 7.3417,
+    "arrival": 7.9
+  },
+  "scale_during_ride": 1,
+  "simulation_rates_hz": [
+    30,
+    60,
+    120
+  ],
+  "exterior_samples_across_two_widths": 112,
+  "facade_strip_width": 257,
+  "floors": 13,
+  "game_modules_edited": [
+    "house-art.js",
+    "apartment-lift.js",
+    "game.js",
+    "house-layout.js"
+  ],
+  "input_replays": {
+    "desktop": {
+      "hudEarly": 0,
+      "badButtons": 0,
+      "controlOverlap": 0,
+      "firstScore": [
+        1760.8320189923552,
+        10,
+        true
+      ],
+      "minPose": 154.62,
+      "maxChangePercent": 1.88
+    },
+    "phone": {
+      "hudEarly": 0,
+      "badButtons": 0,
+      "controlOverlap": 0,
+      "firstScore": [
+        1760.5384805899757,
+        10,
+        true
+      ],
+      "minPose": 154.62,
+      "maxChangePercent": 1.88
+    }
+  }
+}

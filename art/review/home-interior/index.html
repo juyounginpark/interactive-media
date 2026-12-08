@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>901호 실내 전후 비교 · 종이 행성 산책</title>
+<style>
+@font-face{font-family:Gowun;src:url('../../../assets/fonts/gowun-batang/GowunBatang-Regular.ttf')}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f1e8;color:#293834;font:16px/1.65 system-ui,sans-serif;word-break:keep-all}
+main{width:min(100% - 36px,1200px);margin:40px auto 72px}
+h1,h2{font-family:Gowun,serif;line-height:1.2;margin:0 0 .35em}
+h1{font-size:clamp(32px,6vw,58px)}h2{font-size:clamp(24px,3.5vw,34px)}
+p{margin:.45em 0 1em}a{color:#365d57;text-underline-offset:.15em}
+section{border-top:1px solid #b5bbad;margin-top:30px;padding-top:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{margin:0}figcaption{font-size:.92rem;margin-bottom:.3rem}img,video{display:block;height:auto;max-width:100%}video{width:min(100%,800px)}
+table{border-collapse:collapse;width:min(100%,600px)}th,td{padding:5px 10px 5px 0;text-align:left;border-bottom:1px solid #d5d8cb}
+@media(max-width:650px){.pair{grid-template-columns:1fr}}
+</style></head>
+<body><main><header><p>종이 행성 산책 · v0.83.1</p><h1>901호 실내 전후 비교</h1>
+<p>같은 시드와 진행 위치에서 찍은 960 × 540 게임 화면이다. 각 이미지를 열면 원래 크기로 볼 수 있다.</p>
+<a href="../../../">게임 열기</a></header>
+<section><h2>침실</h2><p>창틀·유리·커튼을 겹치고, 누비이불은 매트리스 옆면까지 내려오게 했다. 협탁과 침대를 뒤쪽에 놓고 앞쪽에 걸을 마루를 남겼다.</p><div class="pair"><figure><figcaption>수정 전 · v0.82.1</figcaption><a href="bedroom-before.webp"><img width="960" height="540" src="bedroom-before.webp" alt="침실 수정 전 게임 화면"></a></figure><figure><figcaption>수정 후 · v0.83.1</figcaption><a href="bedroom-after.webp"><img width="960" height="540" src="bedroom-after.webp" alt="침실 수정 후 게임 화면"></a></figure></div></section>
+<section><h2>주방</h2><p>상부장과 싱크대 사이에 물이 튀는 타일 면을 두었다. 세탁기와 하부장은 같은 방향을 바라보고 같은 깊이의 바닥에 닿는다.</p><div class="pair"><figure><figcaption>수정 전 · v0.82.1</figcaption><a href="kitchen-before.webp"><img width="960" height="540" src="kitchen-before.webp" alt="주방 수정 전 게임 화면"></a></figure><figure><figcaption>수정 후 · v0.83.1</figcaption><a href="kitchen-after.webp"><img width="960" height="540" src="kitchen-after.webp" alt="주방 수정 후 게임 화면"></a></figure></div></section>
+<section><h2>현관</h2><p>외투 아래에 낮은 신발장을 놓았다. 마루가 끝나는 자리에서 매트와 슬리퍼를 지나 901호 문으로 이어진다.</p><div class="pair"><figure><figcaption>수정 전 · v0.82.1</figcaption><a href="entry-before.webp"><img width="960" height="540" src="entry-before.webp" alt="현관 수정 전 게임 화면"></a></figure><figure><figcaption>수정 후 · v0.83.1</figcaption><a href="entry-after.webp"><img width="960" height="540" src="entry-after.webp" alt="현관 수정 후 게임 화면"></a></figure></div></section>
+<section><h2>침실에서 공용 복도까지</h2>
+<p>점프와 숲 전환을 거쳐 현관을 나서는 과정을 게임 캔버스에서 30fps로 연속 캡처했다.</p>
+<video width="640" height="360" controls playsinline preload="metadata" poster="bedroom-after.webp" aria-label="침실에서 공용 복도까지 약 11초간의 무음 플레이"><source src="walk.mp4" type="video/mp4"><a href="walk.mp4">실내 보행 영상</a></video></section>
+<section><h2>작은 화면과 안내 대기 위치</h2><p>480 × 270으로 각각 렌더링한 침실, 점프 안내 위치, 숲 전환 안내 위치, 현관이다. 두 안내 위치는 480·960픽셀에서 앞 문설주와 캐릭터의 불투명 영역이 겹치는 픽셀이 모두 0개였다. 같은 정지 상태를 다시 그린 화면도 픽셀 단위로 일치했다.</p>
+<a href="480.webp"><img loading="lazy" src="480.webp" width="960" height="540" alt="480픽셀 실내 화면 네 장. 침실, 점프 대기, 숲 전환 대기, 현관."></a>
+<p><a href="desktop.webp">키보드 플레이 화면</a> · <a href="phone.webp">세로형 터치 에뮬레이션 화면</a> · <a href="checks.json">검증 결과</a></p></section>
+<section><h2>교체·추가한 이미지</h2><p>기존 침대와 캐릭터 원화를 공통 기준으로 이미지 생성 도구에서 제작했다. 독립 요소 10장은 알파 채널이 있는 PNG, 재질 3장은 WebP로 적용했다.</p>
+<table><thead><tr><th>용도</th><th>제작본</th><th>적용본</th></tr></thead><tbody>
+<tr><th scope="row">침실 벽지</th><td><a href="../../sources/home-interior/bedroom-paper.png">원본</a></td><td><a href="../../../assets/intro/room/paper/bedroom-paper.webp">게임 이미지</a></td></tr>
+<tr><th scope="row">마루</th><td><a href="../../sources/home-interior/oak-boards.png">원본</a></td><td><a href="../../../assets/intro/room/paper/oak-boards.webp">게임 이미지</a></td></tr>
+<tr><th scope="row">천장 안쪽과 단면</th><td><a href="../../sources/home-interior/soffit.png">원본</a></td><td><a href="../../../assets/intro/room/paper/soffit.webp">게임 이미지</a></td></tr>
+<tr><th scope="row">목제 창틀</th><td><a href="../../sources/home-interior/window-sash.png">원본</a></td><td><a href="../../../assets/intro/room/paper/window-sash.png">게임 이미지</a></td></tr>
+<tr><th scope="row">커튼</th><td><a href="../../sources/home-interior/window-drapes.png">원본</a></td><td><a href="../../../assets/intro/room/paper/window-drapes.png">게임 이미지</a></td></tr>
+<tr><th scope="row">누비이불</th><td><a href="../../sources/home-interior/quilt-drape.png">원본</a></td><td><a href="../../../assets/intro/room/paper/quilt-drape.png">게임 이미지</a></td></tr>
+<tr><th scope="row">싱크대</th><td><a href="../../sources/home-interior/kitchen-base.png">원본</a></td><td><a href="../../../assets/intro/room/paper/kitchen-base.png">게임 이미지</a></td></tr>
+<tr><th scope="row">상부장</th><td><a href="../../sources/home-interior/upper-cabinet.png">원본</a></td><td><a href="../../../assets/intro/room/paper/upper-cabinet.png">게임 이미지</a></td></tr>
+<tr><th scope="row">세탁기</th><td><a href="../../sources/home-interior/washer-enamel.png">원본</a></td><td><a href="../../../assets/intro/room/paper/washer-enamel.png">게임 이미지</a></td></tr>
+<tr><th scope="row">신발장 겸 벤치</th><td><a href="../../sources/home-interior/shoe-cabinet.png">원본</a></td><td><a href="../../../assets/intro/room/paper/shoe-cabinet.png">게임 이미지</a></td></tr>
+<tr><th scope="row">직조 매트</th><td><a href="../../sources/home-interior/entry-mat.png">원본</a></td><td><a href="../../../assets/intro/room/paper/entry-mat.png">게임 이미지</a></td></tr>
+<tr><th scope="row">실내 문틀</th><td><a href="../../sources/home-interior/partition-trim.png">원본</a></td><td><a href="../../../assets/intro/room/paper/partition-trim.png">게임 이미지</a></td></tr>
+<tr><th scope="row">가구 접지 그림자</th><td><a href="../../sources/home-interior/contact-shadow.png">원본</a></td><td><a href="../../../assets/intro/room/paper/contact-shadow.png">게임 이미지</a></td></tr>
+</tbody></table><p><a href="../../sources/home-interior/production.json">제작 도구·기준 이미지·생성 지시문</a></p></section>
+</main></body></html>

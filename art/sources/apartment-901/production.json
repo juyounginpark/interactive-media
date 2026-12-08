@@ -1,0 +1,54 @@
+{
+  "tool": "OpenAI imagegen",
+  "assets": [
+    {
+      "source": "resident-idle.png",
+      "runtime": "assets/intro/room/paper/resident-idle.png",
+      "references": [
+        "assets/finished/city.pose0.png"
+      ],
+      "prompt": "Edit the exact reference character sprite. Same character face, head, hair, face angle to the right, same paper materials, same olive rolled sleeves, tie, charcoal trousers, brown shoes and all proportions. Replace the walking stride with a relaxed standing elevator passenger, both shoes flat on ONE horizontal baseline slightly apart, weight on one leg. BOTH arms lowered naturally, hands relaxed. Full figure, complete body, no other object, no floor or shadow, real transparent alpha, centered isolated sprite. Delicate analogue cut paper storybook collage. Preserve likeness precisely."
+    },
+    {
+      "source": "single-bed.png",
+      "runtime": "assets/intro/room/paper/single-bed.png",
+      "references": [
+        "assets/intro/room/paper/platform-bed.png"
+      ],
+      "prompt": "A single isolated game sprite of an adult single BED made from delicately textured colored paper in exactly the reference tactile muted paper-diorama art direction. Camera looking at long SIDE, slightly elevated to reveal clearly a full long cream mattress top, across its width visible at shallow three-quarter angle, long direction horizontal. Walnut wood paper bed frame with proud headboard on LEFT, off-white pillow at left, two little visible feet underneath, open space under rails, plain pale cream mattress all the way to foot at RIGHT. No quilt or blankets (separate game layer). Entire bed visible, width-to-height about 2.35:1. Sepia colored pencil edges. No room, floor, external shadow, writing or other object. True transparent background."
+    },
+    {
+      "source": "cabin-interior.png",
+      "runtime": "assets/intro/room/paper/cabin-interior.png",
+      "references": [
+        "assets/intro/room/paper/cabin.png"
+      ],
+      "prompt": "Create a wider cutaway passenger elevator cabin game sprite, matching the reference paper diorama exactly, viewed square on from its open cutaway side. Complete standalone box including roof, thin side walls, modest floor with visible top and front lip. Width to height ca 1.25 to 1. Three-quarter shallow side reveals. Rear panel has matte faded blue-grey CLOSED double elevator doors on its RIGHT half, a softly lit oatmeal wall with a horizontal handrail on the LEFT half; quiet warm rectangular overhead lamp, empty small dark floor display housing above rear doors for separate engine lettering. No text no digits. No people, nothing in front, no exterior room, no shaft. Authentic layered matte cardstock and soft pencil shading, fine fibers, modest old apartment building. Crop to whole cabin on REAL transparent alpha background. "
+    },
+    {
+      "source": "folded-cover.png",
+      "runtime": "assets/intro/room/paper/folded-cover.png",
+      "references": [
+        "assets/intro/room/paper/blue-quilt.png",
+        "assets/intro/room/paper/platform-bed.png"
+      ],
+      "prompt": "A single isolated muted dusty indigo paper patchwork quilt folded back at the foot end of a single bed, with no bed or pillow in the image. Complete cut paper sprite to layer onto a long side view of a mattress. Wide horizontal shape, slightly oblique overhead view with broad trapezoid upper surface and short hanging front drape at the bottom. Cream stitch marks and three broad faded patches, restrained detail, shallow matte paper thickness. Full object on true transparent background. Match both reference images' exact handmade muted paper scale and craft. No background or floor or outside shadow."
+    },
+    {
+      "source": "landing-floor.png",
+      "runtime": "assets/intro/room/paper/landing-floor.webp",
+      "references": [
+        "assets/intro/room/paper/cabin.png"
+      ],
+      "prompt": "Create one seamless square material swatch for the entrance and landing floor of an old Korean paper apartment. Match this reference's handmade matte paper world. Orthographic flat scan of four large square tiles of dusty light warm grey-green speckled cut-paper terrazzo, delicately chipped inset dark grout in an orderly aligned square grid, very fine muted warm ochre and charcoal flecks, subtle fibre, low contrast, no directional perspective, no props or strong cast shadows, no lettering. Opaque edge-to-edge reusable art texture."
+    },
+    {
+      "source": "shaft-lining.png",
+      "runtime": "assets/intro/room/paper/shaft-lining.webp",
+      "references": [
+        "assets/intro/room/paper/cabin.png"
+      ],
+      "prompt": "Create a seamless wide horizontal rectangular flat material swatch of dim smoke-blue charcoal bookbinding paper and slate-grey cardboard, matching the apartment cut-paper world of this reference, to line the closed elevator shaft. Faint pencil fibres, soft tone variation, quiet large unmarked surface, restrained tactile craft like a paper miniature. No holes, hardware, doors, borders, beams, lines, lights, text, or objects. Flat orthographic scanned printed material, regular studio illumination, opaque edge to edge."
+    }
+  ]
+}

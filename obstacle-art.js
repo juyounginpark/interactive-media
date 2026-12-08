@@ -23,12 +23,14 @@ export function prepareWallBases(assets,c){
   }
 }
 
-export function drawObstacles(g,s,c,draw,forest){
+export function visibleObstacles(s,c){
+  return s.objects.filter(o=>o.layer==='obstacles' &&
+    Math.abs(o.at-s.distance)/c.radius<=(o.joinedWall?2.4:1.85+o.spec.width/(2*c.radius)));
+}
+export function drawObstacles(g,s,c,draw,forest,visible=visibleObstacles(s,c)){
   const lane=roadRing(c,roadLanes.center);
-  for(const o of s.objects){
-    if(o.layer!=='obstacles')continue;
+  for(const o of visible){
     const a=(o.at-s.distance)/c.radius;
-    if(Math.abs(a)>(o.joinedWall?2.4:1.85+o.spec.width/(2*c.radius)))continue;
     const p=ringPoint(lane,a);
     const age=o.impactAt===null?0:s.time-o.impactAt;
     const recoil=Math.sin(22*age)*Math.exp(-8*age);

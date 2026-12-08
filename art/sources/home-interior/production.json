@@ -1,0 +1,88 @@
+{
+  "tool": "OpenAI imagegen",
+  "references": [
+    "assets/intro/room/paper/single-bed.png",
+    "assets/intro/room/paper/resident-idle.png"
+  ],
+  "common_prompt": "Game production art for a 2D cutaway of a modest lived-in Korean apartment circa 1985. Image 1 is the furniture construction/material reference, image 2 the resident's exact art style and relative detail reference. Quiet handmade, matte cut-paper and bookboard, subtly uneven pencil edges, printed coloured paper fibres, shallow layering, earthy low-saturation pigments with clear local colour contrast, softly lit from upper left. Finite readable silhouettes at tiny game scale. No typography. No character or bed in result unless explicitly requested.",
+  "assets": [
+    {
+      "source": "window-drapes.png",
+      "runtime": "assets/intro/room/paper/window-drapes.png",
+      "prompt": "A complete wide window dressing to layer in front of a separate wooden window. Two softly pleated ochre linen cafe curtains with faded tiny checks, pulled back on either side toward the lower third, and a slim dark walnut curtain rod connecting them across the top. Front elevation, long quiet fold shapes. The wide middle opening and the outside must be transparent. Whole object ratio 1.55:1. Only the curtains and rod, no glass, sash, wall or sill. Genuine transparent background.",
+      "transparent_background": true
+    },
+    {
+      "source": "kitchen-base.png",
+      "runtime": "assets/intro/room/paper/kitchen-base.png",
+      "prompt": "One compact built-in sideboard kitchen sink unit for a small Korean home. Whole unit standing alone, front-facing elevation viewed a little from above to see the countertop and oval washbasin. Old warm ivory enamel countertop with backsplash lip, one gracefully bent faucet slightly left of centre, faded eucalyptus-green wooden cabinet doors and two broad drawers with dark cup pulls. Dark recessed plinth, slightly exposed right side; softly chipped paper edges. Ratio about 1.95 wide to 1 high including faucet. No floor, wall, cookware, propped items or outside shadow. Complete cutout. Genuine transparent background.",
+      "transparent_background": true
+    },
+    {
+      "source": "upper-cabinet.png",
+      "runtime": "assets/intro/room/paper/upper-cabinet.png",
+      "prompt": "One complete wall hung kitchen cupboard, front view, shallow right reveal matching the bed woodcut. Long, low, honey birch and chalk-cream wooden kitchen cabinet with a pair of reeded glass sliding doors, the shadowy silhouettes of a few ceramic bowls through the glass. One modest open cubby on the right with an ochre bowl. Ratio 2.3 wide to 1 high. Only the cabinet, every edge and bottom complete, no wall, floor, mounting backdrop, other objects or outside shadow. Genuine transparent background.",
+      "transparent_background": true
+    },
+    {
+      "source": "shoe-cabinet.png",
+      "runtime": "assets/intro/room/paper/shoe-cabinet.png",
+      "prompt": "A complete low mid-century Korean apartment entrance shoe cabinet. Front view seen slightly from above with a narrow visible right side matching reference perspective. Honey-brown wood cabinet with two slatted sliding fronts, one small indigo folded seat pad on the left and muted wooden top at right. Four short feet. Ratio 2.0 wide to 1 high. Restrained handcrafted joinery, large legible slats, no surrounding scene, shoes or wall or outside shadow. Isolated whole object. Genuine transparent background.",
+      "transparent_background": true
+    },
+    {
+      "source": "quilt-drape.png",
+      "runtime": "assets/intro/room/paper/quilt-drape.png",
+      "prompt": "The duvet for the reference single bed, separated from its mattress. A warm rust/terracotta faded patchwork quilt laid across the foot two thirds, seen mostly from the long side as in reference. Broad low gently rumpled top plane receding upward/right, gently irregular hanging front flap with visible cream running stitches, a turned-down oatmeal lining at the pillow end on the LEFT. Large dusty indigo and muted brick patches. Finished ratio around 3.5 wide to 1 high. An independent textile sprite, empty outside and under the hem, no bed or pillow, no ground or shadow. Genuine transparent background.",
+      "transparent_background": true
+    },
+    {
+      "source": "bedroom-paper.png",
+      "runtime": "assets/intro/room/paper/bedroom-paper.webp",
+      "prompt": "One repeatable flat wallpaper stock, full bleed, square orthographic material scan. Old ivory oatmeal paper with an extremely restrained block-printed pattern of tiny faded muted terracotta four-petal sprigs spaced in a loose regular repeat, and faint vertical pairs of cream pinstripes. A small motif every 1/7 of width, almost tone on tone. Hand printed book illustration, restrained warm palette. Entire square covered by the flat material, uniform illumination, no mockup or trim.",
+      "transparent_background": false
+    },
+    {
+      "source": "oak-boards.png",
+      "runtime": "assets/intro/room/paper/oak-boards.webp",
+      "prompt": "A seamless flat unforeshortened top-down scan of old amber medium oak marquetry paper model floorboards. Five horizontal courses of long hand-cut oak strips, staggered end joints, moderate variations of warm honey/walnut kraft papers with very subtle coloured pencil wood grain. The horizontal boards run left to right and are at least four times longer than wide. No perimeter or frame or cast shadows or objects. Full bleed square stock under uniform light.",
+      "transparent_background": false
+    },
+    {
+      "source": "soffit.png",
+      "runtime": "assets/intro/room/paper/soffit.webp",
+      "prompt": "One seamless horizontal strip of an interior ceiling underside and its front cut edge for a paper dollhouse cross-section, long panorama 3:1. As seen looking into a room, from top to bottom: a narrow dark warm grey kraft cardboard cut lip across top about 14 percent, most of the strip a quiet ivory-painted, subtly shadowed shallow plaster ceiling plane, and along its bottom the fine warm ochre shadow where ceiling meets wall. Long edges exactly horizontal across the whole width, left and right tile with no end caps, absolutely no vertical pillars, furniture, ornament, text or scene, opaque full bleed.",
+      "transparent_background": false
+    },
+    {
+      "source": "entry-mat.png",
+      "runtime": "assets/intro/room/paper/entry-mat.png",
+      "prompt": "One small flat woven genkan entry mat seen obliquely from above, long horizontal trapezoid, handmade dusty indigo and oatmeal basket weave with two pale bands and slightly ragged short fringes on the left and right. Whole mat is about four times wider than tall in this projection. Fine paper collage rendering of thread, simplified weave that reads at thumbnail size, isolated on transparency with no floor, shoe or external shadow. Genuine transparent background.",
+      "transparent_background": true
+    },
+    {
+      "source": "window-sash.png",
+      "runtime": "assets/intro/room/paper/window-sash.png",
+      "prompt": "One old domestic wooden window frame and deep sill in strictly front elevation, subtle visible bottom sill top. Two side-by-side tall clear apertures, honey-brown timber with narrow cream-painted inner rails and bevels. One vertical centre meeting stile and one horizontal cross rail at one third from top. Both all glazing areas and outside background fully transparent, no glass reflections/scenery/curtains/wall. Broad landscape sash ratio 1.5 wide to 1 high. Paper cut timber, soft golden worn edges, complete silhouette. Genuine transparent background.",
+      "transparent_background": true
+    },
+    {
+      "source": "washer-enamel.png",
+      "runtime": "assets/intro/room/paper/washer-enamel.png",
+      "prompt": "A standalone compact late 1980s front-loading laundry washer for a small Korean apartment. Square front panel in faded cream enamel, friendly desaturated slate circular porthole slightly left of centre with a dark indigo paper drum. A small knob and simple inset drawer above, gently worn muted sage kick plate. Orthographic front view seen slightly from above, shallow visible top and right side, exactly matching the perspective of this handmade bed. Soft oatmeal highlights on the painted paper, no shiny chrome, written labels, text, external cords, walls or surroundings. Whole object, almost square. Genuine transparent background.",
+      "transparent_background": true
+    },
+    {
+      "source": "partition-trim.png",
+      "runtime": "assets/intro/room/paper/partition-trim.png",
+      "prompt": "A narrow ARCHITECTURAL CUTAWAY SPRITE for the side-on side-scroller. A single INTERIOR CROSS WALL, seen almost EDGE ON, obliquely from the left front into a paper dollhouse. Tall very slender vertical section, height to projected width around 4.5:1. A cream plaster wall with a slim solid vertical honey-kraft cardboard cut edge on the LEFT. Near its top is the complete solid plaster lintel with a layered browned timber soffit, receding diagonally up and RIGHT. On the RIGHT is the back narrow timber jamb which stops slightly HIGHER than the front one. A tall OPEN PASSAGE cut all the way through between them from under the header to the floor. Make the two end posts actual substantial strips of painted timber, and the header solid and thick with visible angled inside and cut faces. Warm ivory, muted walnut wood/paper connection, quiet diffuse lighting. Entire opening is transparent including bottom, and outside transparent. NO actual door leaf, floor slab, threshold, backdrop, extra wall sections, signage or furnishings. Complete object without cropping. Make an actual believable 3D paper model cross-wall seen obliquely from its cut end. Genuine transparent background.",
+      "transparent_background": true
+    },
+    {
+      "source": "contact-shadow.png",
+      "runtime": "assets/intro/room/paper/contact-shadow.png",
+      "prompt": "A standalone soft occlusion imprint, a long low elliptical irregular charcoal-brown paper rubbing, flat horizontal footprint for grounding furniture in this tiny cut-paper room. Density is darkest near its middle, feathering smoothly to full genuine transparency on all edges; quiet soft graphite grain. Ratio projected approx 7 wide to 1 high, straight-on. Just a single diffuse soft shadow mark, no caster, no furniture, no background, no hard rim. Genuine transparent background.",
+      "transparent_background": true
+    }
+  ]
+}

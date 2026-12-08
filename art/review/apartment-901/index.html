@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>901호에서 1층까지 · BLINK v0.81.1</title>
+  <style>
+    @font-face{font-family:Gowun;src:url('../../../assets/fonts/gowun-batang/GowunBatang-Regular.ttf')}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f6f2e9;color:#263b40;font:16px/1.65 system-ui,sans-serif;word-break:keep-all}
+    main{width:min(100% - 36px,960px);margin:52px auto 72px}
+    h1,h2{font-family:Gowun,serif;line-height:1.23}
+    h1{font-size:clamp(32px,6vw,62px);margin:.2em 0}
+    h2{font-size:clamp(24px,4vw,36px);margin:0}
+    section{border-top:1px solid #b7c0b8;margin-top:40px;padding-top:30px}
+    p{margin:.65em 0 1em}
+    a{color:#305d66;text-underline-offset:.16em}
+    figure{margin:16px 0}
+    figcaption{margin-top:5px;font-size:.92em}
+    img,video{display:block;max-width:100%;height:auto}
+    video{width:min(100%,720px)}
+    table{border-collapse:collapse;width:100%;font-size:.92em}
+    td,th{text-align:left;padding:6px 5px;border-bottom:1px solid #d6d8ce}
+    td:last-child{overflow-wrap:anywhere}
+    .scale{overflow-x:auto;margin:16px 0;background:#e3e5df}
+    .scale>div{position:relative;width:505px;height:184px}
+    .scale img{position:absolute}
+    .single{left:15px;bottom:12px;width:195px;height:80px}
+    .blanket{left:102px;bottom:35px;width:101px;height:26px}
+    .figure{left:231px;bottom:12px;height:155px;width:auto}
+    .counter{left:296px;bottom:12px;width:162px;height:110px}
+  </style>
+</head>
+<body><main>
+<header>
+  <small>BLINK · v0.81.1</small>
+  <h1>901호에서 1층까지</h1>
+  <p>13층 종이 아파트의 침실, 공용 복도, 승강기와 거리 출구를 실제 게임에서 촬영했다. 실내 전후 화면은 같은 시드와 같은 보행 위치를 사용했다.</p>
+  <a href="../../../">게임 열기</a>
+</header>
+<section>
+  <h2>침실에서 현관까지</h2>
+  <figure><a href="home.webp"><img src="home.webp" width="1920" height="2160" alt="각 줄의 왼쪽은 수정 전, 오른쪽은 수정 후. 위에서부터 침실, 주방, 901호 문턱, 1층 출구."></a>
+  <figcaption>왼쪽 v0.80.1 · 오른쪽 v0.81.1. 위에서부터 침실, 주방, 901호 문턱, 1층 출구.</figcaption></figure>
+  <p>침대를 늘려 베개에서 발치까지 누울 자리를 확보했다. 싱크대와 세탁기는 같은 바닥 방향에 맞췄다. 현관 신발 옆에서 마룻바닥이 끝나고, 문설주 바깥의 901 표식부터 공용 복도가 이어진다.</p>
+  <div class="scale" role="img" aria-label="같은 축척에서 나란히 놓은 침대와 이불, 서 있는 승객, 싱크대">
+    <div><img class="single" src="../../../assets/intro/room/paper/single-bed.png" alt=""><img class="blanket" src="../../../assets/intro/room/paper/folded-cover.png" alt=""><img class="figure" src="../../../assets/intro/room/paper/resident-idle.png" alt=""><img class="counter" src="../../../assets/intro/room/paper/fitted-counter.png" alt=""></div>
+  </div>
+  <p>게임과 같은 축척의 비교판. 성인 표시 높이는 약 155단위, 침대 길이는 195단위다. 싱크대 그림 높이 110단위에는 수전까지 포함된다.</p>
+  <figure><a href="thresholds.webp"><img loading="lazy" src="thresholds.webp" width="1440" height="540" alt="9층 현관과 1층 출구에 각각 접근해 문턱을 지나 바깥으로 나온 세 순간"></a>
+  <figcaption>위는 901호, 아래는 1층이다. 왼쪽부터 문 앞, 문턱, 통과 직후.</figcaption></figure>
+</section>
+<section>
+  <h2>승차와 하차</h2>
+  <p>9층에서 문이 닫히면 인물과 칸이 함께 내려온다. 층 표시 숫자는 승강기의 실제 높이를 따른다. 1층에 도착하면 문이 열린 뒤 인물이 다시 걷는다.</p>
+  <video controls playsinline preload="metadata" width="640" height="360" aria-label="9층 승차에서 1층 하차 직후까지, 30프레임 무음 연속 캡처"><source src="lift.mp4" type="video/mp4"><a href="lift.mp4">승강기 영상 열기</a></video>
+  <p>무음 연속 캡처 9.8초 · 탑승 8.9초와 하차 직후 · 30fps.</p>
+  <figure><a href="lift-comparison.webp"><img loading="lazy" src="lift-comparison.webp" width="1920" height="1620" alt="9층 승차, 하강 중, 1층 도착 장면의 전후 비교"></a>
+  <figcaption>왼쪽 v0.80.1 · 오른쪽 v0.81.1. 각각 탑승 후 0.76초, 4.45초, 7.90초.</figcaption></figure>
+</section>
+<section>
+  <h2>도로에서 본 13층 외장</h2>
+  <p>폭이 같은 세 창문 띠를 지붕까지 세우고, 사이를 뒤로 물린 두 종이면으로 연결했다. 오른쪽 기단 끝은 1층 출구의 연석에 맞췄다. 아래 전경 두 장은 별도의 검토용 카메라로 촬영했다.</p>
+  <figure><a href="exterior-960.webp"><img loading="lazy" src="exterior-960.webp" width="960" height="540" alt="960픽셀 전경에 보이는 세 지붕 끝, 창문 열, 사이 연결면과 원형 도로"></a><figcaption>960 × 540</figcaption></figure>
+  <figure><a href="exterior-480.webp"><img loading="lazy" src="exterior-480.webp" width="480" height="270" alt="480픽셀로 게임을 다시 렌더링한 같은 건물"></a><figcaption>480 × 270 · <a href="former-exterior.webp">v0.80.1의 실제 탑승 전경 보기</a></figcaption></figure>
+</section>
+<section>
+  <h2>적용한 이미지</h2>
+  <p>독립 오브젝트 네 장은 알파 채널을 가진 PNG, 연속해서 깔리는 두 종이 재질은 WebP다.</p>
+  <table><thead><tr><th>리소스</th><th>제작본</th><th>게임 적용본</th></tr></thead><tbody>
+        <tr><th scope="row">1인용 침대</th><td><a href="../../sources/apartment-901/single-bed.png">원본 PNG</a></td><td><a href="../../../assets/intro/room/paper/single-bed.png">single-bed.png</a></td></tr>
+        <tr><th scope="row">접은 이불</th><td><a href="../../sources/apartment-901/folded-cover.png">원본 PNG</a></td><td><a href="../../../assets/intro/room/paper/folded-cover.png">folded-cover.png</a></td></tr>
+        <tr><th scope="row">승객 정지 자세</th><td><a href="../../sources/apartment-901/resident-idle.png">원본 PNG</a></td><td><a href="../../../assets/intro/room/paper/resident-idle.png">resident-idle.png</a></td></tr>
+        <tr><th scope="row">승강기 내부</th><td><a href="../../sources/apartment-901/cabin-interior.png">원본 PNG</a></td><td><a href="../../../assets/intro/room/paper/cabin-interior.png">cabin-interior.png</a></td></tr>
+        <tr><th scope="row">현관·복도 바닥지</th><td><a href="../../sources/apartment-901/landing-floor.png">원본 PNG</a></td><td><a href="../../../assets/intro/room/paper/landing-floor.webp">landing-floor.webp</a></td></tr>
+        <tr><th scope="row">승강로 안쪽 종이</th><td><a href="../../sources/apartment-901/shaft-lining.png">원본 PNG</a></td><td><a href="../../../assets/intro/room/paper/shaft-lining.webp">shaft-lining.webp</a></td></tr>
+  </tbody></table>
+  <p>기존 그림에서 협탁과 시계, 싱크대·세탁기·선반·컵, 옷걸이·외투·슬리퍼, 문짝과 문틀, 우편함과 안내판, 외장 패널·창문 세 종류·지붕과 기단 마감을 재사용했다. 층수와 호수는 게임 텍스트로 표시한다.</p>
+  <p><a href="../../sources/apartment-901/production.json">그림별 기준 이미지와 생성 지시문</a></p>
+</section>
+<section>
+  <h2>플레이 검증</h2>
+  <ul>
+    <li>30·60·120Hz로 각각 901호에서 거리까지 진행했다. 탑승 중 매 프레임 1배와 화면 내 발 기준점을 검사했고, 층 표시는 9부터 1까지 차례로 도달했다.</li>
+    <li>480·960픽셀에서 외장 띠 내부의 불투명도, 연결벽과 지붕 사이의 경계 112곳을 검사했다. 기단 끝점과 출구 연석의 좌표도 대조했다.</li>
+    <li>Chrome 데스크톱 키보드와 390 × 844 모바일 터치 에뮬레이션에서 현관 통과, 승하차, 거리 진입, 첫 코인 획득과 재시작을 확인했다.</li>
+  </ul>
+  <p><a href="checks.json">검증 수치</a> · <a href="../apartment-stack/v083/check_apartment_fan.py">당시 구조·동선 검사 코드</a></p>
+</section>
+</main></body></html>

@@ -85,36 +85,35 @@ export async function createLighting(assets){
     halo=penumbra(cfg.lamps.color);
   }
   function begin(t,lights,blend=0){theme=t;points=lights;commonBlend=blend}
+  function bakeLamps(g,id,w,h){
+    if(!lamps[id])return;
+    const powers=[cfg.lamps.strength,.9*cfg.lamps.strength,cfg.lamps.bloomStrength];
+    g.save();g.globalCompositeOperation='screen';
+    lamps[id].forEach((layer,i)=>{g.globalAlpha=powers[i];g.drawImage(layer,0,0,w,h)});
+    g.restore();
+  }
   function drawSurface(g,id,box){
     if(!enabled)return;
-    const plates=maps[id],lamp=lamps[id];
-    if(!plates&&!lamp)return;
+    const plates=maps[id];
+    if(!plates)return;
     const [x,y,w,h]=box;
     g.save();g.shadowColor='transparent';g.shadowBlur=0;
     const opacity=g.globalAlpha;
-    if(plates){
-      const matrix=g.getTransform(),scale=g.canvas.width/960;
-      const px=(matrix.e+matrix.a*(x+w/2)+matrix.c*(y+h/2))/scale;
-      const py=(matrix.f+matrix.b*(x+w/2)+matrix.d*(y+h/2))/scale;
-      let dx=cfg.sun.x,dy=cfg.sun.y;
-      const cityWeight=theme==='forest'?0:theme==='shared'?1-commonBlend:1;
-      for(const p of points){
-        const lx=p.x-px,ly=p.y-py,dist=Math.hypot(lx,ly);
-        if(dist>=p.r||dist<1)continue;
-        const influence=3.2*cfg.lamps.strength*cityWeight*(1-dist/p.r);
-        dx+=influence*lx/dist;dy+=influence*ly/dist;
-      }
-      const [nx,ny]=localDirection(matrix,dx,dy),dir=(Math.atan2(ny,nx)/tau+1)%1*8;
-      const k=Math.floor(dir),mix=dir-k;
-      g.globalAlpha=opacity*(1-mix);g.drawImage(plates[k],...box);
-      if(mix>.001){g.globalAlpha=opacity*mix;g.drawImage(plates[(k+1)%8],...box)}
+    const matrix=g.getTransform(),scale=g.canvas.width/960;
+    const px=(matrix.e+matrix.a*(x+w/2)+matrix.c*(y+h/2))/scale;
+    const py=(matrix.f+matrix.b*(x+w/2)+matrix.d*(y+h/2))/scale;
+    let dx=cfg.sun.x,dy=cfg.sun.y;
+    const cityWeight=theme==='forest'?0:theme==='shared'?1-commonBlend:1;
+    for(const p of points){
+      const lx=p.x-px,ly=p.y-py,dist=Math.hypot(lx,ly);
+      if(dist>=p.r||dist<1)continue;
+      const influence=3.2*cfg.lamps.strength*cityWeight*(1-dist/p.r);
+      dx+=influence*lx/dist;dy+=influence*ly/dist;
     }
-    if(lamp){
-      g.globalCompositeOperation='screen';
-      for(const [index,power] of [cfg.lamps.strength,.9*cfg.lamps.strength,cfg.lamps.bloomStrength].entries()){
-        g.globalAlpha=opacity*power;g.drawImage(lamp[index],...box);
-      }
-    }
+    const [nx,ny]=localDirection(matrix,dx,dy),dir=(Math.atan2(ny,nx)/tau+1)%1*8;
+    const k=Math.floor(dir),mix=dir-k;
+    g.globalAlpha=opacity*(1-mix);g.drawImage(plates[k],...box);
+    if(mix>.001){g.globalAlpha=opacity*mix;g.drawImage(plates[(k+1)%8],...box)}
     g.restore();
   }
   function atmosphere(g,cast){
@@ -143,5 +142,5 @@ export async function createLighting(assets){
       if(px+r>=0&&px-r<960&&py+r>=0&&py-r<540)out.push({x:px,y:py,r});
     }
   }
-  return {cfg,enabled,begin,drawSurface,atmosphere,beams,pools,anchors};
+  return {cfg,enabled,begin,bakeLamps,drawSurface,atmosphere,beams,pools,anchors};
 }

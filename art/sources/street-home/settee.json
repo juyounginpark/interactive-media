@@ -1,0 +1,10 @@
+{
+  "tool": "OpenAI built-in imagegen",
+  "source": "settee.png",
+  "runtime": "assets/intro/room/props/settee.webp",
+  "references": [
+    "assets/intro/room/paper/window-sash.png",
+    "assets/finished/city.ventHouse.png"
+  ],
+  "prompt": "Isolated complete small two-seat settee for the living room of a modest Korean cottage, a 1.48 metre wide domestic sofa and 0.76 metre back height, seen dead front elevation with a few centimetres of the seat top visible like the reference furniture in a 2D side-view cutaway paper game. Warm faded olive-sage linen upholstery in cut matte paper, worn honey brown wood short legs that visibly touch ground, low rounded upholstered arms, two separate stitched seat and back cushions, a narrow faded brick-coloured folded throw over the far left arm as a quiet accent, nothing beside the sofa. Match the reference's subtle fibrous paper grain, cut-cardboard edges, soft pencil and tiny shallow relief; avoid black outlines, deep shading and photorealism. Cozy and unpretentious early 1980s domestic furniture. All four corners visible, width-to-height near 2:1, no walls, floor, text, external shadow or other furniture. True transparent background, tight framing with small margin."
+}

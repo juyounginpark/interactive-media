@@ -125,6 +125,14 @@ def route_art():
 
 def write_manifest():
     assets.update(build_people())
+    for mark in landmarks:
+        if path := mark.get('openingSprite'):
+            name, width, height = mark['city']
+            feet = mark['feet']['city']
+            pivot = [(feet[0][0] + feet[-1][0]) / 2, 1]
+            with Image.open(path) as image:
+                assets['city.' + name] = dict(path=path, runtimePath=path, sourceSize=image.size,
+                    displaySize=[width, height], anchor=pivot, pivot=pivot, animation='static', feet=feet)
     for theme in ('city','forest'):
         cells=split_sheet(theme+'-office-course',3,2)
         for spec in json.loads(Path('obstacles.json').read_text())['types']:
@@ -139,7 +147,8 @@ def write_manifest():
              axles=axles,axleY=axle_y,wheelDiameter=diameter)
     save('city','traffic','car-wheel',cars[3][0],(30,30),(.5,.5),'spin')
     pairs={k:k.replace('city.','forest.',1) for k in assets if k.startswith('city.') and k.replace('city.','forest.',1) in assets}
-    pairs.update({'city.'+mark['city'][0]:'forest.'+mark['forest'][0] for mark in landmarks if not mark.get('sourceOnly')})
+    pairs.update({'city.'+mark['city'][0]:('city.' if mark.get('openingSprite') else 'forest.')+mark['forest'][0]
+                  for mark in landmarks if not mark.get('sourceOnly')})
     pairs.update({s['cityAssetId']:s['forestAssetId'] for s in json.loads(Path('obstacles.json').read_text())['types']})
     pairs.update({name:'forest.leaf' for name in ['city.truck','city.car-taxi','city.car-post','city.car-compact']})
     Path('manifest.json').write_text(json.dumps(dict(layers=layers,pairs=pairs,assets=assets),indent=2))
@@ -233,7 +242,7 @@ for theme in ['city','forest']:
     vista.putalpha(Image.fromarray((np.asarray(vista.getchannel('A'))*fade.clip(0,1)).astype(np.uint8)))
     save(theme,'backgrounds','vista',vista,(715,715*vista.height/vista.width))
     sprites=split_sheet(theme+'-landmarks',4,2)+split_sheet(theme+'-extra',2,2)
-    for mark,(sprite,_) in zip((m for m in landmarks if 'atlasCell' not in m),sprites,strict=True):
+    for mark,(sprite,_) in zip((m for m in landmarks if 'atlasCell' not in m and 'openingSprite' not in m),sprites,strict=True):
         if mark.get('sourceOnly'): continue
         name,width,height=mark[theme]
         feet=mark['feet'][theme]

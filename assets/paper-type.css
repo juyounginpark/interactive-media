@@ -1,0 +1,7 @@
+@font-face{font-family:"Gowun Batang";src:url("fonts/gowun-batang/GowunBatang-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Gowun Batang";src:url("fonts/gowun-batang/GowunBatang-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{--paper-font:"Gowun Batang",serif}
+html,button{font-family:var(--paper-font)}
+
+@font-face{font-family:"Forest Hippie";src:url("fonts/hippie.ttf") format("truetype");font-display:swap}
+:root.forest{--paper-font:"Forest Hippie","Gowun Batang",serif}

@@ -21,3 +21,27 @@ export function ringPoint(ring,angle,offset=0){
   const a=angle+ring.phase,r=ring.radius+offset;
   return {x:ring.x+r*Math.sin(a),y:ring.y-r*Math.cos(a),angle:a};
 }
+
+// Street objects share the same arc coordinate and curb projection.
+export function roadPointAt(ring,at,distance,roadRadius,lift=0){
+  return ringPoint(ring,(at-distance)/roadRadius,lift);
+}
+
+// Fit an intact roadside silhouette, including its outer top corners.
+export function roadsideScale(ring,reach,height){
+  const r=ring.radius,ceiling=ring.y-7;
+  const room=ceiling*ceiling-r*r,k=height*height+reach*reach;
+  return room/(r*height+Math.sqrt((r*height)**2+k*room));
+}
+export function curbDrop(radius,reach){
+  return radius-Math.sqrt(radius*radius-reach*reach);
+}
+
+export function curbSeatingDepth(ring,feet,anchor,width,height,scale){
+  let depth=0;
+  for(const [u,v] of feet){
+    const reach=(u-anchor)*width*scale;
+    depth=Math.max(depth,curbDrop(ring.radius,reach)+(1-v)*height*scale);
+  }
+  return depth+1;
+}

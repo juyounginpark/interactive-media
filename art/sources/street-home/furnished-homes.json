@@ -1,0 +1,40 @@
+{
+  "tool": "OpenAI built-in imagegen",
+  "images": [
+    {
+      "source": "long-cottage-shell.png",
+      "runtime": "assets/intro/room/props/long-cottage-shell.webp",
+      "references": [
+        "assets/intro/room/props/neighbour-cottage.webp"
+      ],
+      "prompt": "Create the independently layerable BLANK exterior shell for a little Korean paper-theatre cottage, based on the reference. Widen the facade to realistic 8.7 metre frontage and 4.8 metre total roof height (overall width/height 1.8 to 1.95). One storey. Absolutely straight-on orthographic front elevation with a level horizontal base and eave and trimmed narrow transparent margin. Across the top a modest shallow hipped terracotta tile roof similar to reference, with neat layered clay-red paper courses, tiny chimney slightly left of centre, deeper overhanging eaves and rain gutter. Below it a single broad uninterrupted weathered pale sage-grey painted horizontal timber siding wall, fine plank relief and shallow shadows, a muted brick plinth and stone footing along the bottom. Only narrow wood corner boards at both ends. Wall surface MUST BE BLANK FROM END TO END: every window, door, porch, lamp and plant will be separate game sprites, leave those completely out. No windows, holes, doors, empty frames, marks, text or surrounding ground. No people. Existing hand-cut matte colored paper and cardboard style, small pencil details, finely fibrous restrained textures, paper overlaps and weathered edges. Natural asymmetry from tiles and patching. Genuine transparent background. Entire independent building shell in view; no extra wings, pavement, external cast shadow or cropped eaves. Roof face about 1/4 height, siding about 2/3, footing rest."
+    },
+    {
+      "source": "linen-wardrobe.png",
+      "runtime": "assets/intro/room/props/linen-wardrobe.webp",
+      "references": [
+        "assets/intro/room/paper/drawer-chest.png",
+        "assets/intro/room/props/settee.webp"
+      ],
+      "prompt": "One single freestanding slender vintage Korean bedroom linen wardrobe, entire object dead front elevation and flat rectangular footing, full cutout with genuine transparent background. From the same home and cut-paper game as references. A tall, modest, slightly weathered dusty blue-green painted wood armoire with two slim panelled doors, warm honey wood cornice and two small brass pulls at hand height, short bracket feet, thin revealed paper edges. Real physical dimensions 0.87 m wide and 1.93 m high, width-height ratio 0.45. Match the humble 1980s furniture, subtle pencil texture and matte fibres, slightly uneven cut card edges, small and shallow paper shadows, quiet colors. Light above left. No mirror, text, items or clothing on or beside it, no floor, external cast shadow, border or backdrop. Narrow even remaining transparent margins."
+    },
+    {
+      "source": "reading-bookcase.png",
+      "runtime": "assets/intro/room/props/reading-bookcase.webp",
+      "references": [
+        "assets/intro/room/paper/drawer-chest.png",
+        "assets/intro/room/props/settee.webp"
+      ],
+      "prompt": "One complete narrow freestanding bookcase for an old lived-in Korean home, straight-on front elevation with very slight depth at shelf edges, genuine transparent cutout, made from layered cut paper just like the reference game furniture. 0.83 m wide, 1.55 m high including feet. Muted honey-brown oak shelves, open back panel in faded sage, three shelves with a few uneven groups of clothbound books (faded denim, ochre, grey red, cream spines) and one small celadon bowl, closed low double cupboard at floor. A little negative space on each shelf, not packed. Material, shallow soft shading, little handcut edges and fine pencil grain like the reference chest; keep all edges clear at gameplay size. Domestic 1980s rather than a shop. No lettering, labels, people, floor, surrounding wall, or external cast shadow. Whole single isolated object cropped close to silhouette."
+    },
+    {
+      "source": "entry-mirror.png",
+      "runtime": "assets/intro/room/props/entry-mirror.webp",
+      "references": [
+        "assets/intro/room/paper/window-sash.png",
+        "assets/intro/room/paper/drawer-chest.png"
+      ],
+      "prompt": "One complete narrow domestic hallway mirror for a modest Korean 1980s paper cottage, straight-on orthographic front view. Handmade brown-stained wood frame with softly rounded top corners and a plain horizontal bottom, around a single panel of faded blue-grey silvered glass represented by matte paper, with a faint pale oblique reflection of soft window light. No reflected person, no literal room scene, no hanging cord, no shelf or other object attached. True transparent background outside the silhouette. Real object 0.46 m wide and 0.92 m tall, about 1:2 width-height. Same cut-cardboard edge and fine pencil fibres as the reference sash and nightstand, modest shallow relief, softly worn frame. No floor, lettering, external cast shadow or additional decoration; closely framed, complete silhouette."
+    }
+  ]
+}

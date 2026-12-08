@@ -1,0 +1,19 @@
+{
+  "tool": "OpenAI imagegen",
+  "references": [
+    "assets/finished/city.ventHouse.png",
+    "assets/intro/room/paper/single-bed.png"
+  ],
+  "assets": [
+    {
+      "source": "street-home.png",
+      "runtime": "assets/intro/room/props/street-home.webp",
+      "prompt": "One whole isolated small ONE-STOREY street house shell as a playable paper-collage city landmark. Match reference 1's old Korean working neighbourhood brick, grey roofing and subdued blue-grey city silhouette, and reference 2's paper furniture texture. Straight-on front elevation with shallow three-quarter roof top only. Squat freestanding single-family worker cottage, a single low gently pitched weathered slate-blue roof with layered tiles, narrow rain gutters, very small brick chimney well left. Building approx 1.52 wide to 1 high including plinth. Exposed red brick corner piers and aged warm ivory plaster. Cutaway of the front face: the broad ground-floor front should be a blank continuous warm cream paper back wall between the two slim brick edge piers. Along its bottom a shallow amber floor strip then a substantial continuous muted grey masonry plinth about the bottom 13% of total image height intended to seat on a curved road. One hard even horizontal footprint. Keep entire front wall plain to attach separate window/curtains, bed and entrance as game sprites. No window, no door, no furniture, no steps, no upper floor, no balcony, no text, no numbers, no vegetation, no extra buildings, no people, no surrounding ground or shadows. Cropped close to silhouette with a little breathing room, TRUE transparent background. Clearly cut and stacked matte dyed cardstock, softly worn pencil grain, subtle handmade material and sharp silhouette at gameplay scale. A humble domestic building not a shop or art deco block."
+    },
+    {
+      "source": "door-recess.png",
+      "runtime": "assets/intro/room/props/door-recess.webp",
+      "prompt": "A single isolated rectangular cottage doorway sprite for the tiny one-storey Korean street home. Viewed dead front on, complete warm dark walnut wood frame, a thin threshold near bottom, with the rectangular opening filled by a dark dimly visible sage-paper interior recess and a glimpse of honey wood floor at the bottom. Opaque dark inside the frame, TRANSPARENT outside the frame. No door leaf, textiles, mailboxes, signs, people or numbers. A single narrow adult sized vertical opening width to height ~0.45, no external walls. Very simple quiet design cut from matte card and pencil, same construction and perspective as reference city building and furniture; soft light from above left. The moving entrance leaf will be a separate sprite."
+    }
+  ]
+}

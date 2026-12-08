@@ -1,0 +1,10 @@
+﻿{
+  "tool": "OpenAI built-in imagegen",
+  "source": "neighbour-cottage.png",
+  "runtime": "assets/intro/room/props/neighbour-cottage.webp",
+  "references": [
+    "art/sources/street-home/street-home.png",
+    "assets/finished/city.ventHouse.png"
+  ],
+  "prompt": "A complete small one-storey Korean residential street cottage, CLOSED EXTERIOR game sprite. Use the references for identical softly worn colored cardboard, paper fibre scale, cut edges, muted city palette. Make this a different house from the cream reference, with sage-grey timber siding above a narrow warm brick foundation, shallow slightly pitched dull red clay-tile roof, one large cream-trimmed divided window with pale curtains on the LEFT and a closed faded teal 2.05 metre residential door on the RIGHT. A discreet eaves light and ceramic pot beside the door; no shrubs or yard. An intact simple facade as a single independent street object in a tiny paper theatre. Front elevation with barely visible right side, readable at 180 pixels width. Actual proportions approximately 3.45 metres wide and 3.1 metres to the ridge, door reaching two-thirds of total facade height. Feet are coplanar along a clean low straight plinth. Transparent canvas, no floor or ground, people, road, street signs, letters or numbers. Shallow contact shading on house itself only. Cropped close to complete silhouette."
+}

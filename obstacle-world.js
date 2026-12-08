@@ -97,7 +97,7 @@ export function populateObstacles(s,far,add,random,c){
     const late=route.firstWallEntry!==undefined;
     const firstLate=late && route.exit<route.firstWallEntry;
     const spec=nextType(route,random,late);
-    let entry=late?(firstLate?route.firstWallEntry:route.exit+rules.wallRun.gap):rules.firstEntry;
+    let entry=late?(firstLate?route.firstWallEntry:route.exit+rules.wallRun.gap):rules.firstEntry+(route.startAt||0);
     if(!late){
       const rest=route.groundRun>=2;
       const gap=rest?rules.restGap:rules.minimumGap;

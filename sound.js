@@ -1,12 +1,13 @@
 // The recordings keep their native tempos and advance on the shared game clock.
 export const mix = {master:.80, music:.42, ambience:.47, effects:.65, duck:.52, chatGap:2, cityChatGap:4};
 const loops=['city-score','forest-score','wall-pulse','rain','heavy-rain','downpour','forest-air'];
-const cues=['city-jump','forest-jump','city-land','forest-land','won-10','won-50','won-100','won-500',
+const introCues=['alarm','door','canopy'];
+const cues=[...introCues,'city-jump','forest-jump','city-land','forest-land','won-10','won-50','won-100','won-500',
   'city-chat','forest-chat','forest-entry','city-entry','impact','wall-warning','wall-clear','city-clock','forest-clock','clock-tick'];
 
 export function createSound(state, wallStart, rainStrength, button){
   const Audio=window.AudioContext||window.webkitAudioContext;
-  if(!Audio){button.hidden=true;return {unlock(){},update(){},seek(){},play(){},finish(){},restart(){}}}
+  if(!Audio){button.hidden=true;return {wake(){},unlock(){},update(){},seek(){},play(){},finish(){},restart(){}}}
   const files=new Map(), buffers=new Map(), voices=new Map(), active=new Set();
   const warned=new WeakSet();
   let ctx, program, music, cityTone, air, fx, output, loading, loopsReady=false, lastChat=-Infinity, quietUntil=0;
@@ -15,7 +16,7 @@ export function createSound(state, wallStart, rainStrength, button){
   let lastTick=0;
   let muted=false, ended=false;
   try{muted=localStorage.getItem('blink-muted')==='yes'}catch{}
-  const url=id=>new URL('./assets/finished/audio/'+id+'.ogg',import.meta.url);
+  const url=id=>new URL(introCues.includes(id)?'./assets/intro/'+id+'.wav':'./assets/finished/audio/'+id+'.ogg',import.meta.url);
   // Fetch before interaction so the first jump can play during loop decoding.
   for(const id of [...cues,...loops]){
     const data=fetch(url(id)).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()})
@@ -31,12 +32,13 @@ export function createSound(state, wallStart, rainStrength, button){
     const g=ctx.createGain();g.gain.value=volume;g.connect(parent);return g;
   }
   function weights(){
+    const outside=state.home?Math.min(1,Math.max(0,(state.distance-state.home.exitAt+20)/100)):1;
     const angle=state.themeBlend*Math.PI/2;
     const city=state.themeBlend===1?0:Math.cos(angle), forest=Math.sin(angle);
     const {overcast,night}=weather;
     const finale=Math.PI/2*Math.min(1,Math.max(0,(state.time-wallStart)/3));
-    return [city*Math.cos(finale),forest,city*Math.sin(finale),
-      .72*city*(1-overcast)*rainStrength,.93*city*(overcast-night)*rainStrength,1.14*city*night*rainStrength,forest];
+    return [city*Math.cos(finale)*outside,forest,city*Math.sin(finale),
+      (.16+.56*outside)*city*(1-overcast)*rainStrength,.93*city*(overcast-night)*rainStrength,1.14*city*night*rainStrength,forest];
   }
   function stopLoops(){
     for(const {source,gain} of voices.values()){source.stop();source.disconnect();gain.disconnect()}
@@ -164,5 +166,10 @@ export function createSound(state, wallStart, rainStrength, button){
     if(cityTone){cityTone.gain.cancelScheduledValues(ctx.currentTime);cityTone.gain.value=0}
     unlock();
   }
-  return {unlock,update,seek,play,finish,restart};
+  async function wake(){
+    unlock();
+    if(!ctx||muted)return;
+    try{await Promise.all([loading.get('alarm'),ctx.resume()]);play('alarm')}catch{}
+  }
+  return {wake,unlock,update,seek,play,finish,restart};
 }

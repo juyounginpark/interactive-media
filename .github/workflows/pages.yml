@@ -29,7 +29,9 @@ jobs:
         run: |
           mkdir -p _site/assets/shared
           cp index.html *.js effects.json landmarks.json lighting.json manifest.json obstacles.json _site/
-          cp -R assets/finished assets/lighting _site/assets/
+          cp -R assets/finished assets/lighting assets/fonts assets/paper-type.css _site/assets/
+          mkdir -p _site/assets/intro
+          cp -R assets/intro/room assets/intro/{alarm,door,canopy}.wav _site/assets/intro/
           cp -R assets/shared/particles _site/assets/shared/
           cp -R vendor _site/
           python - <<'PY'

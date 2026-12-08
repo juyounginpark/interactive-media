@@ -1,0 +1,10 @@
+﻿{
+  "tool": "OpenAI built-in imagegen",
+  "source": "gable-fanlight.png",
+  "runtime": "assets/intro/room/props/gable-fanlight.webp",
+  "references": [
+    "assets/intro/room/paper/window-sash.png",
+    "assets/finished/city.ventHouse.png"
+  ],
+  "prompt": "One isolated early 20th century semicircular fanlight window for a modest Korean paper cottage interior. Dead front elevation with perfectly horizontal bottom sill, restrained weathered blue-grey painted timber arch, a few radial spokes and a single inner semicircular muntin. Filled with five or six quiet frosted slate-blue, ivory and faded honey glass panes modeled as layers of translucent matte art paper; no scenery. Same hand-cut paper and faint pencil grain, shallow cardboard bevels and softened wear as the reference sash and city building. Broad horizontal silhouette, approximately 2.1:1, full complete arch and sill, tightly framed with a narrow transparent margin. Make the surrounding canvas genuinely transparent, glass inside is filled. No wall, furniture, text, numbers, external cast shadow or surround. Clear silhouette when drawn only 92 pixels wide."
+}
