@@ -67,8 +67,7 @@ function penumbra(color){
   grad.addColorStop(.64,color+'30');grad.addColorStop(1,color+'00');
   g.fillStyle=grad;g.fillRect(0,0,128,128);return c;
 }
-export async function createLighting(assets){
-  const enabled=new URLSearchParams(location.search).get('lighting')!=='off';
+export async function createLighting(assets,enabled){
   const cfg=await (await fetch('lighting.json')).json();
   const maps={},lamps={};
   let rays,halo,theme='city',points=[],commonBlend=0;

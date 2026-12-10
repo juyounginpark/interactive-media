@@ -1,34 +1,37 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>종이 행성 산책</title>
-<meta name="game-version" content="0.89.1">
+<meta name="game-version" content="0.109.1">
 <script type="importmap" id="game-modules">
 {
   "imports": {
-    "./camera-input.js": "./camera-input.js?v=0.89.1",
-    "./chat-messages.js": "./chat-messages.js?v=0.89.1",
-    "./city-rain.js": "./city-rain.js?v=0.89.1",
-    "./game.js": "./game.js?v=0.89.1",
-    "./gesture-worker.js": "./gesture-worker.js?v=0.89.1",
-    "./jump.js": "./jump.js?v=0.89.1",
-    "./lighting.js": "./lighting.js?v=0.89.1",
-    "./obstacle-art.js": "./obstacle-art.js?v=0.89.1",
-    "./obstacle-world.js": "./obstacle-world.js?v=0.89.1",
-    "./people.js": "./people.js?v=0.89.1",
-    "./road-geometry.js": "./road-geometry.js?v=0.89.1",
-    "./running.js": "./running.js?v=0.89.1",
-    "./sound.js": "./sound.js?v=0.89.1",
-    "./street-home-art.js": "./street-home-art.js?v=0.89.1",
-    "./street-home.js": "./street-home.js?v=0.89.1",
-    "./tunnel-art.js": "./tunnel-art.js?v=0.89.1",
-    "./world.js": "./world.js?v=0.89.1"
+    "./camera-input.js": "./camera-input.js?v=0.109.1",
+    "./chat-messages.js": "./chat-messages.js?v=0.109.1",
+    "./city-rain.js": "./city-rain.js?v=0.109.1",
+    "./game.js": "./game.js?v=0.109.1",
+    "./gesture-worker.js": "./gesture-worker.js?v=0.109.1",
+    "./jump.js": "./jump.js?v=0.109.1",
+    "./lighting.js": "./lighting.js?v=0.109.1",
+    "./obstacle-art.js": "./obstacle-art.js?v=0.109.1",
+    "./obstacle-world.js": "./obstacle-world.js?v=0.109.1",
+    "./people.js": "./people.js?v=0.109.1",
+    "./road-geometry.js": "./road-geometry.js?v=0.109.1",
+    "./running.js": "./running.js?v=0.109.1",
+    "./silhouette.js": "./silhouette.js?v=0.109.1",
+    "./sound.js": "./sound.js?v=0.109.1",
+    "./street-home-art.js": "./street-home-art.js?v=0.109.1",
+    "./street-home.js": "./street-home.js?v=0.109.1",
+    "./tunnel-art.js": "./tunnel-art.js?v=0.109.1",
+    "./world.js": "./world.js?v=0.109.1"
   }
 }
 </script>
 <link rel="stylesheet" href="assets/paper-type.css">
 <style>
-*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:#262a2b}body{display:grid;place-items:center}main{width:min(100vw,177.77778vh);aspect-ratio:16/9;position:relative;overflow:hidden}canvas{width:100%;height:100%;display:block;outline:none}
+main > :not(canvas){filter:grayscale(1)}
+main > canvas{filter:url(#obstacle-ink)}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:#262a2b}body{display:grid;place-items:center}main{width:min(100vw,177.77778vh);aspect-ratio:16/9;position:relative;overflow:hidden}canvas{image-rendering:pixelated;width:100%;height:100%;display:block;outline:none}
 output{position:absolute;right:2%;top:3%;display:flex;align-items:center;gap:.24em;color:#fff5db;font:800 clamp(22px,3.5cqw,54px)/1 var(--paper-font);font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #3a2c26;pointer-events:none}
-output span{-webkit-text-stroke:.075em #513e33;paint-order:stroke fill}
+output span,#ending-score span{color:#fff;-webkit-text-stroke:.075em #000;paint-order:stroke fill}
 output img{width:1.08em;height:1.08em;object-fit:contain;filter:drop-shadow(0 1px 1px #34282199)}
 
 #game-version{text-decoration:none;padding:.15em .5em;border-radius:3px;background:#f5eedbeb;color:#443b31;font:600 clamp(10px,1vw,14px)/1.4 var(--paper-font);font-variant-numeric:tabular-nums}
@@ -53,38 +56,17 @@ output img{width:1.08em;height:1.08em;object-fit:contain;filter:drop-shadow(0 1p
 #camera-status{grid-column:1/-1}
 #camera,#sound,#camera-status:not(:empty){font:inherit;color:inherit;background:#f5eedbee;padding:.28em .65em;border-radius:3px}#camera,#sound{border:1px solid #b5ab97;cursor:pointer}
 main{container-type:inline-size}
-#chat-feed{--forest-chat:0;position:absolute;left:1.7%;bottom:3%;width:40%;pointer-events:none;font:500 clamp(10px,1.27cqw,19px)/1.34 var(--paper-font);color:#312d2a}
-.chat-row{--open:0;display:grid;grid-template-rows:0fr;opacity:var(--open)}
-.chat-clip{overflow:hidden;min-height:0}
-.chat-card{display:grid;padding:.11em .3em .12em 0;transform:translateX(calc((var(--open) - 1)*12px))}
-.chat-face{display:flex;align-items:center;gap:.18em;grid-area:1/1;min-width:0}
-.chat-face.city{opacity:calc(1 - var(--forest-chat))}
-.chat-face.forest{opacity:var(--forest-chat)}
-.chat-avatar{flex:0 0 auto;width:2.25em;aspect-ratio:1;border-radius:31%;background-image:url("assets/finished/chat/profile-atlas.webp");background-size:400% 300%;background-origin:border-box;border:1px solid #48383140;box-shadow:0 1px 2px #221d2840}
-.chat-bubble{position:relative;isolation:isolate;flex:0 1 auto;min-width:0;padding:.47em .75em .5em 1.12em;overflow-wrap:anywhere;word-break:keep-all}
-.chat-bubble:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-image-source:var(--paper);border-image-slice:25 33 16 26 fill;border-image-width:.52em .95em .38em .9em;border-image-repeat:round stretch;filter:drop-shadow(0 1px 1px #39281d45)}
-.chat-bubble strong{font-size:.87em;margin-right:.48em;color:#4b3940;white-space:nowrap}
-.forest .chat-bubble strong{color:#324938}
-@container(max-width:680px){#chat-feed{width:42%;bottom:8%;font-size:clamp(8.5px,1.62cqw,11px)}.chat-avatar{width:1.95em}.chat-card{padding:.06em 0}.chat-bubble{padding:.27em .55em .32em .96em}}
-@media(max-width:680px) and (max-aspect-ratio:4/5){main{overflow:visible}#chat-feed{bottom:calc((100% - 100dvh)/2 + 2dvh);width:min(94%,390px);font-size:clamp(10px,2.8vw,13px)}.chat-avatar{width:2.15em}.chat-bubble{padding:.33em .75em .37em 1.05em}}
-@media(prefers-reduced-motion:reduce){.chat-card{transform:none}}
-#message-flood{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none;color:#322b29;font:500 clamp(12px,1.25vw,21px)/1.25 var(--paper-font)}
-.flood-flyer{position:absolute;top:100%;width:max-content;max-width:min(81vw,29em);font-size:1.18em;filter:drop-shadow(0 3px 2px #39281d75);will-change:transform}
-.flood-flyer .chat-bubble{flex:1;padding:.55em .85em .6em 1.12em}
-.flood-flyer strong{display:block}
-.flood-strip{position:absolute;top:100%;will-change:transform}
-.flood-strip .chat-face{height:var(--pitch);position:relative}
-.flood-strip .chat-avatar{position:absolute;left:.12em;z-index:1}
-.flood-strip .chat-bubble{box-sizing:border-box;flex:none;width:calc(100% + 1.6em);margin-left:-.8em;height:calc(100% + .9em);display:flex;flex-direction:column;justify-content:center;padding:.3em 1.2em .35em 3.4em}
+@media(max-width:680px) and (max-aspect-ratio:4/5){main{overflow:visible}}
 #ending{margin:auto;border:0;background:transparent;color:#3c322b;width:min(82vw,23rem);padding:2.3rem 1.7rem;text-align:center;filter:drop-shadow(2px 5px 6px #1c182575);font-family:var(--paper-font)}
 #ending::before{content:'';position:absolute;inset:0;z-index:-1;border-image:url("assets/finished/chat/paper-0.webp") 25 33 16 26 fill / 16px 21px 12px 18px}
-#ending::backdrop{background:#17202b94}
+#ending:modal{filter:grayscale(1) drop-shadow(2px 5px 6px #1c1c1c75)}
+#ending::backdrop{background:#20202094}
 #ending h1{margin:0;font-size:1.15rem;letter-spacing:.08em;outline:none}
 #ending p{display:flex;align-items:center;justify-content:center;gap:.22em;margin:.4em 0 .55em;font-size:clamp(2rem,6vw,3.5rem);font-weight:800;font-variant-numeric:tabular-nums}
 #ending img{width:.92em;height:.92em}#ending small{font-size:.46em}
 #restart{font:700 1rem var(--paper-font);background:#38584c;color:#fff8e8;border:0;border-radius:3px;padding:.65em 1.8em;cursor:pointer}
 #restart:focus-visible{outline:3px solid #a37631;outline-offset:3px}
-main:has(#ending[open]) :is(#chat-feed,#camera-controls,#run-clock,output){visibility:hidden}
+main:has(#ending[open]) :is(#camera-controls,#run-clock,output){visibility:hidden}
 
 body:has(#wake:not([hidden]),.scene-loading){background:#080808}
 #wake{position:absolute;inset:0;z-index:6;background:#080808;display:grid;place-items:center}
@@ -92,7 +74,7 @@ body:has(#wake:not([hidden]),.scene-loading){background:#080808}
 #wake button,#skip-lesson{font:600 clamp(12px,1.5cqw,20px) var(--paper-font);cursor:pointer}
 #wake button{border:1px solid #7c776a;background:#141414;color:#e8dfce;padding:.55em 1.4em}
 #skip-lesson{position:absolute;right:2%;top:3%;font-size:clamp(10px,1.1cqw,16px);padding:.3em .7em}
-.at-home :is(output,#chat-feed,#run-clock){visibility:hidden}
+.at-home :is(output,#run-clock){visibility:hidden}
 .scene-loading{position:absolute;inset:0;z-index:3;display:grid;place-content:end center;padding:4%;background:#080808;color:#d9d1c3;font:700 clamp(13px,2cqw,24px) var(--paper-font)}
 #play-guide{position:absolute;top:12%;left:50%;transform:translateX(-50%);max-width:84%;width:max-content;margin:0;padding:.35em .85em;background:#f6efdeed;color:#342d25;font:700 clamp(11px,1.55cqw,22px)/1.4 var(--paper-font);pointer-events:none}
 #touch-play{display:none}
@@ -104,15 +86,23 @@ body:has(#wake:not([hidden]),.scene-loading){background:#080808}
 @media(max-width:680px) and (max-aspect-ratio:4/5){
   #play-guide{top:auto;bottom:calc(100% + 3.3rem);text-align:center}
 }
-/* Keep the controls' layout and hit targets. The label stock includes its
-   deckled edge and shadow in the source image. */
 #wake button,.at-home :is(#game-version,#camera,#sound,#camera-status:not(:empty),#skip-lesson,#play-guide,#touch-play button){
-  color:#3e3931;background:transparent;border-color:transparent;
-  border-image:url("assets/intro/room/paper/ui-paper.png") 12 22 fill / 5px 9px / 0 stretch;
-  border-radius:0;
+  color:#222;background:#eee;border:1px solid #666;
 }
+#ending::before{filter:brightness(0) invert(.91)}
+#run-clock{filter:none}
+#run-clock img,.clock-mark{filter:brightness(0)}
+#run-clock .clock-dial{filter:brightness(0) invert(.92)}
+#run-clock .clock-elapsed,#run-clock .clock-seam img{filter:brightness(0) invert(.56)}
+#run-clock .clock-shell,#run-clock .clock-bell{filter:brightness(0) invert(.35)}
 </style></head>
-<body><main><div class="scene-loading" role="status">장면을 불러오는 중…</div><canvas tabindex="0" aria-label="종이 행성 산책. Z를 누른 시간으로 점프 높이 조절, 스페이스를 누르는 동안 숲, Q로 3분 지점으로 이동"></canvas><output aria-label="점수"><img src="assets/finished/shared.won-10.png" alt=""><span>0</span></output><div id="camera-controls"><a id="game-version" href="assets/finished/audio/credits.html" target="_blank" rel="noopener" aria-label="BLINK audio credits"></a><button type="button" id="camera" aria-pressed="false">카메라 조작 켜기</button><button type="button" id="sound" aria-pressed="false">소리 켜기</button><span id="camera-status" role="status"></span></div><div id="chat-feed" role="log" aria-label="받은 메시지" aria-live="polite"></div>
+<body><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<filter id="obstacle-ink" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+  <feColorMatrix type="saturate" values="0" result="gray"/>
+  <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 -2.5 -2.5 0 -0.55" result="redMask"/>
+  <feComposite in="SourceGraphic" in2="redMask" operator="in"/>
+  <feComposite in2="gray" operator="over"/>
+</filter></defs></svg><main><div class="scene-loading" role="status">장면을 불러오는 중…</div><canvas tabindex="0" aria-label="종이 행성 산책. Z를 누른 시간으로 점프 높이 조절, 스페이스를 누르는 동안 숲, Q로 3분 지점으로 이동"></canvas><output aria-label="점수"><img data-score-coin alt=""><span>0</span></output><div id="camera-controls"><a id="game-version" href="assets/finished/audio/credits.html" target="_blank" rel="noopener" aria-label="BLINK audio credits"></a><button type="button" id="camera" aria-pressed="false">카메라 조작 켜기</button><button type="button" id="sound" aria-pressed="false">소리 켜기</button><span id="camera-status" role="status"></span></div>
   <div id="run-clock" role="meter" aria-label="연속 장벽까지 경과한 시간" aria-valuemin="0" aria-valuenow="0">
     <div class="clock-body" aria-hidden="true">
       <img class="clock-bell left" src="assets/finished/hud/bell.webp" alt="">
@@ -132,7 +122,7 @@ body:has(#wake:not([hidden]),.scene-loading){background:#080808}
   <p id="play-guide" hidden role="status"></p><div id="touch-play"><button type="button" data-key="KeyZ">점프</button><button type="button" data-key="Space">숲</button></div>
   <dialog id="ending" aria-labelledby="ending-title" aria-describedby="ending-score">
     <h1 id="ending-title" tabindex="-1" autofocus>최종 점수</h1>
-    <p id="ending-score"><img src="assets/finished/shared.won-10.png" alt=""><span></span><small>원</small></p>
+    <p id="ending-score"><img data-score-coin alt=""><span></span><small>원</small></p>
     <button type="button" id="restart">다시 하기</button>
   </dialog>
-</main><div id="message-flood" hidden aria-hidden="true"></div><script type="module">import './game.js';</script></body></html>
+</main><script type="module">import './game.js';</script></body></html>

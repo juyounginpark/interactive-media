@@ -139,7 +139,7 @@ function populate(s,c){
 }
 export function makeWorld(c=config,seed=crypto.getRandomValues(new Uint32Array(1))[0],firstCrossing,withHome=false){
   const s={objects:[],peopleRoute:peopleRoute(seed),obstacleRoute:obstacleRoute(seed,firstCrossing),lastImpact:null,lastHitTime:-Infinity,lastLoss:0,route:{seed,nextSite:-520,serial:0,recent:[],remaining:[],smallDeck:[],nextSmall:false},
-    distance:0,rotation:0,height:0,velocity:0,grounded:true,landing:0,score:0,time:0,themeBlend:0,forestReturnSafeUntil:-Infinity,phase:0,effects:[]};
+    distance:0,rotation:0,height:0,velocity:0,grounded:true,landing:0,score:0,time:0,themeBlend:0,forestReturnSafeUntil:-Infinity,phase:0,effects:[],footprints:[]};
   if(withHome){
     const rearMetre=manifest.assets['city.pose0'].displaySize[1]*fx.adultScale/1.70*fx.farCurbScale;
     s.home={step:'start',wait:0,exitAt:doorwayAt(c),overhead:ceilingAboveRunner(c,rearMetre)};
@@ -245,7 +245,14 @@ export function advance(s,dt,forestRequested,c=config,skipping=false){
     Object.assign(s,motion);
     if(s.height<=0){if(home?.step==='landing')home.step='window';s.height=0;s.velocity=0;s.grounded=true;s.landing=.18;
       if(!skipping)s.onSound?.(s.target?'forest-land':'city-land')}}
+  const prints=s.footprints;
+  while(prints.length&&s.distance-prints[0].at>=240)prints.shift();
   if(skipping)return;
+  const stride=9*Math.PI; // Two footfalls per four-pose running cycle.
+  const beat=Math.floor(s.distance/stride);
+  if(s.grounded&&(!wasGrounded||beat>Math.floor(prevDistance/stride))){
+    prints.push({at:wasGrounded?beat*stride:s.distance,side:prints.length?-prints[prints.length-1].side:1});
+  }
   stepObstacles(s,c,prevDistance,prevHeight,prevVelocity,wasGrounded,dt);
   if(home&&home.step!=='done')return;
   const foot=c.footAngle;

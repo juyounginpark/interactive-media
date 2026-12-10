@@ -1,60 +1,37 @@
+import {coinSilhouette,fillSilhouette,worldInk} from './silhouette.js';
 import {houseEnd} from './street-home.js';
 import {prepareStreetHome} from './street-home-art.js';
 import {config as c,fx,manifest as m,makeWorld,advance,skipToWallRun,jump,releaseJump,position} from './world.js';
 import {roadRing,ringPoint,roadPointAt,roadLanes,curbSeatingDepth} from './road-geometry.js';
 import {createLighting} from './lighting.js';
 import {drawObstacles,prepareWallBases,visibleObstacles} from './obstacle-art.js';
-import {createSound} from './sound.js';
+import {createSound,clockBeatAt} from './sound.js';
 import {rules as obstacleRules} from './obstacle-world.js';
 import {cityWeatherAt,prepareStormClouds,stormClouds,rainfall,umbrellaRain} from './city-rain.js';
 import {setupCameraInput} from './camera-input.js';
 import {drawPeople} from './people.js';
-import {createChat,chatBeatAt} from './chat-messages.js';
 const GAME_VERSION = document.querySelector('meta[name="game-version"]').content;
-const canvas=document.querySelector('canvas'),screen=canvas.getContext('2d'),score=document.querySelector('output span');
-const pendingImages=Object.values(m.assets).values();
+const sceneSaturation=document.querySelector('#obstacle-ink feColorMatrix[type="saturate"]');
+const canvas=document.querySelector('canvas'),screen=canvas.getContext('2d',{willReadFrequently:true}),score=document.querySelector('output span');
+const pendingImages=Object.entries(m.assets).values();
+const cityObstacleImages=new Set(obstacleRules.types.map(type=>type.cityAssetId));
 async function loadImages(){
-  for(const a of pendingImages){
+  for(const [id,a] of pendingImages){
     a.image=new Image();a.image.src=a.runtimePath;
     try{await a.image.decode()}catch{
       a.image.src=a.runtimePath+'?retry=1';await a.image.decode();
     }
+    const coin=id.match(/^shared\.won-(\d+)$/);
+    a.image=coin ? coinSilhouette(a.image,coin[1]) : fillSilhouette(a.image,cityObstacleImages.has(id)?'#ff1010':worldInk(id));
   }
 }
 await Promise.all(Array.from({length:4},loadImages));
+const scoreIcon=m.assets['shared.won-10'].image.toDataURL();
+for(const icon of document.querySelectorAll('[data-score-coin]'))icon.src=scoreIcon;
 prepareWallBases(m.assets,c);
-// Light the original cutouts once. The hand patch, umbrella hook and every
-// transition slice then sample the same colors and the same silhouette.
-function lightPlayer(asset){
-  const sheet=document.createElement('canvas');
-  sheet.width=asset.image.width;sheet.height=asset.image.height;
-  const g=sheet.getContext('2d'),light=fx.playerLight;
-  g.drawImage(asset.image,0,0);
-  const pixels=g.getImageData(0,0,sheet.width,sheet.height),rgba=pixels.data;
-  const edge=Math.max(1,Math.round(sheet.height/asset.displaySize[1]));
-  for(let y=0;y<sheet.height;y++){
-    for(let x=0;x<sheet.width;x++){
-      const i=4*(y*sheet.width+x);
-      if(!rgba[i+3])continue;
-      const upstream=x>=edge&&y>=edge?rgba[i-4*edge*(sheet.width+1)+3]:0;
-      const lip=Math.max(0,(rgba[i+3]-upstream)/255);
-      const key=light.keyLight*(1-y/sheet.height)**2+lip*light.edgeLight;
-      const luma=.2126*rgba[i]+.7152*rgba[i+1]+.0722*rgba[i+2];
-      for(let ch=0;ch<3;ch++){
-        const color=128+light.contrast*(luma+(rgba[i+ch]-luma)*light.saturation-128);
-        const sun=ch===0?255:ch===1?237:204;
-        rgba[i+ch]=color+(sun-color)*key;
-      }
-    }
-  }
-  g.putImageData(pixels,0,0);asset.image=sheet;
-}
-for(const [id,asset] of Object.entries(m.assets)){
-  if(id==='shared.umbrella'||/^(city|forest)\.pose\d+$/.test(id))lightPlayer(asset);
-}
 const particles={};
 await Promise.all(Object.entries({mist:'assets/shared/particles/smoke_03.png',light:'assets/shared/particles/light_03.png',spark:'assets/finished/fx.spark.png'}).map(async ([k,path])=>{
-  const image=new Image();image.src=path;await image.decode();particles[k]=image;
+  const image=new Image();image.src=path;await image.decode();particles[k]=fillSilhouette(image,'#eee');
 }));
 const firstCrossing=new URLSearchParams(location.search).get('crossing');
 const homeArt=firstCrossing?null:await prepareStreetHome(m.assets,c,fx);
@@ -64,18 +41,10 @@ const keys=new Set();
 const runClock=document.querySelector('#run-clock'),clockLimit=obstacleRules.wallRun.startSeconds;
 const endTime=clockLimit+obstacleRules.wallRun.durationSeconds;
 const floodStart=clockLimit+obstacleRules.wallRun.chatFloodDelaySeconds;
-const surgeStart=clockLimit+obstacleRules.wallRun.chatSurgeDelaySeconds;
 const ending=document.querySelector('#ending'),cameraButton=document.querySelector('#camera');
 let resumeCamera=false;
 const sound=createSound(state,clockLimit,fx.cityRainStrength,document.querySelector('#sound'));
 state.onSound=sound.play;
-const feed=document.querySelector('#chat-feed');
-const flood=document.querySelector('#message-flood');
-const vignette=document.createElement('div');
-vignette.className='vignette';vignette.setAttribute('aria-hidden','true');
-vignette.style.opacity=fx.vignette.opacity;canvas.after(vignette);
-const newChat=()=>createChat(feed,forest=>sound.play(forest?'forest-chat':'city-chat'),clockLimit,flood,floodStart,surgeStart);
-let updateChat=newChat();
 const clockIndices=runClock.querySelector('.clock-indices');
 for(let hour=0;hour<12;hour++){
   const mark=document.createElement('span');
@@ -95,10 +64,9 @@ function updateRunClock(time){
   runClock.setAttribute('aria-valuetext',elapsed>=clockLimit?'연속 장벽 시작 · 도시 고정':elapsed+'초 경과');
 }
 const cloudBanks=prepareStormClouds(m.assets['city.cloud'].image);
-const dusk=screen.createLinearGradient(0,0,0,540);
-dusk.addColorStop(0,'#17243e');dusk.addColorStop(.5,'#334763');dusk.addColorStop(1,'#626d83');
+const dusk='#555';
 let weather=cityWeatherAt(state.time,fx.cityWeather);
-const lighting=await createLighting(m.assets);
+const lighting=await createLighting(m.assets,false);
 document.getElementById('game-version').textContent='v '+GAME_VERSION;
 let renderTheme='city',cityLights=[],cameraY=0,frameObstacles=[];
 const sceneryPlanes={far:'far',vista:'vista',mid:'mid',side:'mid',props:'farCurb',people:'farCurb',
@@ -108,7 +76,7 @@ const sceneryCache=new Map();
 let sceneryPlane;
 function sceneryImage(id){
   const image=m.assets[id].image;
-  if(!sceneryPlane)return image;
+  if(!sceneryPlane||id.startsWith('forest.'))return image;
   const key=sceneryPlane+':'+id;
   if(sceneryCache.has(key))return sceneryCache.get(key);
   const profile=fx.sceneryDepth[sceneryPlane];
@@ -213,7 +181,7 @@ window.addEventListener('keydown',e=>{
   sound.unlock();keys.add(e.code);
   if(e.code==='KeyZ'&&!touchKeys.has('KeyZ')&&!fistHeld)jump(state);
   if(e.code==='KeyQ'&&skipToWallRun(state,pressed('Space')||eyesClosed)){
-    sound.seek(cityWeatherAt(fx.cityRainStrength>0?state.time:0,fx.cityWeather),chatBeatAt(state.time,clockLimit,floodStart,endTime));
+    sound.seek(cityWeatherAt(fx.cityRainStrength>0?state.time:0,fx.cityWeather),clockBeatAt(state.time,clockLimit,floodStart,endTime));
     previous=performance.now();
   }
 });
@@ -387,6 +355,52 @@ const actorIndex=m.layers.indexOf('player');
 const passes={world:m.layers.slice(0,actorIndex),actor:['player'],mask:['nearObstacles'],
   front:m.layers.slice(actorIndex+1).filter(layer=>layer!=='nearObstacles')};
 const depthShift={sky:0,cloud:.1,far:.25,vista:.37,mid:.5,side:.65,foreground:0};
+function makeInkSky(){
+  const paper=document.createElement('canvas');
+  paper.width=480;paper.height=270;
+  const ctx=paper.getContext('2d');
+  ctx.fillStyle='#fafafa';ctx.fillRect(0,0,480,270);
+  let seed=79;
+  function random(){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return seed/4294967296;
+  }
+  // Short overlapping dry-brush strokes leave a ragged white opening.
+  for(let i=0;i<44000;i++){
+    const angle=random()*Math.PI*2, radius=.65+random()*1.75;
+    const dx=Math.cos(angle),dy=Math.sin(angle);
+    const x=240+dx*radius*166,y=223+dy*radius*157;
+    const length=2+random()*18;
+    ctx.strokeStyle='rgba(36,36,36,'+Math.min(.76,(radius-.65)*1.7)+')';
+    ctx.beginPath();ctx.moveTo(x,y);
+    ctx.lineTo(x+dx*length+(random()-.5)*4,y+dy*length);
+    ctx.stroke();
+  }
+  return paper;
+}
+const inkFrames=[makeInkSky()];
+for(let frame=1;frame<6;frame++){
+  const paper=document.createElement('canvas');
+  paper.width=480;paper.height=270;
+  const ctx=paper.getContext('2d');
+  for(let y=0;y<paper.height;y+=2){
+    const shift=Math.round(1.6*Math.sin(y*.27+frame*2)+Math.sin(y*.08-frame));
+    ctx.drawImage(inkFrames[0],0,y,480,2,shift,y,480,2);
+    if(shift>0)ctx.drawImage(inkFrames[0],0,y,1,2,0,y,shift,2);
+    if(shift<0)ctx.drawImage(inkFrames[0],479,y,1,2,480+shift,y,-shift,2);
+  }
+  inkFrames.push(paper);
+}
+const vignette=document.createElement('canvas');
+vignette.width=480;vignette.height=270;
+const shade=vignette.getContext('2d');
+shade.scale(240,135);
+const falloff=shade.createRadialGradient(1,1,.45,1,1,1.43);
+falloff.addColorStop(0,'transparent');
+falloff.addColorStop(.55,'rgba(0,0,0,.13)');
+falloff.addColorStop(1,'rgba(0,0,0,.54)');
+shade.fillStyle=falloff;shade.fillRect(0,0,2,2);
+let inkFrame=0;
 function render(buffer,t,pass){
   const g=buffer.getContext('2d'),forest=t==='forest';
   const homeVisible=state.home&&state.distance<houseEnd+c.radius*2.55;
@@ -478,7 +492,13 @@ function render(buffer,t,pass){
     g.save();
     g.translate(0,cameraY*(depthShift[layer]??1));
     switch(layer){
-      case 'sky':img('sky',0,0);break;
+      case 'sky':
+        if(forest)img('sky',0,0);
+        else{
+          g.imageSmoothingEnabled=false;
+          g.drawImage(inkFrames[inkFrame],0,0,960,540);
+        }
+        break;
       case 'cloud':
         for(const [x,y,w,h] of [[160,105,137,49],[525,81,204,65],[917,62,155,55]])img('cloud',((x-state.distance*.045)%1250+1250)%1250-80,y,w,h);
         if(!forest)stormClouds(g,state.time,weather,cloudBanks);
@@ -513,6 +533,7 @@ function render(buffer,t,pass){
         if(homeVisible)homeArt.walls(g,state);
         renderSurface(g,t);
         if(homeVisible)homeArt.floor(g,state);
+        drawFootprints(g);
         break;
       case 'disc':
         img(layer,frontRing.x,frontRing.y,frontRing.radius*2,frontRing.radius*2,forest?0:frontRing.phase-state.rotation);break;
@@ -615,6 +636,18 @@ function coins(g){
     draw(g,e.assetId,e.x,e.y-32*f,e.size*(1+.35*f),e.size*(1+.35*f));}
   g.globalAlpha=1;
 }
+function drawFootprints(g){
+  const lane=roadRing(c,roadLanes.center);
+  for(const print of state.footprints){
+    const age=(state.distance-print.at)/240;
+    const p=roadPointAt(lane,print.at,state.distance,c.radius,print.side*2);
+    g.save();g.translate(p.x,p.y);g.rotate(p.angle+print.side*.12);
+    g.globalAlpha*=.8*(1-age);g.fillStyle='#292929';
+    g.fillRect(-8,-2,4,4); // Heel, arch and wider toe of the shoe.
+    g.fillRect(-2,-1,3,3);g.fillRect(1,-2,6,5);g.fillRect(7,-1,2,3);
+    g.restore();
+  }
+}
 function landingDust(g){
   if(state.landing>0){
     const f=1-state.landing/.18,a=c.footAngle;
@@ -657,26 +690,26 @@ function clearSheet(sheet){
   const g=sheet.getContext('2d');g.setTransform(1,0,0,1,0,0);
   g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,sheet.width,sheet.height);return g;
 }
-let previous=performance.now(),stationaryView='',pixelLimit=1920;
-let lastPaint=0,sampleTime=0,sampleFrames=0,fastTime=0;
-function updatePixelLimit(now,nativeWidth){
-  const elapsed=now-lastPaint;
-  if(lastPaint&&elapsed>0&&elapsed<1000){
-    sampleTime+=elapsed;sampleFrames++;
-    if(sampleTime>=550&&sampleFrames>=5){
-      const mean=sampleTime/sampleFrames;
-      fastTime=mean<18.5?fastTime+sampleTime:0;
-      if(mean>24&&canvas.width>640){
-        pixelLimit=Math.max(640,Math.floor(canvas.width*.76/32)*32);
-      }else if(fastTime>8000&&pixelLimit<nativeWidth){
-        pixelLimit=Math.min(nativeWidth,Math.ceil(pixelLimit*1.20/32)*32);
-        fastTime=0;
-      }
-      sampleTime=0;sampleFrames=0;
+const pixelWidth=480;
+// A shared threshold for all three channels keeps neutral shadows neutral.
+const ditherLevels=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(rank=>
+  Uint8Array.from({length:256},(_,value)=>17*Math.floor(value/17+(rank+.5)/16))
+);
+function ditherScene(width,height){
+  const frame=screen.getImageData(0,0,width,height),pixels=frame.data;
+  for(let y=0,i=0;y<height;y++){
+    const row=(y&3)*4;
+    for(let x=0;x<width;x++,i+=4){
+      const levels=ditherLevels[row+(x&3)];
+      pixels[i]=levels[pixels[i]];
+      pixels[i+1]=levels[pixels[i+1]];
+      pixels[i+2]=levels[pixels[i+2]];
     }
   }
-  lastPaint=now;
+  screen.putImageData(frame,0,0);
 }
+const cameraZoom=1.2;
+let previous=performance.now(),stationaryView='';
 function syncWorld(now){
   if(wakeStage!=='ready'){previous=now;return}
   let dt=document.hidden?0:Math.max(0,Math.min(.12,(now-previous)/1000));previous=now;
@@ -690,9 +723,6 @@ document.querySelector('#restart').addEventListener('click',()=>{
   ending.close();
   state=newRun();state.onSound=sound.play;
   score.textContent=String(state.score);updateHouseUI();
-  feed.replaceChildren();feed.hidden=false;feed.style.removeProperty('opacity');
-  flood.replaceChildren();flood.hidden=true;updateChat=newChat();
-  canvas.after(vignette);
   lastClockSecond=-1;
   sound.restart(state);canvas.focus();armWake();
   if(resumeCamera)cameraButton.click();
@@ -702,7 +732,7 @@ document.querySelector('#restart').addEventListener('click',()=>{
 function frame(){
   const now=performance.now();
   if(wakeStage==='dark'||wakeStage==='ringing'){
-    previous=now;stationaryView='';lastPaint=0;
+    previous=now;stationaryView='';
     requestAnimationFrame(frame);return;
   }
   if(wakeStage==='opening'){
@@ -722,28 +752,26 @@ function frame(){
     return;
   }
   weather=cityWeatherAt(fx.cityRainStrength>0?state.time:0,fx.cityWeather);
-  const chatBeat=chatBeatAt(state.time,clockLimit,floodStart,endTime);
-  sound.update(weather,chatBeat);
+  const clockBeat=clockBeatAt(state.time,clockLimit,floodStart,endTime);
+  sound.update(weather,clockBeat);
   const step=state.home?.step,b=state.themeBlend;
   const still=state.grounded&&state.landing===0&&(b===0||b===1)&&
     (step==='jump'||step==='forest'||step==='return')?step+b:'';
-  const nativeWidth=Math.min(1920,Math.max(480,Math.round(canvas.clientWidth*devicePixelRatio)));
-  if(!still)updatePixelLimit(now,nativeWidth);else lastPaint=0;
-  const w=Math.min(pixelLimit,nativeWidth);
-  if(!still||still!==stationaryView||w!==canvas.width)paintWorld(chatBeat,w);
+  const nextInkFrame=Math.floor(now/100)%inkFrames.length;
+  const inkMoved=b<1&&nextInkFrame!==inkFrame;
+  inkFrame=nextInkFrame;
+  if(!still||still!==stationaryView||inkMoved||canvas.width!==pixelWidth)paintWorld(pixelWidth);
   stationaryView=still;
   requestAnimationFrame(frame);
 }
-function paintWorld(chatBeat,w){
+function paintWorld(w){
+  const saturation=String(state.themeBlend);
+  if(sceneSaturation.getAttribute('values')!==saturation)sceneSaturation.setAttribute('values',saturation);
   const h=Math.round(w*9/16);
   for(const sheet of [canvas,scene,overlay,castSheet,occlusionSheet]){
     if(sheet.width!==w||sheet.height!==h){sheet.width=w;sheet.height=h}
   }
   const b=state.themeBlend;
-  if(state.time>=floodStart&&vignette.parentNode!==document.body)document.body.append(vignette);
-  const pulse=Math.sin(2*Math.PI*state.time/fx.vignette.cycleSeconds);
-  vignette.style.setProperty('--vignette-scale',(1+fx.vignette.radiusVariation*pulse).toFixed(4));
-  if(!state.home||state.home.step==='done')updateChat(state.time,b,weather,chatBeat);
   updateRunClock(state.time);
   const high=Math.max(0,state.height-65);
   cameraY=high*high/(high+65);
@@ -753,6 +781,11 @@ function paintWorld(chatBeat,w){
   const nearCity=b<1 && state.objects.some(o=>(o.layer==='props'&&o.curb>0)||
     (o.layer==='people'&&o.lane==='near'&&Math.abs(o.at-state.distance)<=2.3*c.radius));
   screen.setTransform(1,0,0,1,0,0);
+  screen.imageSmoothingEnabled=false;
+  const viewWidth=w/cameraZoom,viewHeight=h/cameraZoom;
+  const viewLeft=Math.round((w-viewWidth)*c.cx/960);
+  const focusY=c.cy-c.radius-Math.max(0,state.height-cameraY);
+  const viewTop=Math.round((h-viewHeight)*Math.max(0,Math.min(1,focusY/540)));
   const blending=b>0&&b<1;
   const ink=clearSheet(castSheet);
   if(blending){
@@ -769,7 +802,7 @@ function paintWorld(chatBeat,w){
   // results. A post opaque in both themes must stay opaque halfway through.
   for(const [theme,weight] of [['city',1-b],['forest',b]]){
     if(weight===0)continue;
-    const destination=blending?scene:canvas;
+    const destination=scene;
     const g=destination.getContext('2d');
     render(destination,theme,'world');g.setTransform(1,0,0,1,0,0);
     const mask=frameObstacles.length>0;
@@ -787,9 +820,12 @@ function paintWorld(chatBeat,w){
     if(theme==='forest'||nearCity||(state.home&&Math.abs(state.distance-state.home.exitAt)<c.radius*2.4)){
       clearSheet(overlay);render(overlay,theme,'front');g.drawImage(overlay,0,0);
     }
-    if(blending){screen.globalAlpha=theme==='forest'?b:1;screen.drawImage(scene,0,0)}
+    screen.globalAlpha=theme==='forest'?b:1;
+    screen.drawImage(scene,viewLeft,viewTop,viewWidth,viewHeight,0,0,w,h);
   }
   screen.globalAlpha=1;
+  screen.drawImage(vignette,0,0,w,h);
+  ditherScene(w,h);
   const amount=state.score.toLocaleString('ko-KR');
   if(score.textContent!==amount)score.textContent=amount;
   score.parentElement.style.opacity=1-b;

@@ -1,3 +1,4 @@
+import {fillSilhouette,homeInk} from './silhouette.js';
 import {bays,ceilingHeight,ceilingTrimDepth,entranceGeometry,frontDoorHeight,furniture,houseStart,houseEnd,
   neighbourBays,neighbourFittings,neighbourStart,neighbourLength} from './street-home.js';
 import {roadRing,roadLanes,roadPointAt,ringPoint,curbDrop} from './road-geometry.js';
@@ -19,7 +20,7 @@ async function loadArt(){
   await Promise.all([...names].map(async name=>{
     const image=new Image();
     image.src='assets/intro/room/'+(materials[name]||'paper/'+name+'.png');
-    await image.decode();images[name]=image;
+    await image.decode();images[name]=fillSilhouette(image,homeInk(name));
   }));
   return images;
 }

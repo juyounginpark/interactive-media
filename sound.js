@@ -1,16 +1,16 @@
 // The recordings keep their native tempos and advance on the shared game clock.
-export const mix = {master:.80, music:.42, ambience:.47, effects:.65, duck:.52, chatGap:2, cityChatGap:4};
+export const mix = {master:.80, music:.42, ambience:.47, effects:.65, duck:.52};
 const loops=['city-score','forest-score','wall-pulse','rain','heavy-rain','downpour','forest-air'];
 const introCues=['alarm','door','canopy'];
 const cues=[...introCues,'city-jump','forest-jump','city-land','forest-land','won-10','won-50','won-100','won-500',
-  'city-chat','forest-chat','forest-entry','city-entry','impact','wall-warning','wall-clear','city-clock','forest-clock','clock-tick'];
+  'forest-entry','city-entry','impact','wall-warning','wall-clear','city-clock','forest-clock','clock-tick'];
 
 export function createSound(state, wallStart, rainStrength, button){
   const Audio=window.AudioContext||window.webkitAudioContext;
   if(!Audio){button.hidden=true;return {wake(){},unlock(){},update(){},seek(){},play(){},finish(){},restart(){}}}
   const files=new Map(), buffers=new Map(), voices=new Map(), active=new Set();
   const warned=new WeakSet();
-  let ctx, program, music, cityTone, air, fx, output, loading, loopsReady=false, lastChat=-Infinity, quietUntil=0;
+  let ctx, program, music, cityTone, air, fx, output, loading, loopsReady=false;
   let previousTime=state.time, previousDistance=state.distance, weather={overcast:0,night:0};
   let forestAudible=state.themeBlend>=.5;
   let lastTick=0;
@@ -84,13 +84,7 @@ export function createSound(state, wallStart, rainStrength, button){
   }
   function play(id){
     if(ended||!ctx||muted||document.hidden||!loading.has(id))return;
-    const chat=id.endsWith('-chat'), priority=id==='wall-warning'||id.endsWith('-clock')||id==='impact';
-    if(chat){
-      const gap=id==='city-chat'?mix.cityChatGap:mix.chatGap;
-      if(state.time-lastChat<gap||state.time<quietUntil)return;
-      lastChat=state.time;
-    }
-    if(priority)quietUntil=state.time+.8;
+    const priority=id==='wall-warning'||id.endsWith('-clock')||id==='impact';
     const at=performance.now(), run=state;
     const emit=()=>{
       if(ended||run!==state||muted||document.hidden||ctx.state!=='running'||!buffers.has(id)||performance.now()-at>400)return;
@@ -102,7 +96,7 @@ export function createSound(state, wallStart, rainStrength, button){
         p.setValueAtTime(mix.duck,now+.16);p.linearRampToValueAtTime(1,now+.56);
       }
       const source=ctx.createBufferSource();
-      const volume=id==='clock-tick' ? .26 : id==='city-chat' ? .30 : chat ? .40 : priority ? .86 : id.startsWith('won-') ? .61 : .56;
+      const volume=id==='clock-tick' ? .26 : priority ? .86 : id.startsWith('won-') ? .61 : .56;
       const gain=bus(fx,volume);
       source.buffer=buffers.get(id);source.connect(gain);active.add(source);
       source.onended=()=>{source.disconnect();gain.disconnect();active.delete(source)};
@@ -161,8 +155,8 @@ export function createSound(state, wallStart, rainStrength, button){
     stopLoops();update(nextWeather,beat);startLoops();
   }
   function restart(nextState){
-    state=nextState;ended=false;previousTime=previousDistance=quietUntil=lastTick=0;
-    forestAudible=false;lastChat=-Infinity;weather={overcast:0,night:0};
+    state=nextState;ended=false;previousTime=previousDistance=lastTick=0;
+    forestAudible=false;weather={overcast:0,night:0};
     if(cityTone){cityTone.gain.cancelScheduledValues(ctx.currentTime);cityTone.gain.value=0}
     unlock();
   }
@@ -172,4 +166,15 @@ export function createSound(state, wallStart, rainStrength, button){
     try{await Promise.all([loading.get('alarm'),ctx.resume()]);play('alarm')}catch{}
   }
   return {wake,unlock,update,seek,play,finish,restart};
+}
+
+export function clockBeatAt(time,wallStart,floodStart,endTime){
+  if(time<=wallStart)return time;
+  const stackSeconds=floodStart-wallStart;
+  if(time<floodStart){
+    const t=time-wallStart;
+    return wallStart+t+.5*t*t/stackSeconds;
+  }
+  const t=Math.min(time,endTime)-floodStart;
+  return wallStart+1.5*stackSeconds+t*(2+7/3*(t/(endTime-floodStart))**2);
 }
