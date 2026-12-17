@@ -30,21 +30,22 @@ const layers = {
   wheel: '#333', belt: '#444', umbrella: '#333'
 };
 
-const charleston='#1E3309',citron='#849A28',cerise='#E23260',deepBlush='#F2678E',lightPink='#FCA9AA';
+const navy='#30355c',blue='#3758aa',teal='#45968f',leaf='#6fbf92',mint='#9ceba7';
+const sand='#ede2c4',clay='#8e8070',soil='#503f45',pink='#f7d3f8';
 const forestInks={
-  sky:lightPink,cloud:deepBlush,far:deepBlush,vista:citron,mid:citron,side:charleston,
-  surface:citron,rim:charleston,disc:charleston,arch:citron,edge:charleston,
-  appleTree:citron,umbrellaPine:charleston,fern:citron,lily:cerise,leaf:lightPink,
-  birdhouse:cerise,fallenLog:charleston,ringStump:deepBlush,hollowTrunk:charleston,mossStone:citron
+  sky:blue,cloud:blue,far:teal,vista:leaf,mid:leaf,side:teal,
+  surface:sand,rim:clay,disc:soil,arch:teal,edge:teal,umbrella:pink,
+  appleTree:leaf,umbrellaPine:teal,fern:mint,lily:mint,leaf:mint,
+  birdhouse:sand,fallenLog:teal,ringStump:leaf,hollowTrunk:teal,mossStone:mint
 };
 
 export function worldInk(id) {
   const name = id.split('.')[1];
   if(id.startsWith('forest.')){
-    if(name.startsWith('pose'))return cerise;
-    if(name.startsWith('pile-')||name.startsWith('grove-'))return charleston;
-    if(name.startsWith('person-'))return charleston;
-    return forestInks[name]??citron;
+    if(name.startsWith('pose'))return pink;
+    if(name.startsWith('person-'))return navy;
+    if(name.startsWith('verge-'))return leaf;
+    return forestInks[name]??mint;
   }
   if (/^pose/.test(name)) return '#111';
   if (/^person-/.test(name)) return '#444';

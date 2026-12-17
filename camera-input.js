@@ -44,7 +44,9 @@ export function setupCameraInput(button, status, canvas, onInput) {
       await video.play();
       if (id !== session) return;
       status.textContent = '눈과 손 인식 준비 중…';
-      worker = new Worker(new URL('./gesture-worker.js', import.meta.url));
+      const workerURL = new URL('./gesture-worker.js', import.meta.url);
+      workerURL.search = new URL(import.meta.url).search;
+      worker = new Worker(workerURL);
       lastFrame = -1;
       busy = false;
       async function capture(now) {
@@ -76,7 +78,7 @@ export function setupCameraInput(button, status, canvas, onInput) {
           if (data.fist) {fist = true; openSince = null;}
           else if (data.handVisible) {fist = false; openSince = null;}
           else if (fist) {openSince ??= now; if (now-openSince >= 65) fist = false;}
-          onInput(data.closed, fist);
+          onInput(data.closed, fist, data.hand);
           clearTimeout(watchdog);
           watchdog = setTimeout(reset, 550);
         } else {

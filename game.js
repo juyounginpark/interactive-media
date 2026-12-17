@@ -1,34 +1,38 @@
 import {coinSilhouette,fillSilhouette,worldInk} from './silhouette.js';
 import {houseEnd} from './street-home.js';
 import {prepareStreetHome} from './street-home-art.js';
-import {config as c,fx,manifest as m,makeWorld,advance,skipToWallRun,jump,releaseJump,position} from './world.js';
+import {config as c,fx,manifest as m,makeWorld,advance,jump,releaseJump,position} from './world.js';
 import {roadRing,ringPoint,roadPointAt,roadLanes,curbSeatingDepth} from './road-geometry.js';
 import {createLighting} from './lighting.js';
-import {drawObstacles,prepareWallBases,visibleObstacles} from './obstacle-art.js';
-import {createSound,clockBeatAt} from './sound.js';
+import {drawObstacles,prepareObstacles,visibleObstacles} from './obstacle-art.js';
+import {runSeconds,showTime,showScore,resetScore,showResults} from './hud.js';
+import {puppetHand} from './puppet.js';
+import {createSound} from './sound.js';
 import {rules as obstacleRules} from './obstacle-world.js';
 import {cityWeatherAt,prepareStormClouds,stormClouds,rainfall,umbrellaRain} from './city-rain.js';
 import {setupCameraInput} from './camera-input.js';
 import {drawPeople} from './people.js';
 const GAME_VERSION = document.querySelector('meta[name="game-version"]').content;
 const sceneSaturation=document.querySelector('#obstacle-ink feColorMatrix[type="saturate"]');
-const canvas=document.querySelector('canvas'),screen=canvas.getContext('2d',{willReadFrequently:true}),score=document.querySelector('output span');
+const canvas=document.querySelector('canvas'),screen=canvas.getContext('2d',{willReadFrequently:true});
 const pendingImages=Object.entries(m.assets).values();
-const cityObstacleImages=new Set(obstacleRules.types.map(type=>type.cityAssetId));
+const obstacleImages=new Set(obstacleRules.types.flatMap(type=>[type.cityAssetId,type.forestAssetId]));
 async function loadImages(){
   for(const [id,a] of pendingImages){
+    if(obstacleImages.has(id))continue;
     a.image=new Image();a.image.src=a.runtimePath;
     try{await a.image.decode()}catch{
       a.image.src=a.runtimePath+'?retry=1';await a.image.decode();
     }
     const coin=id.match(/^shared\.won-(\d+)$/);
-    a.image=coin ? coinSilhouette(a.image,coin[1]) : fillSilhouette(a.image,cityObstacleImages.has(id)?'#ff1010':worldInk(id));
+    a.image=coin ? coinSilhouette(a.image,coin[1]) : fillSilhouette(a.image,worldInk(id));
   }
 }
-await Promise.all(Array.from({length:4},loadImages));
+await Promise.all([prepareObstacles(m.assets,c),...Array.from({length:4},loadImages)]);
+const cityUmbrella=m.assets['shared.umbrella'];
+m.assets['forest.umbrella']={...cityUmbrella,image:fillSilhouette(cityUmbrella.image,worldInk('forest.umbrella'))};
 const scoreIcon=m.assets['shared.won-10'].image.toDataURL();
 for(const icon of document.querySelectorAll('[data-score-coin]'))icon.src=scoreIcon;
-prepareWallBases(m.assets,c);
 const particles={};
 await Promise.all(Object.entries({mist:'assets/shared/particles/smoke_03.png',light:'assets/shared/particles/light_03.png',spark:'assets/finished/fx.spark.png'}).map(async ([k,path])=>{
   const image=new Image();image.src=path;await image.decode();particles[k]=fillSilhouette(image,'#eee');
@@ -38,31 +42,13 @@ const homeArt=firstCrossing?null:await prepareStreetHome(m.assets,c,fx);
 const newRun=()=>firstCrossing?makeWorld(c,6417,firstCrossing):makeWorld(c,undefined,undefined,true);
 let state=newRun();
 const keys=new Set();
-const runClock=document.querySelector('#run-clock'),clockLimit=obstacleRules.wallRun.startSeconds;
-const endTime=clockLimit+obstacleRules.wallRun.durationSeconds;
-const floodStart=clockLimit+obstacleRules.wallRun.chatFloodDelaySeconds;
+// Give the player a full round after leaving the tutorial.
+let endTime=state.home?Infinity:runSeconds;
 const ending=document.querySelector('#ending'),cameraButton=document.querySelector('#camera');
 let resumeCamera=false;
-const sound=createSound(state,clockLimit,fx.cityRainStrength,document.querySelector('#sound'));
+const sound=createSound(state,obstacleRules.wallRun.startSeconds,fx.cityRainStrength,document.querySelector('#sound'));
 state.onSound=sound.play;
-const clockIndices=runClock.querySelector('.clock-indices');
-for(let hour=0;hour<12;hour++){
-  const mark=document.createElement('span');
-  mark.className='clock-mark';
-  mark.style.setProperty('--bearing',hour*30+'deg');
-  clockIndices.append(mark);
-}
-runClock.setAttribute('aria-valuemax',clockLimit);
-let lastClockSecond=-1;
-function updateRunClock(time){
-  const elapsed=Math.min(Math.floor(time),clockLimit);
-  if(elapsed===lastClockSecond)return;
-  lastClockSecond=elapsed;
-  runClock.toggleAttribute('data-sweeping',elapsed>0&&elapsed<clockLimit);
-  runClock.style.setProperty('--sweep',(clockLimit>0?360*elapsed/clockLimit:360)+'deg');
-  runClock.setAttribute('aria-valuenow',elapsed);
-  runClock.setAttribute('aria-valuetext',elapsed>=clockLimit?'연속 장벽 시작 · 도시 고정':elapsed+'초 경과');
-}
+resetScore();
 const cloudBanks=prepareStormClouds(m.assets['city.cloud'].image);
 const dusk='#555';
 let weather=cityWeatherAt(state.time,fx.cityWeather);
@@ -155,8 +141,10 @@ function updateHouseUI(){
 skipLesson.onclick=()=>{if(state.home&&state.home.unfoldAt===undefined)state.home.step='exit';canvas.focus()};
 const touchKeys=new Set();
 const pressed=key=>keys.has(key)||touchKeys.has(key);
+const puppet=puppetHand();
 let eyesClosed=false, fistHeld=false;
-function setGesture(closed,fist){
+function setGesture(closed,fist,hand){
+  puppet.track(hand);
   if(wakeStage!=='ready')return;
   if(closed===eyesClosed && fist===fistHeld)return;
   syncWorld(performance.now());
@@ -174,16 +162,11 @@ document.querySelector('#camera').addEventListener('click',sound.unlock);
 window.addEventListener('blur',reset);canvas.onblur=reset;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
 window.addEventListener('keydown',e=>{
-  if(wakeStage!=='ready'||document.activeElement!==canvas||!['Space','KeyZ','KeyQ'].includes(e.code))return;
-  if(e.code==='KeyQ'&&(e.ctrlKey||e.altKey||e.metaKey))return;
+  if(wakeStage!=='ready'||document.activeElement!==canvas||!['Space','KeyZ'].includes(e.code))return;
   e.preventDefault();if(e.repeat||keys.has(e.code))return;
   syncWorld(performance.now());if(state.time>=endTime)return;
   sound.unlock();keys.add(e.code);
   if(e.code==='KeyZ'&&!touchKeys.has('KeyZ')&&!fistHeld)jump(state);
-  if(e.code==='KeyQ'&&skipToWallRun(state,pressed('Space')||eyesClosed)){
-    sound.seek(cityWeatherAt(fx.cityRainStrength>0?state.time:0,fx.cityWeather),clockBeatAt(state.time,clockLimit,floodStart,endTime));
-    previous=performance.now();
-  }
 });
 window.addEventListener('keyup',e=>{
   if(!keys.has(e.code))return;
@@ -213,6 +196,10 @@ function draw(g,id,x,y,w,h,angle=0,flip=1){
     const scale=canvas.width/960;
     g.shadowOffsetX=fx.shadowDistance*scale;g.shadowOffsetY=fx.shadowDistance*scale;
     g.shadowBlur=2*scale;g.shadowColor='rgba(59,42,38,'+fx.shadowOpacity+')';
+    if(id.startsWith('forest.pose')||id==='forest.umbrella'){
+      g.shadowOffsetX=g.shadowOffsetY=2*scale;
+      g.shadowBlur=0;g.shadowColor='#30355c';
+    }
   }
   g.drawImage(sceneryImage(id),...box);lighting.drawSurface(g,id,box);g.restore();
 }
@@ -436,6 +423,7 @@ function render(buffer,t,pass){
     const squash=state.landing/.18;
     g.scale(1+fx.bodyRebound*squash,1-fx.bodyRebound*squash);
     const handX=-.15*gripHeight,handY=-gripHeight;
+    if(!state.home||state.home.step==='done')puppet.draw(g,height,handX,handY,forest);
     const unwarpedGripX=(pose.hand[0]-pose.anchor[0])*width;
     const unwarpedGripY=(pose.hand[1]-1)*height;
     // Align the crown, fist and soles independently during the dissolve.
@@ -457,7 +445,8 @@ function render(buffer,t,pass){
     if(outsideTime<.58){paintPose(true);g.restore();return}
     const opening=Math.min(4,Math.floor((outsideTime-.58)/.30));
     const canopy=mix(84*fx.adultScale,70*fx.childScale);
-    const umbrella=m.assets['shared.umbrella'],canopyH=canopy*umbrella.sourceSize[1]/umbrella.sourceSize[0];
+    const umbrellaId=forest?'forest.umbrella':'shared.umbrella';
+    const umbrella=m.assets[umbrellaId],canopyH=canopy*umbrella.sourceSize[1]/umbrella.sourceSize[0];
     g.save();g.translate(handX,handY);
     const tilt=fx.umbrellaMotionStrength*(Math.sin(state.phase-.4)+(state.grounded?-squash:state.velocity/c.jumpSpeed));
     const raise=[2.72,1.34,.40,.12,0][opening],spread=[.13,.16,.35,.70,1][opening];
@@ -466,7 +455,7 @@ function render(buffer,t,pass){
     const hookX=.66,hookY=.747;
     g.save();g.beginPath();g.rect(-2*canopy,-2*canopyH,4*canopy,4*canopyH);
     g.rect((hookX-umbrella.anchor[0])*canopy,(hookY-umbrella.anchor[1])*canopyH,canopy,canopyH);
-    g.clip('evenodd');draw(g,'shared.umbrella',0,0,canopy,canopyH);g.restore();
+    g.clip('evenodd');draw(g,umbrellaId,0,0,canopy,canopyH);g.restore();
     if(!forest&&opening===4)umbrellaRain(g,m.assets['shared.umbrella'],canopy,state.time,fx.cityRainStrength*(1+.16*weather.overcast+.18*weather.night));
     g.restore();
     g.restore();
@@ -506,7 +495,7 @@ function render(buffer,t,pass){
       case 'far':g.save();g.globalAlpha=forest?.76:.58;repeat('far',549,...m.assets[t+'.far'].displaySize,.075);g.restore();break;
       case 'vista':{
         const period=1150,x=525-(state.distance*.15)%period;
-        g.save();g.globalAlpha=forest?.62:.72;
+        g.save();g.globalAlpha=forest?1:.72;
         for(let i=0;i<2;i++){
           if(forest)img('vista',x+i*period,404);
           else img('vista',x+i*period,524,715,143);
@@ -715,15 +704,17 @@ function syncWorld(now){
   let dt=document.hidden?0:Math.max(0,Math.min(.12,(now-previous)/1000));previous=now;
   dt=Math.min(dt,endTime-state.time);
   while(dt>0){const step=Math.min(dt,1/120,endTime-state.time);if(step<=0)break;
-    advance(state,step,pressed('Space')||eyesClosed);dt-=step}
+    advance(state,step,pressed('Space')||eyesClosed);dt-=step;
+    if(endTime===Infinity&&state.home.step==='done')endTime=state.time+runSeconds;
+  }
 }
 ending.addEventListener('cancel',e=>e.preventDefault());
 document.querySelector('#restart').addEventListener('click',()=>{
   if(!ending.open)return;
   ending.close();
   state=newRun();state.onSound=sound.play;
-  score.textContent=String(state.score);updateHouseUI();
-  lastClockSecond=-1;
+  endTime=state.home?Infinity:runSeconds;
+  resetScore();updateHouseUI();
   sound.restart(state);canvas.focus();armWake();
   if(resumeCamera)cameraButton.click();
   previous=performance.now();
@@ -744,16 +735,18 @@ function frame(){
   syncWorld(now);
   updateHouseUI();
   document.documentElement.classList.toggle('forest',state.themeBlend>=.5);
+  showTime(endTime-state.time);
+  showScore(state.score,state.themeBlend);
   if(state.time>=endTime){
-    ending.querySelector('#ending-score span').textContent=state.score.toLocaleString('ko-KR');
+    showResults(state.score);
     resumeCamera=cameraButton.getAttribute('aria-pressed')==='true';
     keys.clear();eyesClosed=false;fistHeld=false;
     sound.finish();camera.stop();ending.showModal();
     return;
   }
   weather=cityWeatherAt(fx.cityRainStrength>0?state.time:0,fx.cityWeather);
-  const clockBeat=clockBeatAt(state.time,clockLimit,floodStart,endTime);
-  sound.update(weather,clockBeat);
+  sound.update(weather,Math.max(0,runSeconds-(endTime-state.time)));
+  puppet.update(now,state,pressed('KeyZ')||fistHeld);
   const step=state.home?.step,b=state.themeBlend;
   const still=state.grounded&&state.landing===0&&(b===0||b===1)&&
     (step==='jump'||step==='forest'||step==='return')?step+b:'';
@@ -772,7 +765,6 @@ function paintWorld(w){
     if(sheet.width!==w||sheet.height!==h){sheet.width=w;sheet.height=h}
   }
   const b=state.themeBlend;
-  updateRunClock(state.time);
   const high=Math.max(0,state.height-65);
   cameraY=high*high/(high+65);
   cityLights=b<1?collectCityLights():[];
@@ -826,9 +818,6 @@ function paintWorld(w){
   screen.globalAlpha=1;
   screen.drawImage(vignette,0,0,w,h);
   ditherScene(w,h);
-  const amount=state.score.toLocaleString('ko-KR');
-  if(score.textContent!==amount)score.textContent=amount;
-  score.parentElement.style.opacity=1-b;
 }
 document.querySelector('.scene-loading')?.remove();
 armWake();
